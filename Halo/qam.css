@@ -299,49 +299,14 @@
   height: 0 !important;
 }
 
-/* Steam sets the battery readout at display size (24x40 icon, 36px text). */
+/* Battery: the header's ring with the digits inside, a bar tall (battery.js gives the level and the charging state).
+   Steam's icon is hidden; the ring itself is drawn by the header's ring rule. */
 .quickaccesscontrols_BatterySectionContainer {
   align-items: center;
 }
 
 .quickaccesscontrols_BatterySectionContainer .quickaccesscontrols_BatteryIcon {
-  margin-right: 8px;
-}
-
-.quickaccesscontrols_BatterySectionContainer .quickaccesscontrols_BatteryIcon svg {
-  display: block;
-  width: 13px;
-  height: auto;
-}
-
-.quickaccesscontrols_BatterySectionContainer .quickaccesscontrols_BatteryPercentageLabel {
-  align-self: center;
-  line-height: 24px;
-}
-
-/* The battery icon redrawn as a capsule (Steam: square outline, green level) as its background in its 19x33 grid. A low
-   battery's warning colour is left alone: only the green is replaced. */
-svg[viewBox="0 0 19 33"] {
-  /* Below full Steam shifts the level down past the body; clipped to the body (at 13px wide). */
-  clip-path: inset(0 1.71px 1.37px 1.71px round 2.39px);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 33'%3E%3Crect x='6.58' y='1.02' width='5.85' height='2.92' rx='1.46' fill='white' fill-opacity='0.6'/%3E%3Crect x='2.5' y='4.5' width='14' height='26.5' rx='3.5' fill='white' fill-opacity='0.16'/%3E%3C/svg%3E")
-    center / 100% 100% no-repeat;
-}
-
-svg[viewBox="0 0 19 33"] > path:first-of-type {
-  fill: transparent;
-}
-
-svg[viewBox="0 0 19 33"] > svg {
-  clip-path: inset(0 round 2.5px);
-}
-
-svg[viewBox="0 0 19 33"] rect[fill="#59BF40"] {
-  fill: var(--halo-fg);
-}
-
-svg[viewBox="0 0 19 33"] > path:last-of-type:not(:first-of-type) {
-  fill: var(--halo-base);
+  display: none;
 }
 
 /* Steam sizes the friends list at a fixed 300px, wider than the card. */
@@ -494,8 +459,25 @@ svg[viewBox="0 0 19 33"] > path:last-of-type:not(:first-of-type) {
 }
 
 #QuickAccess-Menu .quickaccesscontrols_BatteryPercentageLabel {
-  font-size: var(--halo-fs-title); 
+  --halo-icon: var(--halo-bar);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--halo-icon);
+  height: var(--halo-icon);
+  font-size: 0;
+}
+
+#QuickAccess-Menu .quickaccesscontrols_BatteryPercentageLabel::before {
+  content: attr(data-halo-level);
+  font-size: var(--halo-fs-desc);
   font-weight: 700;
+  line-height: 1;
+}
+
+#QuickAccess-Menu .quickaccesscontrols_BatteryPercentageLabel[data-halo-charging] {
+  --halo-battery-rim: var(--halo-accent);
 }
 
 /* The performance profile block is its section's heading: the card starts below it (24 title + 2 + 16 line + 6 gap). */

@@ -266,7 +266,8 @@
 }
 
 #header .header_BatteryIcon .header_Percentage::after,
-#header .header_BatteryIcon:not(:has(.header_Percentage))::after {
+#header .header_BatteryIcon:not(:has(.header_Percentage))::after,
+#QuickAccess-Menu .quickaccesscontrols_BatteryPercentageLabel::after {
   content: "";
   position: absolute;
   inset: 0;

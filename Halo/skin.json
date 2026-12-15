@@ -25,6 +25,7 @@
       "header.css",
       "components.css",
       "qam.css",
+      "battery.js",
       "steam-images.js"
     ],
     "main-menu": [
