@@ -91,7 +91,7 @@
 .BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection,
 ._iE3ZBm74_CommunityItem {
   background: var(--halo-glass-light), var(--halo-base) !important;
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim) !important;
 }
 
 /* Steam's 1px side border on a day inset its cards, and the post box stopped 18px short of the right edge. */
@@ -119,8 +119,8 @@
 .BasicUI .posttextentry_PostTextEntry .posttextentry_PostTextEntryArea {
   box-sizing: border-box;
   width: 100%;
-  background: var(--halo-glass-light), var(--halo-base);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  background: var(--halo-glass-light), var(--halo-base) !important;
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim) !important;
   min-height: var(--halo-row);
   border-radius: var(--halo-radius-item);
   padding: var(--halo-row-pad-y) 15px;
@@ -672,7 +672,7 @@
 }
 
 .basicappdetailssectionstyler_AppDetailsRoot ._rKoMOS7e_Collection {
-  background-color: rgba(var(--halo-fg-rgb), 0.05);
+  background-color: rgba(var(--halo-fg-rgb), 0.05) !important;
 }
 
 ._ss4TzIku_Details {

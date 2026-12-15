@@ -44,7 +44,7 @@
 .downloads_AutoUpdateHours {
   font-size: var(--halo-fs-caption);
   font-weight: 600 !important;
-  color: var(--halo-fg-dim);
+  color: var(--halo-fg-dim) !important;
 }
 
 .downloads_DownloadsPage .downloads_SectionTitle .DialogButton {
@@ -68,7 +68,7 @@
 }
 
 .downloads_SectionItem {
-  border-radius: var(--halo-radius-item);
+  border-radius: var(--halo-radius-item) !important;
   padding: var(--halo-inset) !important;
 }
 

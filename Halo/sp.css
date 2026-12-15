@@ -79,7 +79,7 @@
 .gamepadtabbedpage_Tab {
   max-height: none !important;
   letter-spacing: 0;
-  color: var(--halo-fg);
+  color: var(--halo-fg) !important;
   animation: none !important;
   box-sizing: border-box;
   height: calc(var(--halo-bar-h) - 2 * var(--halo-bar-inset));
@@ -92,7 +92,7 @@
 }
 
 .gamepadtabbedpage_Tab .gamepadtabbedpage_TabCount {
-  color: var(--halo-fg-dim);
+  color: var(--halo-fg-dim) !important;
   font-weight: 600;
 }
 

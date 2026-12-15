@@ -280,8 +280,8 @@
   font-size: var(--halo-fs-label);
   font-weight: 600;
   line-height: 20px;
-  color: var(--halo-fg-soft);
-  background: transparent;
+  color: var(--halo-fg-soft) !important;
+  background: transparent !important;
   transform: none !important;
   animation: none !important;
 }

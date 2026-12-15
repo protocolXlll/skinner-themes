@@ -173,7 +173,7 @@ button.DialogButton[class*="Destruct"].gpfocus svg,
   margin: 0;
   border: none !important;
   border-radius: var(--halo-radius-bar) !important;
-  background: transparent;
+  background: transparent !important;
   color: var(--halo-fg-soft) !important;
   font-weight: 500;
   text-shadow: none;
@@ -185,7 +185,7 @@ button.DialogButton[class*="Destruct"].gpfocus svg,
 }
 
 .Shared_Radio_Group .RadioButton[aria-checked="true"] {
-  background: var(--halo-faint);
+  background: var(--halo-faint) !important;
   color: var(--halo-fg) !important;
 }
 
@@ -539,9 +539,9 @@ div[role="img"] > div[aria-hidden="true"] > div {
   inline-size: var(--halo-control) !important;
   block-size: var(--halo-control) !important;
   border-radius: var(--halo-radius-item) !important;
-  background: var(--halo-glass-pill);
+  background: var(--halo-glass-pill) !important;
   box-shadow: inset 0 0 0 1px var(--halo-stroke);
-  color: var(--halo-fg);
+  color: var(--halo-fg) !important;
 }
 
 /* Steam frosts the close button and pulses the menu button on page load. */

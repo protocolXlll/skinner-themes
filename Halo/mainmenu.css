@@ -46,7 +46,7 @@
 .mainmenu_Menu > div > div > div:nth-last-child(2) svg {
   width: 18px;
   height: 18px;
-  color: inherit;
+  color: inherit !important; /* Steam whitens a focused item's icon. */
   fill: currentColor;
 }
 

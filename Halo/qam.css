@@ -32,8 +32,8 @@
 .quickaccessmenu_Tab {
   --tab-height: 38px;
   border-radius: var(--halo-radius-item);
-  background: transparent;
-  color: var(--halo-fg-dim);
+  background: transparent !important;
+  color: var(--halo-fg-dim) !important;
   animation: none !important;
 }
 
@@ -155,7 +155,7 @@
 /* The friends list is drawn on Steam's navy and wider than the card. */
 .friendlist.GamepadMode,
 .FriendsListSteamDeckTopSection {
-  background: transparent;
+  background: transparent !important;
 }
 
 #quickaccess_content_999 button.DialogButton > div {

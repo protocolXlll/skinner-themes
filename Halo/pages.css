@@ -77,7 +77,7 @@
 
 /* Steam outlines the focused toggle itself: a second highlight inside the fill. */
 ._3GAcWYWoOxZKAt2NY-d-M- {
-  outline: none;
+  outline: none !important;
 }
 
 /* Steam's other toggle drawn as the theme's: a 16px knob 3px inside the track. */
@@ -225,8 +225,8 @@ h1.Ena8Nl7MJg7YAYsWql_jo {
   font-size: var(--halo-fs-label) !important;
   font-weight: 500;
   border-radius: var(--halo-radius-item);
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-control-edge);
+  background: var(--halo-glass-tinted) !important;
+  box-shadow: var(--halo-control-edge) !important;
   color: var(--halo-fg);
 }
 
