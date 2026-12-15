@@ -1,0 +1,108 @@
+/* Halo: settings pages built without rows (Game Recording, Family) and text outside rows. */
+
+/* Text Steam puts straight into a body or section, outside any row (Developer, Family, Game Recording). */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent :is(.DialogBody, .DialogLabelledControlsSection) > div:not([class]):not(:has(.gamepaddialog_Field, button, .Panel)),
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_ModeDescriptionText {
+  padding-inline: var(--halo-text-inset) !important;
+  margin-bottom: var(--halo-title-gap) !important;
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+/* Recording modes: Steam's navy option boxes become settings cards. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingMode {
+  /* The options sit inside the "Select your recording mode" text block: out of its text inset to the column's width. */
+  margin-inline: calc(-1 * var(--halo-text-inset));
+  gap: var(--halo-gap);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption {
+  margin-bottom: 0;
+  padding: var(--halo-text-inset);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-light), var(--halo-glass-card);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption._L9JpLJcP_Active {
+  background: var(--halo-glass-light), var(--halo-active) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption ._L9JpLJcP_Header {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  color: inherit;
+}
+
+/* Steam's 6px left margin set the dot off the text line of the cards below. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_Pip {
+  margin-left: 0;
+}
+
+/* Steam's slate-blue dot for the modes not chosen. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_Pip:not(._L9JpLJcP_ActivePip) {
+  background-color: var(--halo-faint) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption.gpfocus ._L9JpLJcP_Pip:not(._L9JpLJcP_ActivePip) {
+  background-color: rgba(var(--halo-base-rgb), 0.25) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption ._L9JpLJcP_Body,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption p {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.62;
+}
+
+/* Family: Steam lays its text and button straight on the page (the text ran under the logo); one card row
+   instead, the text left and the button right, and the button not stretched to half the page. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody:has(> ._jdZzm8ZV_TrySteamFamiliesButtonContainer) {
+  display: flex !important;
+  flex: none !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: var(--halo-gap);
+  padding: var(--halo-inset) !important;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-light), var(--halo-glass-card) !important;
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody:has(> ._jdZzm8ZV_TrySteamFamiliesButtonContainer) > div:not([class]) {
+  flex: 1;
+  margin-bottom: 0 !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._jdZzm8ZV_TrySteamFamiliesButtonContainer {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+
+/* An empty &nbsp; spacer after the button pushed it 3px off the card's inset. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._jdZzm8ZV_Placeholder {
+  display: none;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._jdZzm8ZV_TrySteamFamiliesButton {
+  flex: none;
+  width: auto;
+  min-width: 0 !important;
+  margin: 0;
+  padding-inline: var(--halo-text-inset) !important;
+  white-space: nowrap;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_ActivePip {
+  background-color: var(--halo-accent) !important;
+}

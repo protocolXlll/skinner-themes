@@ -1,0 +1,253 @@
+/* Halo: the Downloads page. */
+
+/* Steam's blue gradient replaced by the page dark, grain and the settings' edge glow (no Deck logo). */
+.downloads_DownloadsPage {
+  background: var(--halo-bg-grain), var(--halo-edge-glow), var(--halo-base) !important;
+  background-blend-mode: overlay, normal, normal, normal !important;
+}
+
+.downloads_DownloadsPage .downloads_Section.downloads_Active,
+.downloads_DownloadsPage .downloads_Section.downloads_Empty {
+  background: transparent !important;
+}
+
+._o3QomEE0_RemoteClientManagementBackground {
+  box-sizing: border-box !important;
+  height: var(--halo-bar) !important;
+  padding: 0 var(--halo-gap) !important;
+  border-radius: var(--halo-radius-bar) !important;
+  background: var(--halo-glass-tinted) !important;
+  box-shadow: var(--halo-glass-dark-edge) !important;
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+}
+
+._o3QomEE0_ManagingRemoteClientName {
+  font-weight: 700 !important;
+  color: var(--halo-fg) !important;
+}
+
+.downloads_SectionTitle {
+  padding: 0 var(--halo-gap) !important;
+}
+
+.downloads_Title {
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+}
+
+.downloads_Count {
+  font-size: var(--halo-fs-desc) !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+.downloads_AutoUpdateHours {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600 !important;
+  color: var(--halo-fg-dim);
+}
+
+.downloads_DownloadsPage .downloads_SectionTitle .DialogButton {
+  height: var(--halo-bar);
+  min-height: 0;
+  padding: 0 var(--halo-text-inset) !important;
+  margin-right: 0 !important;
+  border-radius: var(--halo-radius-bar) !important;
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+}
+
+/* No fade mask on the scrolling lists: a mask on an ancestor turns off backdrop-filter on the glass cards. */
+.downloads_SectionList {
+  margin: 6px var(--halo-gap) 0 !important;
+  padding: var(--halo-inset) !important;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-tinted);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.downloads_SectionItem {
+  border-radius: var(--halo-radius-item);
+  padding: var(--halo-inset) !important;
+}
+
+.downloads_SectionItem.gpfocus,
+.downloads_SectionItem.gpfocuswithin {
+  background: var(--halo-active) !important;
+}
+
+.downloads_DownloadsPage .appportrait_InDownloads,
+.downloads_DownloadsPage .appportrait_InDownloads img {
+  border-radius: var(--halo-radius-item);
+}
+
+._o3QomEE0_DownloadItemName,
+._o3QomEE0_DownloadItemName * {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+}
+
+.downloads_DetailsAndType,
+.downloads_DetailsAndType *,
+.downloads_SectionItemStatus,
+.downloads_SectionItemStatus * {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500;
+}
+
+.downloads_ContentType,
+.downloads_ContentType *,
+.downloads_ContentTypes span {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+}
+
+.downloads_EmptyQueue,
+.downloads_EmptyQueue .downloads_Text,
+.downloads_Section .downloads_Text {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim) !important;
+}
+
+.downloads_EmptyTransfers {
+  box-sizing: border-box;
+  min-height: var(--halo-row);
+  padding: 0 8.1px !important;
+}
+
+.downloads_EmptyTransfers .downloads_Text {
+  padding: 0 !important;
+}
+
+/* Steam leaves no gap: the Completed title sat on the Up Next card. */
+.downloads_Section + .downloads_Section {
+  margin-top: var(--halo-section-gap) !important;
+}
+
+/* Steam fixes rows at 75px for 64px art; rows take the art's height, so the art sits --halo-inset from every edge. */
+.downloads_SectionItem,
+.downloads_SectionItemContent {
+  height: auto;
+  min-height: 0;
+}
+
+/* Steam nested the active download twice, turned it navy when paused, and changed its height between phases (the
+   page jumped when a progress bar went away): one box, fixed height, dark glass in every state. */
+._o3QomEE0_TopSection {
+  /* Steam's shadow under the top area drew a hard band over the grain. */
+  box-shadow: none !important;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto !important;
+  min-height: 0;
+  /* + Up Next's 12px top margin = the section gap */
+  padding-bottom: calc(var(--halo-section-gap) - 12px);
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_SectionList {
+  margin: calc(var(--halo-header-bottom) + var(--halo-gap)) var(--halo-gap) 0 !important;
+  padding: var(--halo-inset) !important;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_Section,
+._o3QomEE0_TopSection ._o3QomEE0_SectionList,
+._o3QomEE0_TopSection ._o3QomEE0_SectionItemWrapper {
+  height: auto;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_SectionItem {
+  box-sizing: border-box !important;
+  min-height: var(--halo-download-hero) !important;
+  padding: 0 !important;
+  border-radius: var(--halo-radius-item) !important;
+  background: var(--halo-surface-sunk) !important;
+  box-shadow: var(--halo-control-edge) !important;
+  overflow: hidden !important;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_SectionItemContent {
+  min-height: var(--halo-download-hero) !important;
+}
+
+._40Fw3zhc_LegendText {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+}
+
+._40Fw3zhc_Figure {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+}
+
+._o3QomEE0_Button.DialogButton {
+  box-sizing: border-box !important;
+  /* Steam's 20px icon, centred */
+  padding: calc((var(--halo-bar) - 20px) / 2) !important;
+  width: var(--halo-bar) !important;
+  min-width: var(--halo-bar) !important;
+  height: var(--halo-bar) !important;
+  border-radius: var(--halo-radius-bar) !important;
+}
+
+._o3QomEE0_Button.DialogButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+._o3QomEE0_ActiveItemLiveRegion,
+._o3QomEE0_ActiveItemLiveRegion * {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+}
+
+._o3QomEE0_DownloadTimeRemaining,
+._o3QomEE0_DownloadTimeRemaining * {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+}
+
+/* Steam adds 40px under each section. */
+._o3QomEE0_Section:not(:last-child) {
+  padding-bottom: 0;
+}
+
+/* Proportional digits made the live numbers, and the text beside them, shift every second. */
+.downloads_DownloadsPage,
+._o3QomEE0_TopSection {
+  font-variant-numeric: tabular-nums;
+}
+
+._o3QomEE0_TopBar {
+  display: none !important;
+}
+
+/* With nothing downloading the top area is empty, and Up Next sat under the header pill. */
+._o3QomEE0_TopSection:not(:has(._o3QomEE0_SectionList)) {
+  padding-top: calc(var(--halo-header-bottom) + var(--halo-gap) - var(--halo-section-gap)) !important;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_HoverRing {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_SectionItem.gpfocus,
+._o3QomEE0_TopSection ._o3QomEE0_SectionItem.gpfocuswithin {
+  box-shadow: inset 0 0 0 2px var(--halo-fg) !important;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_RemoteClientManagementRow {
+  top: var(--halo-gap) !important;
+  bottom: auto !important;
+  left: 0 !important;
+  margin: 0 0 0 var(--halo-gap) !important;
+}
+
+/* "Clear All" over the page itself: a glass control (frost, edge), not the flat light fill that showed the grain. */
+.downloads_RemoveAllButton.DialogButton:not(.gpfocus) {
+  background: var(--halo-glass-tinted) !important;
+  box-shadow: var(--halo-control-edge) !important;
+  backdrop-filter: var(--halo-frost);
+}

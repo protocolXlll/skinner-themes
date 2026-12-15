@@ -1,0 +1,41 @@
+{
+  "name": "Halo",
+  "windows": {
+    "main": [
+      "shared.css",
+      "header.css",
+      "components.css",
+      "sp.css",
+      "home.css",
+      "gamepage.css",
+      "gamepage-tabs.css",
+      "settings.css",
+      "appproperties.css",
+      "settings-pages.css",
+      "account.css",
+      "pages.css",
+      "downloads.css",
+      "search.css",
+      "keyboard.css",
+      "page-flags.js",
+      "steam-images.js"
+    ],
+    "quick-access": [
+      "shared.css",
+      "header.css",
+      "components.css",
+      "qam.css",
+      "steam-images.js"
+    ],
+    "main-menu": [
+      "shared.css",
+      "components.css",
+      "mainmenu.css",
+      "steam-images.js"
+    ],
+    "toasts": [
+      "shared.css",
+      "toasts.css"
+    ]
+  }
+}

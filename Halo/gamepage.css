@@ -1,0 +1,285 @@
+/* Halo: the game page — art fills the screen, the play row (with the ProtonDB badge) floats at the bottom.
+   The tabs below are in gamepage-tabs.css. */
+
+:root {
+  --halo-play-row: 58px;
+  /* The play row at the height of the home screen's cover row (measured). */
+  --halo-bottom-space: calc(24.56px + var(--halo-home-lift));
+}
+
+.BasicUI .sharedappdetailsheader_TopCapsule {
+  height: calc(100vh - var(--halo-play-row) - var(--halo-bottom-space));
+}
+
+.sharedappdetailsheader_HeaderBackgroundImage {
+  height: 100vh;
+}
+
+.sharedappdetailsheader_HeaderBackgroundImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--halo-base-rgb), 0) 45%,
+    rgba(var(--halo-base-rgb), 0.55) 72%,
+    rgba(var(--halo-base-rgb), 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.sharedappdetailsheader_TopGradient,
+.sharedappdetailsheader_ImgBlur,
+.sharedappdetailsheader_ImgBlurBackdrop {
+  display: none;
+}
+
+.basicappdetailssectionstyler_PlaySection {
+  padding-top: 8px !important;
+  padding-left: var(--halo-gap) !important;
+  padding-right: var(--halo-gap) !important;
+  padding-bottom: calc(8px + var(--halo-bottom-space)) !important;
+}
+
+/* Under the scrolled content the palette dark fades in below the play row, so it covers the art as content scrolls up. */
+.basicappdetailssectionstyler_AppDetailsRoot {
+  background: none !important;
+  position: relative;
+  isolation: isolate;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--halo-play-row) + var(--halo-bottom-space)) 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--halo-bg-grain), var(--halo-base);
+  background-blend-mode: overlay, normal;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 80px);
+}
+
+.appdetails_ScrollContainer {
+  background: var(--halo-base) !important;
+}
+
+.basicappdetailssectionstyler_AppActionButton {
+  min-width: 0;
+}
+
+/* Steam's focus shine is a square-cornered ::after frame. */
+.appactionbutton_ButtonChild::before,
+.appactionbutton_ButtonChild::after,
+.appdetailsplaysection_ButtonChild::after {
+  display: none;
+}
+
+.appactionbutton_PlayButtonContainer {
+  background: transparent !important;
+  border-radius: 10.6px !important;
+  height: auto !important;
+}
+
+/* Never narrower than with "Play" (measured): during cloud sync Steam swaps the label for a lone Steam icon and the
+   button shrank. Longer labels (other languages, Resume, Update) still widen it. */
+.appactionbutton_PlayButton.appactionbutton_ButtonChild {
+  min-width: 113px;
+  height: 42px;
+  padding: 0 26px 0 20px;
+  gap: 2px;
+  border-radius: var(--halo-radius-item);
+  animation: none !important;
+}
+
+/* Steam rounds both the button and its inner child. */
+.appactionbutton_PlayButton > * {
+  border-radius: var(--halo-radius-item);
+}
+
+.appactionbutton_PlayButton.appactionbutton_ButtonChild svg {
+  width: 18px;
+  height: 18px;
+}
+
+.appactionbutton_PlayButton .appactionbutton_ButtonText,
+.appactionbutton_PlayButton svg {
+  color: inherit !important;
+  fill: currentColor;
+}
+
+.appactionbutton_PlayButton .appactionbutton_ButtonText {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 800 !important;
+}
+
+/* "Play from": Steam draws it as a 24x12 tab in Play's corner; here a square button beside it. */
+.appactionbutton_PlayButtonContainer.appactionbutton_ShowingStreaming {
+  align-items: stretch !important;
+  gap: 10px;
+}
+
+.appactionbutton_StreamingSelector {
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important; 
+  height: auto !important;
+  top: 0 !important;
+  border-radius: var(--halo-radius-item) !important;
+  background: transparent !important;
+  color: var(--halo-fg) !important;
+}
+
+.appactionbutton_StreamingSelector svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* At rest Steam left Play as bare text and "Play from" as a bare arrow. */
+.appactionbutton_PlayButton.appactionbutton_ButtonChild:not(.gpfocus):not(:focus),
+.appactionbutton_StreamingSelector:not(.gpfocus) {
+  background: var(--halo-glass-pill) !important;
+  box-shadow: inset 0 0 0 1px var(--halo-stroke) !important;
+}
+
+/* While the game runs: Resume, with a round "close game" button beside it. */
+.appactionbutton_PlayButtonContainer:has(.appactionbutton_ShutdownAppButton) {
+  gap: 8px;
+  align-items: center;
+}
+
+.BasicUI .appactionbutton_ShutdownAppButton svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.appactionbutton_ShutdownAppButton svg circle,
+.appactionbutton_ShutdownAppButton svg polyline {
+  stroke: currentColor !important;
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus.appactionbutton_ForceShutdownButton {
+  background: var(--halo-danger) !important;
+  color: var(--halo-fg) !important;
+}
+
+.appdetailsplaysection_PlayBarLabel {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+.appdetailsplaysection_PlayBarDetailLabel {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 700 !important;
+}
+
+/* Play Time beside Last Played, the same label-over-value pair: Steam's clock icon is the only one in the row. */
+.appdetailsplaysection_Playtime .appdetailsplaysection_GameStatIcon {
+  display: none;
+}
+
+.appdetailsplaysection_MenuButton svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Focus of the play row buttons. "Play from" takes gamepad focus only: Steam leaves the DOM focus on it. */
+.BasicUI .appactionbutton_PlayButtonContainer .appactionbutton_ButtonChild.Focusable:focus,
+.appactionbutton_PlayButton.appactionbutton_ButtonChild.gpfocus,
+.appactionbutton_StreamingSelector.gpfocus,
+.appactionbutton_ShutdownAppButton.gpfocus,
+.appactionbutton_ShutdownAppButton:focus,
+.appdetailsplaysection_MenuButton.gpfocus,
+.appdetailsplaysection_MenuButton:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+  box-shadow: var(--halo-shadow-lift) !important;
+}
+
+.protondb-decky-indicator {
+  background: var(--halo-glass-pill) !important;
+  color: var(--halo-fg) !important;
+}
+
+/* ProtonDB plugin: badge, its two buttons and the trend outline share one shape. */
+.protondb-decky-indicator-container .protondb-decky-indicator {
+  border-radius: var(--halo-radius-bar);
+  display: inline-flex;
+  justify-content: center;
+  gap: 9px;
+  height: 40.15px;
+  padding: 0 11.9px;
+}
+
+.protondb-decky-indicator-container div:has(> .protondb-decky-indicator) {
+  border-radius: 11.34px !important;
+  /* The trend outline becomes a ring inside the badge, so the badge keeps the height of its neighbours. */
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.protondb-decky-indicator-container .protondb-decky-info-button,
+.protondb-decky-indicator-container .protondb-decky-submit-button {
+  border-radius: var(--halo-radius-bar);
+  background: var(--halo-glass-pill);
+  box-shadow: inset 0 0 0 1px var(--halo-stroke);
+  color: var(--halo-fg);
+}
+
+.protondb-decky-indicator-container .protondb-decky-info-button.gpfocus,
+.protondb-decky-indicator-container .protondb-decky-submit-button.gpfocus,
+.protondb-decky-indicator-container .protondb-decky-info-button:focus,
+.protondb-decky-indicator-container .protondb-decky-submit-button:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.protondb-decky-indicator-container .protondb-decky-info-button.gpfocus svg *,
+.protondb-decky-indicator-container .protondb-decky-submit-button.gpfocus svg *,
+.protondb-decky-indicator-container .protondb-decky-info-button:focus svg *,
+.protondb-decky-indicator-container .protondb-decky-submit-button:focus svg * {
+  color: var(--halo-focus-fg) !important;
+}
+
+/* The plugin draws 51px: scaled to the status pill's 44 screen px. */
+.protondb-decky-indicator-container:not(.protondb-store-context) {
+  top: var(--halo-gap) !important;
+  left: var(--halo-gap) !important;
+  transform: scale(0.8435) !important;
+  transform-origin: 0 0 !important;
+}
+
+.protondb-decky-indicator-container div[style*="74, 222, 128"] > .protondb-decky-indicator {
+  box-shadow: inset 0 0 0 2px var(--halo-trend-up);
+}
+
+/* Values before the row scale (×1.096 to screen px). */
+.protondb-decky-indicator-container .protondb-decky-indicator svg,
+.protondb-decky-indicator-container .protondb-decky-info-button svg,
+.protondb-decky-indicator-container .protondb-decky-submit-button svg {
+  width: 20.2px;
+  height: 20.2px;
+}
+
+.protondb-decky-indicator-container .protondb-decky-indicator svg {
+  flex: 0 0 20.2px;
+}
+
+.protondb-decky-indicator-container .protondb-decky-indicator span {
+  font-size: 17.4px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.protondb-decky-indicator-container .protondb-decky-indicator > * {
+  display: flex;
+  align-items: center;
+  height: auto;
+  margin: 0;
+}

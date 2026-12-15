@@ -1,0 +1,342 @@
+/* Halo: home and library (carousel, capsules, covers, grid). */
+
+/* ---------- Home ---------- */
+
+.gamepadhomerecentgames_RecentGamesBackgroundContainer,
+.gamepadhomerecentgames_RecentGamesBackgroundImages,
+.gamepadhomerecentgames_RecentGamesBackground {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundImage {
+  filter: none !important;
+}
+
+/* Hero art is a ~3:1 banner: on the whole 16:10 screen only about half of it showed, off-centre. */
+.gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackground {
+  /* The same distance the title and covers were lowered, so the art fades out under them. */
+  height: calc(66% + var(--halo-home-lowered));
+  animation: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%) !important;
+}
+
+.gamepadhomerecentgames_RecentGamesHeader {
+  display: none;
+}
+
+/* Gamepad navigation skips only elements that are themselves hidden, so every element inside is hidden. */
+.gamepadhome_TabbedContent,
+.gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage div,
+.gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage button {
+  display: none;
+}
+
+/* The scale is on the row's non-scrolling parent: that makes it the reference for the fixed title, which on the row
+   would scroll away with the covers. */
+:root {
+  --halo-carousel-scale: 0.87;
+  /* Steam sizes covers by the screen's CSS px (the UI scale changes it): 110px up to 853×500, 172px from 1280 wide,
+     else 134px. Covers are 1.5× as tall; the row is 110px taller than a cover. */
+  --halo-cover-w: 134px;
+  --halo-row-h: calc(var(--halo-cover-w) * 1.5 + 110px);
+  /* Covers and title raised so the covers end where the QAM panel does (749 of 800 screen px, measured). */
+  --halo-home-lift: 10.4px;
+  /* How far the title and covers were lowered; the hero art reaches as far further down. */
+  --halo-home-lowered: calc(30.43px - var(--halo-home-lift));
+}
+
+@media (max-width: 853px), (max-height: 500px) {
+  :root {
+    --halo-cover-w: 110px;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 500.5px) {
+  :root {
+    --halo-cover-w: 172px;
+  }
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer {
+  height: calc(100vh - 56px);
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer .Panel:has(> .basicgamecarousel_BasicGameCarousel) {
+  position: absolute !important;
+  left: 11px;
+  bottom: 0;
+  /* The row takes its scroll limit from this width; at full width Steam's focus scrolling overshot 18px and snapped back. */
+  width: calc((100% - 11px) / var(--halo-carousel-scale) - 24px);
+  height: calc(100% / var(--halo-carousel-scale));
+  transform: scale(var(--halo-carousel-scale));
+  transform-origin: 0 100%;
+}
+
+/* The row clips its overflow (it scrolls sideways), which cut the focused cover's glow into a rectangle. */
+.gamepadhomerecentgames_RecentGamesInnerContainer .basicgamecarousel_BasicGameCarousel {
+  position: absolute !important;
+  /* Lowered by half their distance to the screen bottom when the hint pill went away. */
+  top: calc(100% - 34px / var(--halo-carousel-scale) - var(--halo-row-h) - 3.5px + 53.7px + 35.8px / var(--halo-carousel-scale) - var(--halo-home-lift) / var(--halo-carousel-scale));
+  left: -48px;
+  width: calc(100% + 48px + 24px) !important;
+  /* Room for the focused cover's glow to fade out. */
+  height: calc(var(--halo-row-h) + 50.3px) !important;
+  padding-top: 80px;
+  padding-left: calc(2.8vw + 48px - 24.62px);
+  will-change: auto !important;
+}
+
+/* Anchored by its bottom so a longer title grows upwards. */
+.basicgamecarousel_CarouselGameLabelWrapper {
+  position: fixed;
+  bottom: calc(34px / var(--halo-carousel-scale) + var(--halo-row-h) - 65.1px - 57px - 41.18px + var(--halo-home-lift) / var(--halo-carousel-scale));
+  left: 5.96px;
+  width: 80vw !important;
+  padding-top: 0;
+}
+
+/* The other covers keep their brightness (Steam dimmed them while the row had focus). */
+.basicgamecarousel_BasicGameCarousel .appportrait_LibraryItemBox {
+  transition: filter 0.3s ease-out, opacity 0.3s ease-out, background-color 0.2s ease-out, color 0.2s ease-out !important;
+}
+
+/* The focused cover rises by a gap (15 screen px) with its "New to library" banner, like the Library tile; Steam's
+   own lift is a translateZ that does nothing here without perspective. */
+.basicgamecarousel_BasicGameCarousel .appportrait_Draggable {
+  transition: transform var(--halo-spring-duration) var(--halo-spring);
+}
+
+.basicgamecarousel_BasicGameCarousel .appportrait_Draggable.gpfocuswithin {
+  transform: translateY(calc(-1 * var(--halo-gap)));
+}
+
+/* The first card's title and play time sit beside the cover, not inside it, and Steam slides and fades them in with
+   its own transform: lifted with `translate`, which adds to it, and Steam's transition kept in the list. */
+.basicgamecarousel_BasicGameCarouselItemMediaContainer > .basicgamecarousel_CarouselGameLabelWrapper {
+  transition: transform 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) 0.14s, opacity 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) 0.14s,
+    translate var(--halo-spring-duration) var(--halo-spring);
+}
+
+.ReactVirtualized__Grid__innerScrollContainer > :first-child .basicgamecarousel_BasicGameCarouselItemMediaContainer.gpfocuswithin > .basicgamecarousel_CarouselGameLabelWrapper {
+  translate: 0 calc(-1 * var(--halo-gap));
+}
+
+.basicgamecarousel_BasicGameCarousel .basicgamecarousel_CarouselCapsuleBackgroundGlow {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--halo-radius-card);
+  overflow: hidden;
+  filter: blur(22px) saturate(1.8) brightness(1.15);
+  /* On the wide first capsule Steam stretches the glow ~42x: a huge blurred band that costs a lot of GPU. */
+  transform: translateY(10px) scale(0.95, 1.05) !important;
+  transition: opacity 0.25s ease-out;
+  pointer-events: none;
+}
+
+.basicgamecarousel_BasicGameCarousel .gpfocuswithin ~ .basicgamecarousel_CarouselCapsuleBackgroundGlow {
+  animation: none !important;
+  opacity: 0.45 !important;
+}
+
+@keyframes halo-glow-breathe {
+  from {
+    transform: translateY(6px) scale(1.06);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(14px) scale(1.24);
+    opacity: 1;
+  }
+}
+
+/* Blur before scale keeps it cheap. */
+.appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow {
+  filter: blur(9px) saturate(1.35) brightness(0.75);
+  /* Pinned to the screen centre instead of the focused cell. */
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 134px;
+  height: 201px;
+  margin: -100.5px 0 0 -67px;
+  transform: scale(6) !important; 
+  transition: opacity 0.6s ease !important;
+}
+
+/* Steam's perspective makes every cover a stacking context, so the glow painted over the covers before it. */
+.cssgrid_CSSGrid .appportrait_Draggable {
+  position: relative;
+  perspective: none;
+  will-change: auto;
+}
+
+.cssgrid_CSSGrid .appportrait_LibraryItemBox.gpfocus,
+.cssgrid_CSSGrid .appportrait_HoversEnabled .appportrait_LibraryItemBox:hover {
+  transform: scale(1.06) !important;
+}
+
+.appportrait_HoversEnabled.gpfocuswithin > .appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow,
+.appportrait_HoversEnabled:hover > .appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow {
+  opacity: 1 !important;
+}
+
+/* Steam sizes and clips these boxes for an 18px title. */
+.basicgamecarousel_CarouselGameLabelWrapper,
+.basicgamecarousel_CarouselGameLabel,
+.basicgamecarousel_CarouselGameLabel .appportrait_PortraitMessage {
+  height: auto;
+  overflow: visible !important;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_Message .marquee_Container {
+  padding-bottom: 4px;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_SubMessage {
+  line-height: 18px !important;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_Message {
+  font-size: 48px !important;
+  font-weight: 700 !important;
+  line-height: 57px !important;
+  /* Tight: the title's box clips its overflow (long names scroll), which cut a wide shadow off in a rectangle. */
+  text-shadow: 0 1px 3px rgba(var(--halo-shadow-rgb), 0.35) !important;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_SubMessage,
+.basicgamecarousel_CarouselGameLabel .basicgamecarousel_SubMessage {
+  margin-top: 3px;
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  color: var(--halo-fg-dim) !important;
+  mix-blend-mode: normal !important;
+}
+
+.basicgamecarousel_ActionIcon {
+  display: none;
+}
+
+/* ---------- Capsules (home + library) ---------- */
+
+.appportrait_SteamDeckCompatIcon,
+.gamecapsule_DeckCompat {
+  display: none;
+}
+
+.appportrait_LibraryItemBox,
+.appportrait_LibraryItemBox .appportrait_PortraitImage,
+.appportrait_LibraryItemBox .libraryassetimage_Container,
+.appportrait_LibraryItemBox img.libraryassetimage_Image {
+  border-radius: var(--halo-radius-capsule);
+}
+
+.appportrait_LibraryItemBox {
+  filter: none !important;
+  box-shadow: 0 4px 12px rgba(var(--halo-shadow-rgb), 0.3) !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox::after {
+  display: none;
+}
+
+.BasicUI .appportrait_LibraryItemBox.Focusable:focus,
+.appportrait_LibraryItemBox.gpfocus {
+  outline: 2px solid var(--halo-focus) !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--halo-shadow-lift) !important;
+  animation: none !important;
+}
+
+.appportrait_AppPortraitBanner {
+  background-color: var(--halo-accent); 
+  color: var(--halo-base);
+}
+
+/* The banner is in its own box at the cover top: scaled about the cover's centre (67px, 100.5px) to grow with it. */
+.appportrait_AppPortraitBannerContainer {
+  transform-origin: 67px 100.5px !important;
+  transition: transform 0.1s cubic-bezier(0.16, 0.86, 0.43, 0.99) !important;
+}
+
+.appportrait_Draggable.gpfocuswithin .appportrait_AppPortraitBannerContainer,
+.appportrait_HoversEnabled .appportrait_Draggable:hover .appportrait_AppPortraitBannerContainer {
+  transform: scale(1.06) !important;
+}
+
+/* Own GPU layers, or the banner text re-rasterises every frame and twitches against the cover. */
+.cssgrid_CSSGrid .appportrait_LibraryItemBox,
+.appportrait_AppPortraitBannerContainer {
+  will-change: transform;
+  backface-visibility: hidden;
+  /* Focus lift: cover and banner on the same curve and duration, or the banner lags and twitches. */
+  transition: transform var(--halo-spring-duration) var(--halo-spring) !important;
+}
+
+.cssgrid_CSSGrid .appportrait_LibraryItemBox.gpfocus {
+  box-shadow: 0 14px 30px rgba(var(--halo-shadow-rgb), 0.55) !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox.gpfocus::after {
+  /* The layer stays put with the cover radius, so the moving sweep inside it is always clipped to the cover. */
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background-image: linear-gradient(110deg, transparent 0%, transparent 40%, rgba(var(--halo-shine-rgb), 0.09) 46%, rgba(var(--halo-shine-rgb), 0.225) 50%, rgba(var(--halo-shine-rgb), 0.09) 54%, transparent 60%, transparent 100%) !important;
+  background-color: transparent !important;
+  background-size: 300% 100% !important;
+  background-repeat: no-repeat !important;
+  /* No !important: it would override the sweep animation. */
+  background-position: 100% 0;
+  mix-blend-mode: normal;
+  transform: none !important;
+  opacity: 0;
+  transition: none !important;
+  animation: halo-sheen 600ms ease-in-out 60ms 1 both !important;
+  pointer-events: none;
+}
+
+@keyframes halo-sheen {
+  0% { background-position: 100% 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { background-position: 0% 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cssgrid_CSSGrid .appportrait_LibraryItemBox,
+  .appportrait_AppPortraitBannerContainer {
+    transition: none !important;
+  }
+
+  .BasicUI .appportrait_LibraryItemBox.gpfocus::after {
+    display: none !important;
+  }
+}
+
+/* Steam sets 42px between rows and ~22px between columns; rows get 22px too. Steam keeps the grid starting from row
+   1, so this doesn't upset its loading. */
+.cssgrid_CSSGrid.appgrid_YourCollection {
+  row-gap: 22px !important;
+}
+
+/* Steam replaces scrolled-out rows with spacers sized rows × (201 + 42); with 22px gaps they are zoomed by 223/243. */
+.cssgrid_Container:has(> .cssgrid_CSSGrid.appgrid_YourCollection) {
+  height: auto !important;
+}
+
+.cssgrid_Container:has(> .cssgrid_CSSGrid.appgrid_YourCollection) > div:not(.cssgrid_CSSGrid) {
+  zoom: calc(223 / 243);
+}
+
+/* ProtonDB plugin's rating dots on the cards: the rating stays on the game page. */
+.protondb-grid-dot {
+  display: none !important;
+}

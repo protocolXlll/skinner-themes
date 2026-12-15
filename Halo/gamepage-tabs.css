@@ -1,0 +1,709 @@
+/* Halo: the game page below the play row — tab row, Activity, Your stuff, Community, Game Info. */
+
+:root {
+  /* Screenshots, review and notes rows: the button's height plus --halo-inset above and below. */
+  --halo-note-row: calc(var(--halo-row) + 2 * var(--halo-inset));
+}
+
+/* Once scrolled, the sticky tab row sits over the art. */
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_TabHeaderRowWrapper::before {
+  background: var(--halo-bg-grain), var(--halo-base) !important;
+  background-blend-mode: overlay, normal !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+/* Up under the header only while pinned: the beta keeps ScrolledDown after "Scroll to top", and the band
+   showed above the screen edge. */
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper::before {
+  top: calc(-1 * var(--basicui-header-height, 40px));
+}
+
+.BasicUI .appdetailssection_AppDetailsSectionContainer {
+  border-radius: var(--halo-radius-card);
+}
+
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection {
+  background: rgba(var(--halo-fg-rgb), 0.05);
+}
+
+.appactivityday_PartnerEvent {
+  border: none !important;
+  border-image: none !important;
+  border-radius: var(--halo-radius-card);
+  overflow: hidden;
+}
+
+._b5AGtz9j_PartnerEventMediumImage_Title {
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+  color: var(--halo-fg) !important;
+}
+
+._b5AGtz9j_PartnerEventMediumImage_Summary {
+  color: var(--halo-fg-dim) !important;
+}
+
+.appactivityday_AppActivityDate {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 700;
+  letter-spacing: 0 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+.appdetailssectionheader_LabelText,
+.appdetailssection_AppDetailsSection h2 {
+  letter-spacing: -0.3px !important;
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_PostTextEntryArea:focus {
+  background-color: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.posttextentry_PostTextEntryArea::placeholder {
+  font-style: normal !important;
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_Controls .posttextentry_PostButton {
+  border-radius: var(--halo-radius-item);
+  background: rgba(var(--halo-fg-rgb), 0.1);
+  color: var(--halo-fg);
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_Controls .posttextentry_PostButton.gpfocus,
+.BasicUI .posttextentry_PostTextEntry .posttextentry_Controls .posttextentry_PostButton:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* "Scroll to top" is hidden: it leaves focus deep in the feed, and the next press down stops the page half way, the
+   feed's bottom under the screen edge (a Steam bug, same without the theme). The beta button has no name in
+   the class table, so its hash too. */
+.smartscrollcontainer_ScrollToTopButton,
+[class*="e8-rf3Iuvpw-"] {
+  display: none;
+}
+
+/* Solid, not tinted: over the flat page a tint looked the same but let the background grain through. */
+._b5AGtz9j_PartnerEventMediumImage,
+._b5AGtz9j_EventHeadline,
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection,
+._iE3ZBm74_CommunityItem {
+  background: var(--halo-glass-light), var(--halo-base) !important;
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+}
+
+/* Steam's 1px side border on a day inset its cards, and the post box stopped 18px short of the right edge. */
+._b5AGtz9j_AppActivityDay {
+  border-left-width: 0;
+  border-right-width: 0;
+}
+
+._b5AGtz9j_PartnerEventMediumImage_Container,
+._b5AGtz9j_PartnerEventMediumImage_Container:hover {
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+._b5AGtz9j_PartnerEventMediumImage,
+._b5AGtz9j_EventHeadline {
+  border-radius: var(--halo-radius-card);
+}
+
+._b5AGtz9j_EventHeadline {
+  padding: var(--halo-inset) !important;
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_PostTextEntryArea {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--halo-glass-light), var(--halo-base);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  min-height: var(--halo-row);
+  border-radius: var(--halo-radius-item);
+  padding: var(--halo-row-pad-y) 15px;
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+._iE3ZBm74_CommunityItem,
+._rKoMOS7e_Collection {
+  border-radius: var(--halo-radius-card) !important;
+  overflow: hidden;
+}
+
+._iE3ZBm74_MenuButton {
+  border-radius: 7px;
+}
+
+._ss4TzIku_Portrait,
+._ss4TzIku_Portrait ._hZCRXDi9_Container {
+  border-radius: var(--halo-radius-item) !important;
+  overflow: hidden;
+}
+
+._Sov3kVzf_AppDetailsButton.DialogButton,
+._HHMwTRM0_NoteLink.DialogButton,
+._SYeeec59_Anchor,
+._ss4TzIku_Details {
+  border-radius: var(--halo-radius-item) !important;
+}
+
+._SYeeec59_Anchor,
+._ss4TzIku_Details {
+  background: rgba(var(--halo-fg-rgb), 0.1) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--halo-fg-rgb), 0.08);
+}
+
+/* Steam rounds the focus ring 10px, which left it off the 18.85px card corners. */
+
+/* Links and "Details" are controls: focus fills them white like every button, and the ring overlay is hidden. */
+._SYeeec59_Anchor.gpfocus,
+._ss4TzIku_Details.gpfocus {
+  background: var(--halo-focus) !important;
+  box-shadow: none !important;
+}
+
+._SYeeec59_Anchor.gpfocus,
+._SYeeec59_Anchor.gpfocus *,
+._ss4TzIku_Details.gpfocus,
+._ss4TzIku_Details.gpfocus * {
+  color: var(--halo-focus-fg) !important;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailssectionheader_SectionHeader {
+  margin-bottom: 6px;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailssection_AppDetailsSection h2 {
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+}
+
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection > .appdetailssection_Body {
+  padding: var(--halo-inset);
+}
+
+.appdetailsscreenshotssection_NoRecent,
+.appdetailsreviewsection_PlayedForTime {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--halo-fg-dim) !important;
+}
+
+.appdetailsbutton_AppDetailsButton.DialogButton,
+.appdetailsnotessection_NoteLink.DialogButton {
+  min-height: var(--halo-row);
+  padding: 0 15px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+}
+
+.appdetailsbutton_AppDetailsButton.DialogButton {
+  margin-top: var(--halo-inset);
+}
+
+/* Your stuff as settings rows. Steam's boxes stay (they are gamepad navigation nodes); the title is laid over the card
+   in the same grid cell instead of above it. */
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) {
+  display: grid !important;
+  grid-template: auto / minmax(0, 1fr);
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) > * {
+  grid-area: 1 / 1;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) > .appdetailssectionheader_SectionHeader {
+  z-index: 1;
+  align-self: start;
+  height: auto !important;
+  margin: 0 !important;
+  /* Title and note (20 + 16) centred in the row. */
+  padding: calc((var(--halo-note-row) - 36px) / 2) 0 0 15px !important;
+  pointer-events: none;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) > .appdetailssectionheader_SectionHeader * {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) > .appdetailssectionheader_SectionHeader,
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) > .appdetailssectionheader_SectionHeader * {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink):not(:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime)) > .appdetailssectionheader_SectionHeader {
+  padding-top: calc((var(--halo-note-row) - 20px) / 2) !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_AppDetailsSectionContainer {
+  margin: 0 !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_Body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 15px;
+  min-height: var(--halo-note-row);
+  height: var(--halo-note-row);
+  box-sizing: border-box;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_Body > :not(button):not(.Panel) {
+  grid-column: 1;
+  padding: 25.85px 8.1px 0 !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailsscreenshotssection_NoRecent,
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailsreviewsection_PlayedForTime {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_Body > button,
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_Body > .Panel {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center !important;
+}
+
+/* Steam draws these glyphs 30px tall. */
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailsscreenshotssection_NoRecent svg,
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailsscreenshotssection_NoRecent img {
+  height: 16px !important;
+  width: auto !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailsscreenshotssection_NoRecent * {
+  min-height: 0 !important;
+}
+
+/* Steam gives the screenshot note a fixed 64px height. */
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_Body > .appdetailsscreenshotssection_NoRecent {
+  height: auto !important;
+  align-items: center !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailsbutton_AppDetailsButton.DialogButton {
+  margin-top: 0 !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) + .appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) {
+  margin-top: -16px !important;
+}
+
+/* :has can't nest inside :has, so "a row followed by another" is spelled out. */
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink):not(:last-child) .appdetailssection_AppDetailsSectionContainer {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  box-shadow: var(--halo-glass-highlight), inset 1px 0 0 var(--halo-rim), inset -1px 0 0 var(--halo-rim) !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) + .appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_AppDetailsSectionContainer {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  background: var(--halo-base) !important;
+  box-shadow: inset 0 1px 0 var(--halo-rim), inset 1px 0 0 var(--halo-rim), inset -1px 0 0 var(--halo-rim), inset 0 -1px 0 var(--halo-rim) !important;
+}
+
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) + .appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink):not(:last-child) .appdetailssection_AppDetailsSectionContainer {
+  box-shadow: inset 0 1px 0 var(--halo-rim), inset 1px 0 0 var(--halo-rim), inset -1px 0 0 var(--halo-rim) !important;
+}
+
+/* One width: the widest label ("Go to my media library", 184px); a longer one (another language) still widens its own. */
+.appdetailssection_AppDetailsSection:has(.appdetailsscreenshotssection_NoRecent, .appdetailsreviewsection_PlayedForTime, .appdetailsnotessection_NoteLink) .appdetailssection_Body button.DialogButton {
+  min-width: 184px !important;
+  justify-content: center !important;
+}
+
+/* Steam's dark shadow behind the game info is not shown. */
+.appdetailsgameinfopanel_InnerContainer,
+.basicappdetailssectionstyler_GameInfoQuickLinks {
+  box-sizing: border-box;
+  padding: var(--halo-inset) !important;
+  border-radius: var(--halo-radius-card) !important;
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  /* Solid: the grain stays on the background. */
+  background: var(--halo-glass-light), var(--halo-surface);
+}
+
+/* Steam runs the link scroller to the screen edges with negative margins; inside the panel it runs between its padding. */
+.basicappdetailssectionstyler_GameInfoQuickLinks {
+  overflow: hidden;
+  margin-top: var(--halo-gap) !important;
+}
+
+.basicappdetailssectionstyler_GameInfoQuickLinks > div {
+  margin: 0 !important;
+  width: 100%;
+}
+
+.basicappdetailssectionstyler_GameInfoQuickLinks ._3CJctA7pLVdwHzNF5JmORE {
+  padding: 0 !important;
+}
+
+._ss4TzIku_DeckVerifiedInfo {
+  overflow: hidden;
+  padding: var(--halo-inset) var(--halo-inset) var(--halo-inset) var(--halo-text-inset);
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-glass-light), var(--halo-surface-raised);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px rgba(var(--halo-fg-rgb), 0.08);
+}
+
+/* The compatibility tool note moves onto the compatibility bar, where it had room. */
+.appdetailsgameinfopanel_Container {
+  display: grid;
+}
+
+.appdetailsgameinfopanel_Container > * {
+  grid-column: 1;
+}
+
+.appdetailsgameinfopanel_Container > .appdetailsgameinfopanel_CompatToolContainer {
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+  z-index: 1;
+  max-width: 58%;
+  padding: 0 15px 0 0;
+  text-align: right;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--halo-fg-dim);
+  pointer-events: none;
+  /* The note sits on the bar, so it takes the bar's row offset too. */
+  margin-top: var(--halo-gap);
+}
+
+.appdetailsgameinfopanel_Container > .appdetailsgameinfopanel_CompatToolContainer:empty {
+  display: none;
+}
+
+.appdetailsgameinfopanel_Container > .appdetailsgameinfopanel_InnerContainer {
+  grid-row: 1;
+}
+
+.appdetailsgameinfopanel_InnerContainer + div {
+  grid-row: 2;
+  margin-top: var(--halo-gap);
+}
+
+.appdetailsgameinfopanel_InnerContainer + div > div {
+  margin-top: 0;
+}
+
+.appdetailsgameinfocontainer_AppGameInfoContainer {
+  margin-bottom: 0 !important;
+}
+
+.basicappdetailssectionstyler_GameInfoQuickLinks + * {
+  margin-top: var(--halo-section-gap) !important;
+}
+
+/* Activity events with a body: headline and body are one card (Steam: a square bluish block under a rounded headline). */
+._b5AGtz9j_EventHeadline:has(+ .appactivityday_EventBody) {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  box-shadow: var(--halo-glass-highlight), inset 1px 0 0 var(--halo-rim), inset -1px 0 0 var(--halo-rim) !important;
+}
+
+.appactivityday_EventBody {
+  background: var(--halo-base) !important;
+  border-radius: 0 0 var(--halo-radius-card) var(--halo-radius-card);
+  box-shadow: inset 0 1px 0 var(--halo-rim), inset 1px 0 0 var(--halo-rim), inset -1px 0 0 var(--halo-rim), inset 0 -1px 0 var(--halo-rim) !important;
+  overflow: hidden;
+}
+
+/* Steam pulls the body's scroller 12px past the card's edges and pads it back. */
+.appactivityday_EventBody > .Panel > div {
+  margin: 0 !important;
+}
+
+.appactivityday_EventBody ._3fiHsLeD_6rtm6bM9lHlVL {
+  padding: var(--halo-inset) 0;
+}
+
+.appactivityday_EventBody ._3CJctA7pLVdwHzNF5JmORE {
+  padding: 0 var(--halo-inset) !important;
+}
+
+/* Our corners on achievement icons and trading cards, so the focus ring follows them. */
+
+/* Steam's own margins on items are dropped on the outer side. */
+
+/* ===== Game page components: one format everywhere on the game page ===== */
+
+/* The focusable part is either the whole item or just the icon box; both get the icon's corners. */
+.basicappdetailssectionstyler_AppDetailsRoot :has(> .appdetailsachievementssection_AchievementHoverContainer) {
+  background: transparent !important;
+  border-radius: var(--halo-radius-item) !important;
+  padding: 0 10px 0 0 !important;
+  margin: 0 var(--halo-gap) 0 0 !important;
+  box-shadow: none !important;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_AchievementHoverContainer {
+  border-radius: var(--halo-radius-item);
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .achievementiconbase_AchievementIconWrapper {
+  margin: 0;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .achievementiconbase_AchievementIconWrapper,
+.basicappdetailssectionstyler_AppDetailsRoot .achievementiconbase_Icon {
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_TextSection {
+  margin-left: 9px;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_Name {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  color: var(--halo-fg) !important;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_Desc {
+  font-weight: 500 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_Stats {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+/* Post-game summary: Steam draws a flat grey box. */
+.spotlightgameplaysummary_GamePlaySummaryHeader {
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+  padding: 0 0 6px !important;
+}
+
+.spotlightgameplaysummary_SummaryCarouselContainer {
+  background: var(--halo-glass-light), var(--halo-base) !important;
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim) !important;
+  border-radius: var(--halo-radius-card) !important;
+  padding: var(--halo-inset) !important;
+  overflow: hidden;
+}
+
+.spotlightgameplaysummary_SummaryCarouselScrollingContainer {
+  padding: 0 !important;
+}
+
+.spotlightgameplaysummary_SummaryContainer {
+  margin: 0 var(--halo-gap) 0 0 !important;
+}
+
+.spotlightgameplaysummary_EventHeaderBlock {
+  padding: 4px 8.1px var(--halo-inset) !important;
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  height: auto !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+/* Steam draws it as a darker square band. */
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailssection_Highlight {
+  background: transparent;
+  padding: var(--halo-inset) 15px;
+  margin: 0;
+  box-shadow: inset 0 -1px 0 var(--halo-rim);
+}
+
+.appdetailsachievementssection_AchievementCarouselItem {
+  background: transparent !important;
+  padding: 0;
+  margin: 0 var(--halo-gap) 0 0;
+  border-radius: var(--halo-radius-item);
+}
+
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed {
+  padding: 0 10px 0 0;
+}
+
+.appdetailsachievementssection_CarouselIcon,
+.appdetailsachievementssection_CarouselIcon img {
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+.appdetailsachievementssection_LockedAchievementsLabel,
+.appdetailstradingcardssection_CardsLeft {
+  padding: 0 8.1px;
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+  color: var(--halo-fg-dim);
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailstradingcardssection_CardContainer,
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailstradingcardssection_CardImage {
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailstradingcardssection_CardContainer {
+  border-color: transparent;
+  background-color: rgba(var(--halo-fg-rgb), 0.06) !important;
+}
+
+.appdetailsdlcsection_Gloss,
+.basicappdetailssectionstyler_AppDetailsRoot .libraryassetimage_LandscapeImage {
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+/* An inline image left 4.6px under the icon inside its focus box, so the ring sat lower at the bottom. */
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_CarouselIcon,
+.basicappdetailssectionstyler_AppDetailsRoot .achievementiconbase_AchievementIconWrapper {
+  line-height: 0;
+}
+
+/* Inline-block in a block item: it sat on the text baseline. */
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_CarouselIcon {
+  display: block;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailsachievementssection_CarouselIcon img,
+.basicappdetailssectionstyler_AppDetailsRoot .achievementiconbase_Icon {
+  display: block;
+}
+
+/* Steam pushes the share of players to the bottom. */
+.appdetailsachievementssection_AchivementCarouselItemDetails {
+  justify-content: flex-start;
+  padding: 0 0 0 9px;
+}
+
+.appdetailsachievementssection_AchivementCarouselItemDetails .appdetailsachievementssection_GlobalStatLabel,
+.appdetailsachievementssection_AchivementCarouselItemDetails .appdetailsachievementssection_Stats {
+  margin-top: 4px !important;
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+/* Steam's 10px margin inside the focus box drew the ring wider than the card. */
+.basicappdetailssectionstyler_AppDetailsRoot ._20mFRtBlmlH4r-Nhl4P2kO {
+  margin: 0;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailstradingcardssection_TradingCardCarouselItem {
+  margin: 0 var(--halo-gap) 0 0;
+}
+
+/* Steam adds 8px under the capsules. */
+.appdetailsdlcsection_DLC {
+  min-height: 0;
+  row-gap: 0 !important;
+}
+
+/* ===== Type, fills and corners from the audit (tools/dsaudit.js) ===== */
+
+.basicappdetailssectionstyler_AppDetailsRoot .appdetailssectionheader_LabelText,
+.basicappdetailssectionstyler_CollectionsHeader {
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+}
+
+.appdetailsachievementssection_HighlightDiv,
+.appdetailsachievementssection_HighlightDiv span,
+.appdetailstradingcardssection_BadgeName,
+.appdetailsgameinfopanel_Title,
+.appdetailsgameinfopanel_GameDescription,
+.appdetailsprimarylinkssection_Text,
+.appactivityday_EventHeadline,
+.appactivityday_EventHeadline span,
+.appactivityday_WishlistLink,
+.posttextentry_Label,
+.appdetailsplaysection_PlayBarGameName {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+}
+
+.appdetailsachievementssection_UnlockedLabelPercent,
+.appdetailstradingcardssection_BadgeLevel,
+.appdetailscommunityfeed_Description,
+.appdetailscommunityfeed_DescriptionRow,
+.appdetailsgameinfopanel_Details {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+}
+
+.appdetailsachievementssection_UnlockedLabelPercent,
+.appdetailstradingcardssection_BadgeLevel {
+  color: var(--halo-fg-dim) !important;
+}
+
+.appdetailsgameinfopanel_CompatLabel,
+.appdetailscommunityfeed_GuideTitle,
+.appdetailsachievementssection_Achieved:not(:has(img)) {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+}
+
+/* Palette fills instead of Steam's blue-greys. */
+.appdetailscommunityfeed_BottomSection {
+  background: rgba(var(--halo-base-rgb), 0.72) !important;
+}
+
+.basicappdetailssectionstyler_AppDetailsRoot ._rKoMOS7e_Collection {
+  background-color: rgba(var(--halo-fg-rgb), 0.05);
+}
+
+._ss4TzIku_Details {
+  box-sizing: border-box;
+  height: var(--halo-bar);
+  display: flex;
+  align-items: center;
+  border-radius: var(--halo-radius-bar) !important;
+}
+
+.appdetailstradingcardssection_Badge {
+  margin: 0 9px 0 0 !important;
+}
+
+.PartnerEventMediumImage_Contents {
+  padding: var(--halo-inset) !important;
+}
+
+.appactivityday_PartnerEvent img {
+  border-radius: var(--halo-radius-item) !important;
+}
+
+.appactivityday_MediumImageContainer {
+  padding-right: var(--halo-text-inset) !important;
+}
+
+.appdetailscommunityfeed_AuthorSection {
+  padding: var(--halo-inset) !important;
+}
+
+.appdetailscommunityfeed_AuthorSection * {
+  margin-top: 0;
+  margin-bottom: 0;
+}

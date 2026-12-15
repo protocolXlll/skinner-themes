@@ -1,0 +1,652 @@
+/* Halo: Quick Access. Its window is wider than the screen shows: only the leftmost 348px are visible. */
+
+:root {
+  --halo-qam-w: 336px;
+  --halo-qam-rail: 59.15px; /* the tab rail; the panel takes the rest */
+}
+
+#QuickAccess-Menu.quickaccessmenu_QuickAccessMenu {
+  width: var(--halo-qam-w);
+  /* A gap under the header pill (the window starts 40px down the screen) and down to the window's bottom edge, level
+     with the home covers (Steam's window ends there). */
+  --halo-qam-top: calc(var(--halo-menu-top) - 40px);
+  margin: var(--halo-qam-top) 0 0 2px;
+  height: calc(100% - var(--halo-qam-top));
+  border-radius: var(--halo-radius-card);
+}
+
+/* Tab rail */
+.quickaccessmenu_Tabs {
+  width: var(--halo-qam-rail);
+}
+
+.quickaccessmenu_Tabs::before,
+.quickaccessmenu_Tabs::after {
+  display: none;
+}
+
+._2zh9IsDz_TabList {
+  margin: 0;
+}
+
+.quickaccessmenu_Tab {
+  --tab-height: 38px;
+  border-radius: var(--halo-radius-item);
+  background: transparent;
+  color: var(--halo-fg-dim);
+  animation: none !important;
+}
+
+.quickaccessmenu_Tab svg {
+  width: 19px;
+  height: 19px;
+}
+
+.quickaccessmenu_Tab.quickaccessmenu_Selected {
+  background: var(--halo-active) !important;
+  color: var(--halo-fg) !important;
+}
+
+.quickaccessmenu_Tab.gpfocus,
+.quickaccessmenu_Tab.quickaccessmenu_Selected.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* Content */
+
+/* Steam's 1px navy rules; the Menu's pair edges the panel's top and bottom while a game runs. */
+.quickaccessmenu_PanelOuterNav::before,
+.quickaccessmenu_PanelOuterNav::after,
+.quickaccessmenu_Menu::before,
+.quickaccessmenu_Menu::after {
+  display: none;
+}
+
+.quickaccessmenu_Title {
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--halo-fs-page); 
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  padding-left: 15.85px; 
+}
+
+.quickaccessmenu_TabGroupPanel {
+  max-width: calc(var(--halo-qam-w) - var(--halo-qam-rail)) !important;
+  padding-right: var(--halo-gap); 
+  box-sizing: border-box;
+}
+
+/* Fixed-width controls (sliders) would overflow the narrower card. */
+#QuickAccess-Menu .gamepaddialog_FieldChildrenWithIcon {
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Notifications: Quick Access draws them with standardtemplates (shorttemplates is the toasts' module). */
+.quickaccesscontrols_QuickAccessNotifications > div + div::before {
+  display: none;
+}
+
+/* Achievements and inventory items come inside a wrapper, so every notification is matched, not only direct children. */
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_PinnedTemplate {
+  margin: 0 6px 2px;
+  border-radius: var(--halo-radius-item);
+  animation: none !important;
+}
+
+.BasicUI .quickaccesscontrols_QuickAccessNotifications .standardtemplates_PinnedTemplate {
+  background: var(--halo-active);
+}
+
+.BasicUI .quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus,
+.BasicUI .quickaccesscontrols_QuickAccessNotifications .standardtemplates_PinnedTemplate.gpfocus {
+  background: var(--halo-focus) !important;
+}
+
+.quickaccesscontrols_QuickAccessNotifications .gpfocus .standardtemplates_Title,
+.quickaccesscontrols_QuickAccessNotifications .gpfocus .standardtemplates_StandardNotificationDescription,
+.quickaccesscontrols_QuickAccessNotifications .gpfocus .standardtemplates_Timestamp,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_PinnedTemplate.gpfocus,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_PinnedTemplate.gpfocus * {
+  color: var(--halo-focus-fg) !important;
+}
+
+.standardtemplates_Title {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 700 !important;
+}
+
+.standardtemplates_StandardNotificationDescription {
+  color: var(--halo-fg-dim) !important;
+}
+
+.standardtemplates_Timestamp {
+  color: rgba(var(--halo-fg-rgb), 0.4) !important;
+}
+
+.standardtemplates_StandardLogoDimensions {
+  width: var(--halo-bar) !important;
+  min-width: var(--halo-bar);
+  height: var(--halo-bar) !important;
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+.standardtemplates_StandardLogoDimensions img,
+.standardtemplates_StandardLogoDimensions > * {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+.quickaccesscontrols_PanelSectionTitle {
+  font-size: var(--halo-fs-title); 
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  color: var(--halo-fg);
+}
+
+/* The friends list is drawn on Steam's navy and wider than the card. */
+.friendlist.GamepadMode,
+.FriendsListSteamDeckTopSection {
+  background: transparent;
+}
+
+#quickaccess_content_999 button.DialogButton > div {
+  justify-content: flex-start !important;
+  gap: 12px;
+}
+
+/* Pressing Right in Friends opens chats beside the list: Steam slides the window out to its full width. */
+#QuickAccess-NA.QAMFriendExpanded #QuickAccess-Menu.quickaccessmenu_QuickAccessMenu {
+  width: calc(100% - 12px) !important;
+}
+
+#QuickAccess-NA.QAMFriendExpanded .quickaccessmenu_TabGroupPanel {
+  max-width: none !important;
+}
+
+.QAMFriendExpanded .multiChatDialog,
+.QAMFriendExpanded .SteamDeckChats {
+  background: transparent !important;
+}
+
+/* Collapsed, Steam keeps the chat column at zero width past the card's edge, but its contents overflowed into the card. */
+#QuickAccess-NA:not(.QAMFriendExpanded) .SteamDeckChats {
+  visibility: hidden;
+}
+
+/* Friends and chat: no dividing lines or navy fills; header, buttons and message box are light items, white in focus. */
+#QuickAccess-Menu .friendlist.GamepadMode,
+#QuickAccess-Menu .friendGroup,
+#QuickAccess-Menu .friend {
+  border: none;
+  box-shadow: none;
+}
+
+#QuickAccess-Menu .recentchatssteamdeck_RecentChatElement {
+  border-radius: var(--halo-radius-item);
+}
+
+#QuickAccess-Menu .recentchatssteamdeck_RecentChatElement.gpfocus {
+  background: var(--halo-focus) !important;
+}
+
+#QuickAccess-Menu .recentchatssteamdeck_RecentChatElement.gpfocus * {
+  color: var(--halo-focus-fg) !important;
+}
+
+/* A friend's chat header and a group's. */
+#QuickAccess-Menu .chatHeader.titleBarContainer {
+  margin: 0 var(--halo-inset);
+  border: none !important;
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-active) !important;
+  overflow: hidden;
+}
+
+#QuickAccess-Menu .chatHeader .chattabs_ChatTab,
+#QuickAccess-Menu .insetshadow_FriendListInsetShadowTop,
+#QuickAccess-Menu .ChatHistorySelector,
+#QuickAccess-Menu .FriendChatTypingNotification {
+  background: transparent;
+}
+
+#QuickAccess-Menu .FriendActionsButton,
+#QuickAccess-Menu .inviteAnotherFriendButton,
+#QuickAccess-Menu .chatroom_ChatRoomGroupControlsSteamDeck > .Focusable,
+#QuickAccess-Menu .NewChatGroupButton {
+  border-radius: var(--halo-radius-bar) !important;
+  background: var(--halo-active) !important;
+}
+
+#QuickAccess-Menu .FriendActionsButton.gpfocus,
+#QuickAccess-Menu .inviteAnotherFriendButton.gpfocus,
+#QuickAccess-Menu .chatroom_ChatRoomGroupControlsSteamDeck > .Focusable.gpfocus,
+#QuickAccess-Menu .NewChatGroupButton.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+#QuickAccess-Menu .FriendActionsButton.gpfocus svg,
+#QuickAccess-Menu .inviteAnotherFriendButton.gpfocus svg,
+#QuickAccess-Menu .chatroom_ChatRoomGroupControlsSteamDeck > .Focusable.gpfocus svg,
+#QuickAccess-Menu .NewChatGroupButton.gpfocus svg {
+  color: var(--halo-focus-fg) !important;
+  fill: currentColor !important;
+}
+
+#QuickAccess-Menu .FriendChatTimeStamp,
+#QuickAccess-Menu .preHorizDivider,
+#QuickAccess-Menu .horizDivider {
+  border: none !important;
+  background: none !important;
+}
+
+#QuickAccess-Menu .chatentry_chatEntryControls {
+  border-radius: var(--halo-radius-item) !important;
+  background: var(--halo-active) !important;
+  box-shadow: none !important;
+}
+
+/* Remote Play Together's title is a separate component with Steam's navy fade. */
+.remoteplay_QuickAccessTitle {
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+}
+
+.quickaccessmenu_KeyboardButton {
+  width: 38px !important;
+  height: 38px !important;
+  margin: 4px 0 4px 9px;
+  border: none !important;
+  border-radius: var(--halo-radius-item) !important;
+  background: transparent !important;
+  color: var(--halo-fg-dim) !important;
+  display: grid;
+  place-items: center;
+}
+
+.quickaccessmenu_KeyboardButton svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.quickaccessmenu_KeyboardButton.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* While a game runs: a full-height window with its own copy of the status pill (header.css) and Steam's button
+   footer at the bottom. A gap under the pill as outside a game, 48px below for the footer. */
+#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible {
+  margin-top: var(--halo-menu-top) !important;
+  height: calc(100% - var(--halo-menu-top) - 48px) !important;
+  /* Over a game nothing lies under it (gamescope blurs the game only for the main menu): filled like its header. */
+  --halo-qam-glass: var(--halo-over-game);
+}
+
+#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_HeaderContainer {
+  height: 0 !important;
+}
+
+/* Steam sets the battery readout at display size (24x40 icon, 36px text). */
+.quickaccesscontrols_BatterySectionContainer {
+  align-items: center;
+}
+
+.quickaccesscontrols_BatterySectionContainer .quickaccesscontrols_BatteryIcon {
+  margin-right: 8px;
+}
+
+.quickaccesscontrols_BatterySectionContainer .quickaccesscontrols_BatteryIcon svg {
+  display: block;
+  width: 13px;
+  height: auto;
+}
+
+.quickaccesscontrols_BatterySectionContainer .quickaccesscontrols_BatteryPercentageLabel {
+  align-self: center;
+  line-height: 24px;
+}
+
+/* The battery icon redrawn as a capsule (Steam: square outline, green level) as its background in its 19x33 grid. A low
+   battery's warning colour is left alone: only the green is replaced. */
+svg[viewBox="0 0 19 33"] {
+  /* Below full Steam shifts the level down past the body; clipped to the body (at 13px wide). */
+  clip-path: inset(0 1.71px 1.37px 1.71px round 2.39px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 33'%3E%3Crect x='6.58' y='1.02' width='5.85' height='2.92' rx='1.46' fill='white' fill-opacity='0.6'/%3E%3Crect x='2.5' y='4.5' width='14' height='26.5' rx='3.5' fill='white' fill-opacity='0.16'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+svg[viewBox="0 0 19 33"] > path:first-of-type {
+  fill: transparent;
+}
+
+svg[viewBox="0 0 19 33"] > svg {
+  clip-path: inset(0 round 2.5px);
+}
+
+svg[viewBox="0 0 19 33"] rect[fill="#59BF40"] {
+  fill: var(--halo-fg);
+}
+
+svg[viewBox="0 0 19 33"] > path:last-of-type:not(:first-of-type) {
+  fill: var(--halo-base);
+}
+
+/* Steam sizes the friends list at a fixed 300px, wider than the card. */
+#QuickAccess-NA:not(.QAMFriendExpanded) .FriendsListAndChatsSteamDeck > div:first-child,
+#QuickAccess-NA:not(.QAMFriendExpanded) .FriendsListAndChatsSteamDeck .friendlist.GamepadMode,
+#QuickAccess-NA:not(.QAMFriendExpanded) .FriendsListAndChatsSteamDeck .FriendsListSteamDeckTopSection,
+#QuickAccess-NA:not(.QAMFriendExpanded) .FriendsListAndChatsSteamDeck .FriendsListSteamDeckTabs,
+#QuickAccess-NA:not(.QAMFriendExpanded) .FriendsListAndChatsSteamDeck .FriendsListTabPanelContainer,
+#QuickAccess-NA:not(.QAMFriendExpanded) .FriendsListAndChatsSteamDeck .FriendsListTabPanel {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Steam forces tabs to 48px. */
+#QuickAccess-Menu .quickaccessmenu_Tabs .quickaccessmenu_Tab {
+  width: var(--halo-row);
+  min-height: var(--halo-row);
+  max-height: var(--halo-row);
+  margin: 2.2px 0 2.2px 3.8px;
+}
+
+#QuickAccess-Menu .gamepaddialog_Field:has(button.DialogButton) {
+  padding-top: 2.3px !important;
+  padding-bottom: 2.3px !important;
+  min-height: 0 !important;
+}
+
+#QuickAccess-Menu .gamepaddialog_Field:has(button.DialogButton)::after {
+  display: none !important;
+}
+
+#QuickAccess-Menu .gamepaddialog_Field button.DialogButton {
+  min-height: var(--halo-row);
+  height: var(--halo-row);
+  border-radius: var(--halo-radius-item);
+}
+
+/* Content scrolling up is cut a gap under the title, not flush against it. */
+#QuickAccess-Menu .quickaccessmenu_TabGroupPanel {
+  margin-top: var(--halo-gap);
+  padding-top: 0;
+}
+
+#QuickAccess-Menu .quickaccesscontrols_PanelSection {
+  margin-bottom: var(--halo-section-gap);
+}
+
+/* Its own window: it cannot blur what lies under it. */
+
+#QuickAccess-Menu.quickaccessmenu_QuickAccessMenu,
+#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible {
+  background: var(--halo-qam-glass, var(--halo-glass-dark)) !important;
+  box-shadow: var(--halo-glass-dark-edge) !important;
+  backdrop-filter: none !important;
+}
+
+/* Steam's black hint strip at the bottom while a game runs. Visibility, not display: none, so its transitions still run. */
+#Footer.footer_BasicFooter {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* The sticky title had no fill: on long pages (Decky plugins) content scrolled under it and overlapped. */
+#QuickAccess-Menu .quickaccessmenu_Title {
+  position: relative !important;
+}
+
+/* A Decky plugin page's title beside its back button: level 2, one line, ellipsis. */
+#QuickAccess-Menu .quickaccessmenu_Title:has(.quickaccessmenu_Title) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px;
+  padding-top: 0 !important;
+}
+
+#QuickAccess-Menu .quickaccessmenu_Title .quickaccessmenu_Title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 !important;
+  font-size: var(--halo-fs-title) !important;
+  line-height: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  gap: var(--halo-inset);
+}
+
+/* Sections as cards, like settings: a section is its title then its rows with no element around the rows, so the
+   section's ::before is the card. Decky plugin pages included. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection:has(> .quickaccesscontrols_PanelSectionRow) {
+  position: relative;
+  z-index: 0;
+}
+
+#QuickAccess-Menu .quickaccesscontrols_PanelSection:has(> .quickaccesscontrols_PanelSectionRow)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-light), rgba(var(--halo-shine-rgb), 0.05);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-hairline);
+  pointer-events: none;
+}
+
+/* Some plugins put empty elements between the title and the first row. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection:has(> .quickaccesscontrols_PanelSectionTitle:first-child):has(> .quickaccesscontrols_PanelSectionRow)::before {
+  top: 30px;
+}
+
+#QuickAccess-Menu .quickaccesscontrols_PanelSectionTitle {
+  padding-bottom: 0;
+  margin-bottom: 6px;
+}
+
+#QuickAccess-Menu .gamepaddialog_FieldLabel,
+#QuickAccess-Menu .gamepadslider_LabelText {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  color: var(--halo-fg);
+}
+
+#QuickAccess-Menu ._2I8sf9EcaeDafQVkGR4nOC,
+#QuickAccess-Menu .quickaccesscontrols_BatteryProjectedValue {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--halo-fg-soft);
+}
+
+#QuickAccess-Menu .gamepaddialog_FieldDescription {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+#QuickAccess-Menu .gamepadslider_SliderNotchLabel,
+#QuickAccess-Menu .quickaccesscontrols_BatteryProjectedLabel {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--halo-fg-dim);
+}
+
+#QuickAccess-Menu .quickaccesscontrols_BatteryPercentageLabel {
+  font-size: var(--halo-fs-title); 
+  font-weight: 700;
+}
+
+/* The performance profile block is its section's heading: the card starts below it (24 title + 2 + 16 line + 6 gap). */
+
+/* The row rule's 4px inset cut the title's top; the fill wraps the heading instead. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection .gamepaddialog_Field.gamepaddialog_HighlightOnFocus._DcKEKOTS_PerfProfileInfo.gpfocus::before,
+#QuickAccess-Menu .quickaccesscontrols_PanelSection .gamepaddialog_Field.gamepaddialog_HighlightOnFocus._DcKEKOTS_PerfProfileInfo.gpfocuswithin::before {
+  inset: calc(-1 * var(--halo-inset)) 0 -5px !important;
+}
+
+#QuickAccess-Menu ._DcKEKOTS_PerfProfileInfo::after {
+  opacity: 0 !important;
+}
+
+#QuickAccess-Menu ._DcKEKOTS_PerfProfileInfo .gamepaddialog_FieldLabelRow {
+  margin: 0;
+}
+
+#QuickAccess-Menu ._DcKEKOTS_PerfProfileInfo ._DcKEKOTS_Heading {
+  height: 24px;
+  align-items: center;
+}
+
+#QuickAccess-Menu ._DcKEKOTS_PerfProfileInfo ._DcKEKOTS_Heading ._DcKEKOTS_Text {
+  padding: 0;
+  font-size: var(--halo-fs-title);
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--halo-fg);
+}
+
+#QuickAccess-Menu ._DcKEKOTS_PerfProfileInfo ._DcKEKOTS_SubHeading {
+  padding: 2px 0 0;
+}
+
+#QuickAccess-Menu ._DcKEKOTS_PerfProfileInfo ._DcKEKOTS_SubHeading ._DcKEKOTS_Text {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+#QuickAccess-Menu .quickaccesscontrols_PanelSection:has(> .quickaccesscontrols_PanelSectionRow:first-child ._DcKEKOTS_PerfProfileInfo)::before {
+  top: 48px;
+}
+
+/* The focus fill sits --halo-inset from the card's sides: full-width it ran past the card's rounded corners. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before,
+#QuickAccess-Menu .quickaccesscontrols_PanelSection .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::before {
+  inset: 4px var(--halo-inset) !important;
+  border-radius: var(--halo-radius-item) !important;
+}
+
+#QuickAccess-Menu .quickaccesscontrols_PanelSection .gamepaddialog_Field:has(button.DialogButton):not(:has(.gamepaddialog_FieldLabel)) {
+  padding: var(--halo-inset) !important;
+}
+
+/* Decky draws its title inside its scroll area (Steam's tabs keep theirs above it). */
+#QuickAccess-Menu .quickaccessmenu_TabGroupPanel:has(> .quickaccessmenu_Title) {
+  margin-top: 0 !important;
+}
+
+#QuickAccess-Menu .quickaccessmenu_TabGroupPanel > .quickaccessmenu_Title {
+  margin-bottom: var(--halo-gap);
+}
+
+/* Without the gap the first row (Frame Limit) began above the card and its focus fill showed above it. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSectionRow:has(._DcKEKOTS_PerfProfileInfo) {
+  margin-bottom: 8.9px !important; 
+}
+
+/* 2.9px + the fill's 4px inset = --halo-inset from the card's top and bottom. Between rows the fill keeps 4px. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection > .quickaccesscontrols_PanelSectionRow:nth-child(1 of .quickaccesscontrols_PanelSectionRow):not(:has(._DcKEKOTS_PerfProfileInfo)) {
+  padding-top: 2.9px !important; /* Padding, not margin: a margin collapsed into the title's 6px gap. */
+}
+
+#QuickAccess-Menu .quickaccesscontrols_PanelSection > .quickaccesscontrols_PanelSectionRow:nth-last-child(1 of .quickaccesscontrols_PanelSectionRow:not(:empty)) {
+  padding-bottom: 2.9px;
+}
+
+/* Each field is a row of its own: the last one's separator ran along the card's bottom edge. Steam may end a section
+   with an empty row (Brightness), so the last row is the last with content. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection > .quickaccesscontrols_PanelSectionRow:nth-last-child(1 of .quickaccesscontrols_PanelSectionRow:not(:empty)) > .gamepaddialog_Field::after {
+  display: none; /* components.css shows it again on the focused row */
+}
+
+/* Decky ends a section with an empty 10px spacer. */
+#QuickAccess-Menu .quickaccesscontrols_PanelSection > div:last-child:not(.quickaccesscontrols_PanelSectionRow):not(.quickaccesscontrols_PanelSectionTitle):empty {
+  padding: 0 !important;
+}
+
+/* Steam's 10px padding on a 28px row squashed these buttons. */
+#QuickAccess-Menu .quickaccessmenu_Title button.DialogButton {
+  width: var(--halo-bar) !important;
+  min-width: var(--halo-bar) !important;
+  min-height: var(--halo-bar);
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--halo-radius-bar) !important;
+}
+
+#QuickAccess-Menu .quickaccessmenu_Title button.DialogButton svg {
+  margin: 0 !important;
+}
+
+#QuickAccess-Menu .TabPanelHeader {
+  font-size: var(--halo-fs-title) !important;
+}
+
+#QuickAccess-Menu .groupName,
+#QuickAccess-Menu .groupCount,
+#QuickAccess-Menu .friendslist_LastMessage,
+#QuickAccess-Menu .personanameandstatus_richPresence,
+#QuickAccess-Menu .personanameandstatus_gameName,
+#QuickAccess-Menu .emptyChatDialogs {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+#QuickAccess-Menu .recentchatssteamdeck_Time {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+}
+
+#QuickAccess-Menu .standardtemplates_PinnedBody,
+#QuickAccess-Menu .standardtemplates_StandardNotificationDescription,
+#QuickAccess-Menu .standardtemplates_StandardNotificationSubText,
+#QuickAccess-Menu .standardtemplates_StandardNotificationSubText * {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+/* Plugin header buttons keep bar corners (their own, more specific rule). */
+#QuickAccess-Menu .DialogButton {
+  border-radius: var(--halo-radius-item);
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+/* Steam stacks the tab icons from the top. */
+#QuickAccess-Menu .quickaccessmenu_Tabs {
+  justify-content: center;
+}
+
+/* Quick Settings, the Wi-Fi toggle's icon: Steam fans the arcs out of the bottom-left corner; turned upright like the
+   header's Wi-Fi. Upright the fan is wider than the box, so a touch smaller and lifted back to the centre (viewBox
+   units; the paths are the only ones in Steam starting so). */
+.gamepaddialog_FieldIcon svg > path[d^="M3.55554"] {
+  transform-box: view-box;
+  transform-origin: center;
+  transform: translateY(-4.5px) rotate(-45deg) scale(0.88);
+}

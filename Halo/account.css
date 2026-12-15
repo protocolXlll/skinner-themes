@@ -1,0 +1,198 @@
+/* Halo: the account page (Steam menu > profile). */
+
+:root {
+  --halo-account-top: 25.86px; /* the page's top padding */
+}
+
+/* Four classes: components.css shows the line again on the focused row. */
+.accountpanel_AccountPanelPage .gamepaddialog_Field.gamepaddialog_Field.gamepaddialog_Field::after {
+  display: none !important;
+}
+
+.gamepadpage_GamepadPage.halo-page-account {
+  --halo-deck-logo: none;
+  /* Steam pads the dialog 27.59px at the sides and keeps 40px under it for a footer this page doesn't show. */
+  padding-bottom: 0 !important;
+  background:
+    var(--halo-bg-grain),
+    var(--halo-page-gradient) !important;
+  background-blend-mode: overlay, normal !important;
+}
+
+/* Steam spreads three fixed-width tiles apart and gives each 10px above and 5px below. */
+.accountpanel_AccountPanelPage > .DialogThreeColLayout {
+  gap: var(--halo-gap) !important;
+}
+
+.accountpanel_AccountPanelPage .accountpanel_FatButton {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: var(--halo-radius-card) !important;
+  /* The tiles sit straight on the page, and its grain showed through their tint. */
+  backdrop-filter: var(--halo-frost);
+}
+
+/* One class more than the button label rule above. */
+.accountpanel_AccountPanelPage .DialogButton .accountpanel_Details,
+.accountpanel_AccountPanelPage .DialogButton .accountpanel_Details * {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+}
+
+/* Steam stacks everything in one column and the page scrolled. Children, in Steam's order: 1 header, 2 status,
+   3 Do Not Disturb, 4 tiles, 5 friend code, 6 account. With the dialog's paddings the section fills the screen
+   exactly; any less and Steam centres the dialog. */
+.accountpanel_AccountPanelPage {
+  display: grid !important;
+  /* The account row holds the name and two buttons. */
+  grid-template-columns: 5fr 6fr;
+  grid-template-rows: auto 1fr auto auto auto;
+  grid-template-areas:
+    "head head"
+    "head head"
+    "tiles tiles"
+    "left-a right-a"
+    "left-b right-b";
+  column-gap: var(--halo-gap);
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--halo-account-top) - var(--halo-gap));
+  padding-bottom: 0 !important;
+}
+
+.accountpanel_AccountPanelPage > :nth-child(1) { grid-area: head; }
+.accountpanel_AccountPanelPage > :nth-child(2) { grid-area: left-a; }
+.accountpanel_AccountPanelPage > :nth-child(3) { grid-area: left-b; }
+.accountpanel_AccountPanelPage > :nth-child(4) { grid-area: tiles; margin-bottom: var(--halo-gap); }
+.accountpanel_AccountPanelPage > :nth-child(5) { grid-area: right-a; }
+.accountpanel_AccountPanelPage > :nth-child(6) { grid-area: right-b; }
+
+/* The two cards are the section's ::before and ::after placed in the grid behind rows 4-5: Steam has no element
+   around each pair of rows. */
+.accountpanel_AccountPanelPage::before,
+.accountpanel_AccountPanelPage::after {
+  content: "";
+  grid-row: 4 / 6;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-light), var(--halo-glass-card);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+  backdrop-filter: var(--halo-frost);
+  pointer-events: none;
+}
+
+.accountpanel_AccountPanelPage::before {
+  grid-column: 1;
+}
+
+.accountpanel_AccountPanelPage::after {
+  grid-column: 2;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:not(:first-child) {
+  /* ::after comes after the rows and would otherwise paint over them. */
+  z-index: 1;
+  background: transparent !important;
+  padding: var(--halo-inset) var(--halo-text-inset) !important;
+  min-width: 0;
+}
+
+/* Steam's 250px controls no longer fit beside the labels in half-width cards. */
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:not(:first-child) .DialogButton {
+  width: auto !important;
+  min-width: 0 !important;
+  padding-inline: var(--halo-text-inset) !important;
+}
+
+/* The wrappers have no readable class names, so they are reached by place. */
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:not(:first-child) > :first-child {
+  flex: 1 0 auto !important;
+  white-space: nowrap;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:not(:first-child) > :last-child > div {
+  justify-content: flex-end;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:not(:first-child) > :last-child > div > div {
+  display: flex;
+  justify-content: flex-end;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+/* View Profile stays in the header's element (its containing block), so it is placed by distance from the screen
+   bottom: the friend code row is always 177.95px above it (measured). */
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child > :last-child {
+  position: absolute !important;
+  top: calc(100vh - 177.95px);
+  right: var(--halo-text-inset);
+}
+
+/* Steam gives rows z-index 1, which painted the friend code row over the button; the header (a layer, Steam's
+   transform) is raised, not the button. */
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child {
+  z-index: 2 !important;
+  /* Bottom-aligned, so the avatar follows the tiles whatever their height (Steam centres the column). 0.77px: the
+   frame's edge inside the avatar box (measured). */
+  padding-left: 0 !important;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child > :last-child > div > div {
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child .DialogButton {
+  width: auto !important;
+  min-width: 0 !important;
+  padding-inline: var(--halo-text-inset) !important;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:nth-child(5) {
+  padding-right: calc(var(--halo-text-inset) + 136px + 12px) !important;
+}
+
+/* Change Account's text is 118px; at 148px the account row ran past the card. */
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:is(:first-child, :nth-child(5), :nth-child(6)) .DialogButton {
+  width: 136px !important;
+  padding-inline: 0 !important;
+}
+
+.gamepadpage_GamepadPage.halo-page-account .DialogContent {
+  padding: var(--halo-account-top) var(--halo-gap) var(--halo-gap) !important;
+}
+
+/* The profile background's containing block is the header (Steam's transform), so it follows the tiles when they
+   grow (a two-line tile description in Russian). */
+.accountpanel_AccountPanelPage .accountpanel_CurrentUserProfileBackground {
+  /* The dialog's top padding plus Steam's page offset. */
+  top: calc(-1 * (var(--halo-account-top) + 40px)) !important;
+  left: calc(-1 * var(--halo-gap)) !important;
+  bottom: var(--halo-gap) !important;
+  width: 100vw !important;
+  height: auto !important;
+}
+
+.accountpanel_AccountPanelPage .accountpanel_CurrentUserProfileBackground video {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child .avatarHolder {
+  zoom: 2;
+}
+
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child > :first-child {
+  position: static !important;
+  margin-left: 0.77px;
+  align-self: flex-end !important;
+}
+
+/* The avatar sits in an unnamed wrapper; the name is that wrapper's sibling. */
+.accountpanel_AccountPanelPage > .gamepaddialog_Field:first-child div:has(> .avatarHolder) ~ div {
+  align-self: flex-end;
+  /* Measured: the status text's bottom sat 23 screen px below the frame's. */
+  position: relative;
+  top: -17.69px;
+}

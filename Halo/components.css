@@ -1,0 +1,629 @@
+/* Halo: components of the design system (DESIGN.md). One rule per component and state; Steam's classes are listed
+   in the selector of the component they are drawn as. Screen files keep only what is the screen's own. */
+
+/* ---------- Controls: row, button, dropdown, toggle, segments, slider, checkbox, input, badge ---------- */
+
+/* The focus highlight is a layer inset inside the row, so separators stay put while focus moves. */
+.gamepaddialog_Field {
+  border-radius: var(--halo-radius-item);
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin,
+.gamepaddialog_Field.gamepaddialog_Clickable:not(.gamepaddialog_Disabled):hover {
+  background: transparent !important;
+  margin-top: 0 !important;
+  border-top: none !important;
+  animation: none !important;
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::after,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::after {
+  display: block !important;
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::before {
+  content: "";
+  position: absolute;
+  inset-block: 2px;
+  inset-inline: 0;
+  z-index: -1;
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-active);
+  pointer-events: none;
+}
+
+/* A control inside the row has the focus (it gets the white fill), not the row itself: no row highlight. Told by
+   gpfocus on the row, not by a :has() on the control's gpfocus, which Chromium re-checks on every focus move; slider
+   rows keep it (their focus is the track inside). */
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:not(.gpfocus):not(:has(.gamepadslider_SliderControl))::before {
+  display: none;
+}
+
+.gamepaddialog_Field::after,
+.gamepaddialog_StandaloneFieldSeparator {
+  background: var(--halo-hairline) !important;
+}
+
+.gamepaddialog_FieldDescription {
+  color: var(--halo-fg-dim) !important;
+}
+
+button.DialogButton,
+.DialogButton.gamepaddialog_Button,
+.gamepaddropdown_DropDownControlButton {
+  border-radius: var(--halo-radius-item) !important;
+  background: var(--halo-control-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--halo-hairline) !important;
+  color: var(--halo-fg) !important;
+  font-weight: 500;
+  animation: none !important;
+}
+
+/* A control inside a row (DESIGN.md D1). */
+.gamepaddialog_Field :is(button.DialogButton, .gamepaddropdown_DropDownControlButton, .gamepaddialog_BasicTextInput) {
+  box-sizing: border-box;
+  min-height: var(--halo-control);
+}
+
+button.DialogButton.gpfocus,
+button.DialogButton:focus,
+.DialogButton.gamepaddialog_Button.gpfocus,
+.gamepaddropdown_DropDownControlButton.gpfocus,
+button.DialogButton.Primary.gpfocus,
+button.DialogButton.Primary:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+  box-shadow: 0 4px 14px rgba(var(--halo-shadow-rgb), 0.3) !important;
+}
+
+button.DialogButton.gpfocus svg,
+.gamepaddropdown_DropDownControlButton.gpfocus svg {
+  color: var(--halo-focus-fg);
+  fill: currentColor;
+}
+
+/* A dropdown's value can carry its own light colour (account page status), unreadable on the white focused button. */
+button.DialogButton.gpfocus .DialogDropDown_CurrentDisplay *,
+button.DialogButton:focus .DialogDropDown_CurrentDisplay *,
+.gamepaddropdown_DropDownControlButton.gpfocus .DialogDropDown_CurrentDisplay * {
+  color: inherit !important;
+}
+
+/* Destructive buttons: orange instead of Steam's red. Matched by part of the word: the class table renames the whole word
+   "Destructive" (even in an attribute selector) to the context menu's hash, so it never matched. */
+button.DialogButton[class*="Destruct"],
+._xbe197bk_Destructive,
+._69bNVq98_Destructive {
+  color: var(--halo-accent) !important;
+}
+
+button.DialogButton[class*="Destruct"].gpfocus,
+button.DialogButton[class*="Destruct"]:focus,
+._xbe197bk_Destructive.gpfocus,
+._69bNVq98_Destructive.gpfocus {
+  background: var(--halo-accent) !important;
+  color: var(--halo-base) !important;
+}
+
+button.DialogButton[class*="Destruct"].gpfocus svg,
+._xbe197bk_Destructive.gpfocus svg,
+._69bNVq98_Destructive.gpfocus svg {
+  color: var(--halo-base) !important;
+}
+
+.gamepaddialog_ToggleRail,
+.gamepaddialog_Field.gpfocuswithin .gamepaddialog_ToggleRail {
+  background-color: var(--halo-toggle-off) !important;
+  background-image: none !important;
+  box-shadow: var(--halo-pressed) !important;
+  transition: background-color 0.18s ease-out;
+}
+
+.gamepaddialog_ToggleRail::before {
+  display: none;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleRail {
+  background-color: var(--halo-accent) !important;
+}
+
+.gamepaddialog_ToggleSwitch {
+  top: 3px !important;
+  bottom: 3px !important;
+  left: 3px !important;
+  width: 16px !important;
+  background: var(--halo-fg) !important;
+  box-shadow: 0 1px 2px rgba(var(--halo-shadow-rgb), 0.45), 0 2px 5px rgba(var(--halo-shadow-rgb), 0.25) !important;
+  transition: transform 0.18s ease-out, background 0.18s ease-out !important;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_Disabled {
+  opacity: 0.4;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_Disabled .gamepaddialog_ToggleSwitch {
+  background: var(--halo-fg) !important;
+}
+
+/* Steam's focus halo behind the toggle is grey: the theme's focus is white, translucent as the carousel's. */
+.gamepaddialog_Toggle.gpfocus::after {
+  background: rgba(var(--halo-fg-rgb), 0.3) !important;
+}
+
+/* Steam rings a hovered toggle; after a finger tap the toggle stays hovered, so the ring stayed on. */
+.gamepaddialog_Toggle:hover {
+  box-shadow: none !important;
+}
+
+.gamepaddialog_Toggle.gpfocus .gamepaddialog_ToggleSwitch {
+  border: none !important;
+  margin: 0 !important;
+}
+
+.Shared_Radio_Group {
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--halo-radius-item);
+  background: rgba(var(--halo-fg-rgb), 0.08);
+}
+
+.Shared_Radio_Group .RadioButton {
+  margin: 0;
+  border: none !important;
+  border-radius: var(--halo-radius-bar) !important;
+  background: transparent;
+  color: var(--halo-fg-soft) !important;
+  font-weight: 500;
+  text-shadow: none;
+  animation: none !important;
+}
+
+.Shared_Radio_Group .RadioButton::before {
+  display: none;
+}
+
+.Shared_Radio_Group .RadioButton[aria-checked="true"] {
+  background: var(--halo-faint);
+  color: var(--halo-fg) !important;
+}
+
+.Shared_Radio_Group .RadioButton.gpfocus,
+.Shared_Radio_Group .RadioButton:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.gamepadslider_EditableValue {
+  background: var(--halo-control-fill) !important;
+  border-radius: var(--halo-radius-item);
+}
+
+.gamepadslider_SliderControlAndNotches,
+.gamepadslider_SliderControl {
+  --left-track-color: var(--halo-focus);
+}
+
+.gamepadslider_SliderTrack {
+  --left-track-color: var(--halo-focus);
+  background: var(--halo-faint);
+}
+
+.gamepadslider_SliderHandle {
+  background: var(--halo-focus) !important;
+  box-shadow: 0 2px 8px rgba(var(--halo-shadow-rgb), 0.35);
+}
+
+/* In the main window a touch doesn't give the slider focus and Steam has no dragging class, hence :active. */
+.gamepadslider_SliderControlAndNotches:is(.gpfocus, :active) .gamepadslider_SliderHandle {
+  background: var(--halo-accent) !important;
+  /* Steam's focus ring (white 15%) and pop read as a second colour and a bigger handle over orange. */
+  border: none !important;
+  margin: 0 !important;
+  animation: none !important;
+}
+
+.gamepadslider_SliderNotchLabel {
+  color: var(--halo-fg-dim);
+}
+
+.gamepadslider_SliderNotchContainer .gamepadslider_SliderNotchTick {
+  border-radius: 50%;
+  background-color: var(--halo-faint);
+}
+
+.gamepadslider_SliderNotchContainer .gamepadslider_SliderNotchTick.gamepadslider_TickActive {
+  background-color: var(--halo-focus);
+}
+
+.DialogCheckbox_Container {
+  border-radius: var(--halo-radius-item) !important;
+}
+
+.DialogCheckbox {
+  display: grid;
+  place-items: center;
+  inline-size: var(--halo-check) !important;
+  block-size: var(--halo-check) !important;
+  border-radius: var(--halo-radius-small) !important;
+  background: var(--halo-faint) !important;
+  box-shadow: none !important;
+}
+
+/* Steam's check icon: the class table translates its class name into another module's hash,
+   even inside quotes, so it is matched by a part of it; before, these rules never applied (Steam's blue tick). */
+.DialogCheckbox [class*="Icon_DialogChe"] {
+  margin: 0 !important;
+  inline-size: var(--halo-check-tick) !important;
+  block-size: var(--halo-check-tick) !important;
+}
+
+.DialogCheckbox.Active {
+  background: var(--halo-focus) !important;
+}
+
+.DialogCheckbox.Active [class*="Icon_DialogChe"] path {
+  stroke: var(--halo-focus-fg) !important;
+  fill: none !important;
+}
+
+.gamepaddialog_BasicTextInput,
+.DialogTextInputBase {
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-control-fill) !important;
+}
+
+.gamepaddialog_BasicTextInput.gpfocus,
+.gamepaddialog_BasicTextInput:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.gamepaddialog_BasicTextInput::placeholder,
+.DialogInputPlaceholder::placeholder {
+  font-style: normal !important;
+  color: rgba(var(--halo-fg-rgb), 0.4) !important;
+}
+
+.gamepaddialog_BasicTextInput.gpfocus::placeholder,
+.gamepaddialog_BasicTextInput:focus::placeholder {
+  color: rgba(var(--halo-base-rgb), 0.45) !important;
+}
+
+/* Layout preview (game menu → Controller settings): Steam's 10px labels left most of the panel empty. */
+.controllerconfiguratorsummary_TitleLabel,
+.controllerconfiguratorsummary_ControllerInputDisplay,
+.controllerconfiguratorsummary_ControlsListSection {
+  font-size: var(--halo-fs-label);
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_Title {
+  font-size: var(--halo-fs-desc);
+}
+
+/* Steam's lists are exactly as tall as their lines and clip, cutting the descenders of the last label. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary :is(.controllerconfiguratorsummary_DirectAccessButton, .controllerconfiguratorsummary_ControlsListSection) {
+  overflow: visible !important;
+}
+
+.controllerconfiguratorsummary_ConfigButton {
+  margin-bottom: 14px !important;
+  border-radius: var(--halo-radius-item) !important;
+  padding-inline: 22px !important;
+  background: var(--halo-control-fill) !important;
+  color: var(--halo-fg) !important;
+  font-weight: 500 !important;
+  animation: none !important;
+}
+
+.controllerconfiguratorsummary_ConfigButton.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* Glyph images are white and vanish on a white focused row: inverted there, as on Steam's keyboard. */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus img,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus img,
+button.DialogButton.gpfocus img[src*="glyphs"],
+.DialogButton.gamepaddialog_Button.gpfocus img[src*="glyphs"],
+.gamepaddropdown_DropDownControlButton.gpfocus img[src*="glyphs"] {
+  filter: invert(1) !important;
+}
+
+/* Sidebar icons with fixed light colours (not the text colour) stay faint on the white focused row. */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus svg,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus svg {
+  filter: brightness(0);
+}
+
+/* Keyboard key hints (shown instead of controller glyphs while a keyboard is used): no readable class names, so
+   matched by structure: an image-role group of keycaps (a box with the key's name inside) and "+" between them. The
+   keycap is drawn on the inner box, so no :has() is needed to tell keycaps from the "+". */
+div[role="img"] {
+  gap: 3px;
+}
+
+div[role="img"] > div[aria-hidden="true"] {
+  font-size: var(--halo-fs-caption);
+  font-weight: 700;
+}
+
+div[role="img"] > div[aria-hidden="true"]::before,
+div[role="img"] > div[aria-hidden="true"]::after {
+  display: none;
+}
+
+div[role="img"] > div[aria-hidden="true"] > div {
+  box-sizing: border-box;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: var(--halo-radius-small);
+  background: var(--halo-faint);
+  color: var(--halo-fg);
+  line-height: 15px;
+  letter-spacing: 0.02em;
+}
+
+.gpfocus div[role="img"] > div[aria-hidden="true"] > div {
+  background: rgba(var(--halo-base-rgb), 0.12);
+  color: var(--halo-focus-fg);
+}
+
+.gamepadtabbedpage_Glyphs div[role="img"] {
+  padding: 0 2px;
+  opacity: 0.75;
+}
+
+/* ---------- Text roles (DESIGN.md 2.3, D6) ----------
+   Steam colours many texts on their own (#fff, its greys and slate blues), past the window's base colour. Not inside
+   a focused element: there the text takes the focus colour. */
+
+/* Primary: names, values, headings. */
+:is(.TabPanelHeader, .quickaccessmenu_Title, .quickaccesscontrols_BatteryPercentageLabel,
+  .appdetailsgameinfopanel_Title, .appdetailsgameinfopanel_CompatLabel, .appdetailsgameinfopanel_Date,
+  .appdetailsgameinfopanel_GameDescription, .appdetailsgameinfopanel_Name, .appdetailsplaysection_PlayBarDetailLabel,
+  .appdetailssectionheader_LabelText, .basicappdetailssectionstyler_CollectionsHeader,
+  .spotlightgameplaysummary_GamePlaySummaryHeader, .appdetailstradingcardssection_BadgeName,
+  .contentmanagement_AppName, .contentmanagement_AppSize, .contentmanagement_DriveSize, .contentmanagement_DriveUsageText,
+  .friendinvites_Title, .friendinvites_Description, .friendinvites_Caption, .marquee_Content,
+  .notificationcontent_Name, .standardtemplates_PinnedBody, .standardtemplates_Title, .downloads_Title,
+  .downloads_Value.downloads_InProgress, .appdetailsprimarylinkssection_Text, .appdetailsgameinfopanel_Details,
+  .homesettings_GameCount, .displaysettings_And, .dropdownlabel_DropDownLabelTitle,
+  ._mP9RJOCZ_Header, ._mP9RJOCZ_HeaderSmall, .controllerconfiguratorsummary_PlusSign):not(.gpfocus, .gpfocus *) {
+  color: var(--halo-fg) !important;
+}
+
+/* Secondary: descriptions, counts, times, labels of values, offline names. */
+:is(.dropdownlabel_DropDownLabelUpperDescription, .gamepaddialog_LabelFieldValue, ._kPaMbDof_NotConnectedLabel,
+  .downloads_Value.downloads_Denominator, .friendinvites_Text, .groupCount, .groupName, .personanameandstatus_playerName,
+  .personanameandstatus_gameName, .personanameandstatus_playerNicknameBracket, .notificationcontent_Desc,
+  .notificationcontent_Timestamp, .standardtemplates_StandardNotificationSubText, .appdetailsachievementssection_Achieved,
+  .appdetailsachievementssection_Description, .appdetailsfeatureicon_Label, .appdetailsgameinfopanel_Label,
+  .posttextentry_Label):not(.gpfocus, .gpfocus *) {
+  color: var(--halo-fg-dim) !important;
+}
+
+/* A value to copy or act on (the friend code): the accent, not Steam's green. */
+.friendinvites_Code {
+  color: var(--halo-accent) !important;
+}
+
+/* ---------- Progress (achievements: game page and the achievements page) ----------
+   Steam's track in its navy holds two parts: the unlocked share in blue and the rest. No readable names. */
+._2RYinm9bxw0vanLueNM8f- {
+  background: var(--halo-active);
+  border-radius: var(--halo-radius-small);
+  overflow: hidden;
+}
+
+._2RYinm9bxw0vanLueNM8f- > ._3WOeX9PHv29FSw4EKlG77h {
+  background: var(--halo-accent);
+}
+
+._2RYinm9bxw0vanLueNM8f- > :not(._3WOeX9PHv29FSw4EKlG77h) {
+  background: transparent;
+}
+
+/* ---------- Text roles on screens without readable class names (achievements page) ---------- */
+:is(._3KfHV-wUo5sKXQAsJZO5Uw:not(.f6hU22EA7Z8peFWZVBJU), .mGlMCg85s0ULA8kYCZzMB):not(.gpfocus, .gpfocus *) {
+  color: var(--halo-fg) !important;
+}
+
+.f6hU22EA7Z8peFWZVBJU:not(.mGlMCg85s0ULA8kYCZzMB):not(.gpfocus, .gpfocus *),
+.FYJ4NYxpWeIha0N1-jUcm {
+  color: var(--halo-fg-dim) !important;
+}
+
+.FYJ4NYxpWeIha0N1-jUcm {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+/* ---------- Friend rows: name and status (QAM friends, Add a Friend) ---------- */
+.personanameandstatus_playerName {
+  font-size: var(--halo-fs-label);
+  font-weight: 500 !important;
+}
+
+.personanameandstatus_richPresenceLabel {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500;
+}
+
+/* ---------- QAM notifications: name and text of an item ---------- */
+.notificationcontent_Name,
+.notificationcontent_Desc {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+}
+
+/* The "+" between button glyphs (key chords) at the size of the text around it. */
+.controllerconfiguratorsummary_PlusSign {
+  font-size: var(--halo-fs-desc) !important;
+}
+
+/* ---------- Dropdown, multi-choice variant (Notifications; achievements filter and search) ----------
+   Steam's own control box (module not in the translation table; atomic classes shared with other boxes, so matched
+   by three of them): navy, 2px corners. Its value is primary text. */
+._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK {
+  box-sizing: border-box;
+  min-height: var(--halo-control);
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-control-fill);
+  box-shadow: inset 0 0 0 1px var(--halo-hairline);
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK:not(.gpfocus, :focus, :focus-within) * {
+  color: var(--halo-fg) !important;
+}
+
+/* Focus: the white fill. The achievements page marks it with the DOM's :focus, not gpfocus. */
+._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK:is(.gpfocus, :focus, :focus-within) {
+  background: var(--halo-focus) !important;
+}
+
+._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK:is(.gpfocus, :focus, :focus-within) * {
+  color: var(--halo-focus-fg) !important;
+}
+
+._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK input,
+._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK input::placeholder {
+  font-style: normal !important;
+}
+
+/* ---------- Its menu (achievements filter): drawn as the theme's context menu (sp.css) ----------
+   Steam's own popup: slate-blue panel with 2px corners, 12px items, a black veil behind. Focus is the DOM's :focus. */
+.b6REwy0BZ4AsRkjoOYX0G {
+  background: rgba(var(--halo-base-rgb), 0.6);
+}
+
+._1dhvtWTnQHytZWk5i-f-We._1i6AhxSEgz1FAUyiEt1Xsk {
+  box-sizing: border-box;
+  padding: var(--halo-inset);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-base);
+  box-shadow: inset 0 0 0 1px var(--halo-stroke);
+}
+
+._1PBYi_MJRnTnb78ieSkZdM._17dh99ftEgW6MqUUyBEx9n {
+  box-sizing: border-box;
+  min-height: var(--halo-row);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--halo-text-inset);
+  border-radius: var(--halo-radius-item);
+  background: transparent;
+  color: var(--halo-fg-soft);
+  font-size: var(--halo-fs-label);
+  font-weight: 600;
+}
+
+._1PBYi_MJRnTnb78ieSkZdM._17dh99ftEgW6MqUUyBEx9n:focus {
+  background: var(--halo-focus);
+  color: var(--halo-focus-fg);
+}
+
+._1zkUYDDyfzPgesBbGmMsxP._2v8lnOhHPKk5DrlAD0yAwc {
+  margin: var(--halo-inset) var(--halo-text-inset);
+  background: var(--halo-hairline);
+}
+
+/* ---------- Icon button: a control-sized glass square beside Play (close game, game menu) ---------- */
+.appactionbutton_ShutdownAppButton,
+.appdetailsplaysection_MenuButton {
+  flex: none;
+  inline-size: var(--halo-control) !important;
+  block-size: var(--halo-control) !important;
+  border-radius: var(--halo-radius-item) !important;
+  background: var(--halo-glass-pill);
+  box-shadow: inset 0 0 0 1px var(--halo-stroke);
+  color: var(--halo-fg);
+}
+
+/* Steam frosts the close button and pulses the menu button on page load. */
+.appactionbutton_ShutdownAppButton {
+  backdrop-filter: none !important;
+}
+
+.appdetailsplaysection_MenuButton {
+  animation: none !important;
+}
+
+/* ---------- Small icon button (QAM friends: add a friend) ---------- */
+.friendListButton.AddFriendButton {
+  border-radius: var(--halo-radius-bar) !important;
+  background: var(--halo-control-fill) !important;
+  color: var(--halo-fg) !important;
+}
+
+.friendListButton.AddFriendButton.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* ---------- Card: Steam's translucent navy boxes (achievements count) ---------- */
+._1NBFz9qQu7S4tSVNyypXBZ._1jkRBcprAG-KoLJ4aRxwVr {
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-tinted);
+  box-shadow: var(--halo-card-edge);
+  /* Frosted like every card: without it the page's grain showed through. */
+  backdrop-filter: var(--halo-frost);
+}
+
+/* Storage: the "other" share of the drive bar in Steam's yellow. */
+.contentmanagement_DriveUsageBar.contentmanagement_DriveUsageOther {
+  background: var(--halo-fg-dim);
+}
+
+.personanameandstatus_playerNicknameBracket {
+  font-size: var(--halo-fs-label);
+}
+
+/* ---------- Library tile in the home carousel: a text card (DESIGN.md 4.25) ---------- */
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents) {
+  position: relative;
+  opacity: 0.6;
+  transition: opacity 0.3s ease-out;
+}
+
+.basicgamecarousel_BasicGameCarouselItem.gpfocuswithin:has(> .basicgamecarousel_TextBoxCarouselContents) {
+  opacity: 1;
+}
+
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents {
+  padding: 0;
+  border-radius: var(--halo-radius-capsule);
+  background: var(--halo-surface);
+  box-shadow: inset 0 0 0 1px var(--halo-stroke);
+  font-size: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease-out, color 0.2s ease-out !important;
+  animation: none !important;
+}
+
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  margin-bottom: 9px;
+  background: currentColor;
+  -webkit-mask: url("icons/library.svg") center / contain no-repeat;
+}
+
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents::after {
+  content: "Library";
+  font-size: var(--halo-fs-label);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents.gpfocus {
+  background: var(--halo-focus) !important;
+  box-shadow: var(--halo-shadow-lift) !important;
+  color: var(--halo-focus-fg) !important;
+  /* Lifted by a gap (15 screen px), as a focused cover rises in the row. */
+  transform: translateY(calc(-1 * var(--halo-gap))) scale(0.971);
+}

@@ -1,0 +1,209 @@
+/* Halo: on-screen keyboard. Steam's keyboard themes (Settings > Keyboard) add their own colours, glows and filters;
+   everything here overrides them, so it looks the same whichever theme is selected. */
+
+/* Hit areas keep Steam's sizes; the gaps between keys come from their padding. */
+.virtualkeyboard_KeyboardKeyHitArea {
+  padding: 2.5px;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey {
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-title);
+  font-weight: 600;
+  animation: none !important;
+  transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey::before,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey::after {
+  display: none;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey > span {
+  margin: 0;
+}
+
+/* Key names are matched as quoted attributes: the class table wrongly maps .KeyTheme_Enter onto the class every key has. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey,
+.virtualkeyboard_Keyboard [class~='KeyTheme_Tab'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_CapsLock'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Shift'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Enter'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Backspace'] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: rgba(var(--halo-fg-rgb), 0.7);
+  font-size: var(--halo-fs-desc);
+  font-weight: 600;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey .virtualkeyboard_ActionButtonGlyph {
+  position: static;
+  order: -1;
+  display: flex;
+}
+
+.virtualkeyboard_ActionButtonGlyph img {
+  height: 16px;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardSpacebar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey .virtualkeyboard_ShiftedLabel:not(.virtualkeyboard_ShiftActive) {
+  opacity: 1;
+  color: rgba(var(--halo-fg-rgb), 0.38) !important;
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+  line-height: 1;
+  margin: 0 0 2px !important;
+  transform: none;
+}
+
+/* Arrow keys carry Home/End above too, with no room for it: hidden until Shift. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey > .virtualkeyboard_ShiftedLabel:not(.virtualkeyboard_ShiftActive) {
+  display: none;
+}
+
+/* With Shift on, Steam marks the symbol ShiftActive (dropping ShiftedLabel) and fades the label. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey:not(.virtualkeyboard_KeyboardMetaKey) > .virtualkeyboard_ShiftActive {
+  position: absolute !important;
+  inset: 0;
+  display: grid !important;
+  place-items: center;
+  margin: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  color: inherit !important;
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey > .virtualkeyboard_ShiftActive {
+  transform: none !important;
+  margin: 0 !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey .virtualkeyboard_InactiveLabel {
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey > .virtualkeyboard_InactiveLabel {
+  position: absolute !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOn,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOneShot {
+  color: var(--halo-fg) !important;
+  background: var(--halo-glass-light), rgba(var(--halo-fg-rgb), 0.3) !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused .virtualkeyboard_ShiftedLabel:not(.virtualkeyboard_ShiftActive) {
+  color: rgba(var(--halo-base-rgb), 0.5) !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused img,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched img {
+  filter: invert(1) !important;
+}
+
+/* ===== The keyboard on the design system: a floating card =====
+   Card padding 4.4px + each key's 2.5px hit-area padding = keys --halo-inset in. Keys stand upright (some of
+   Steam's keyboard themes slant them). */
+.virtualkeyboard_Keyboard {
+  margin: 0 var(--halo-gap) var(--halo-gap);
+  padding: 4.4px;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-light), var(--halo-bg-grain), var(--halo-base) !important;
+  background-blend-mode: normal, overlay, normal !important; 
+  box-shadow: var(--halo-card-edge);
+}
+
+/* Over a game Steam centres the keyboard (left 50% + translate) at width 100%: the side margin and padding pushed
+   it past the right edge. Same gap to both edges as in the menu. */
+.virtualkeyboard_Keyboard.virtualkeyboard_Modal {
+  box-sizing: border-box !important;
+  width: calc(100% - 2 * var(--halo-gap)) !important;
+  margin: 0 0 var(--halo-gap) !important;
+}
+
+/* Clear around the card: over a game only the card shows, not a band around it. */
+
+/* Steam shrinks the page to the space above the keyboard, so the settings menu and background rose with it. */
+._ZWH4hTDs_Positioner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+}
+
+/* Steam's backdrop glass inside the keyboard's strip tinted and blurred the margins around the card. */
+._ZWH4hTDs_Positioner .backgroundglass_BackgroundGlass {
+  display: none;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey,
+.virtualkeyboard_Keyboard [class~='KeyTheme_Tab'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_CapsLock'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Shift'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Enter'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Backspace'],
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardSpacebar {
+  transform: none !important;
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-glass-light), rgba(var(--halo-fg-rgb), 0.14);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  backdrop-filter: blur(8px); 
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched {
+  color: var(--halo-focus-fg) !important;
+  background: var(--halo-focus) !important;
+  box-shadow: 0 6px 14px rgba(var(--halo-shadow-rgb), 0.35) !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched:not(.virtualkeyboard_Focused) {
+  background: rgba(var(--halo-fg-rgb), 0.75) !important;
+}
+
+/* Toggled and focused states keep theirs. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey:not(.virtualkeyboard_ToggleOn):not(.virtualkeyboard_ToggleOneShot):not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched),
+.virtualkeyboard_Keyboard [class~='KeyTheme_Tab']:not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched),
+.virtualkeyboard_Keyboard [class~='KeyTheme_CapsLock']:not(.virtualkeyboard_ToggleOn):not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched),
+.virtualkeyboard_Keyboard [class~='KeyTheme_Shift']:not(.virtualkeyboard_ToggleOn):not(.virtualkeyboard_ToggleOneShot):not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched),
+.virtualkeyboard_Keyboard [class~='KeyTheme_Enter']:not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched),
+.virtualkeyboard_Keyboard [class~='KeyTheme_Backspace']:not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched),
+.virtualkeyboard_Keyboard [class~='KeyTheme_VKClose']:not(.virtualkeyboard_Focused):not(.virtualkeyboard_Touched) {
+  background: var(--halo-glass-light), rgba(var(--halo-fg-rgb), 0.07) !important;
+}
+
+/* Steam positions the 30px pointer box; its own circle is hidden and the logo is the box's background. */
+.virtualkeyboard_TouchpadPointerContainer .virtualkeyboard_TouchpadPointer {
+  fill: transparent !important;
+  stroke: transparent !important;
+  opacity: 1 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-92 -92 184 184'%3E%3Ccircle r='43' fill='%23ff6e00'/%3E%3Cpath fill='%23e2e2e2' d='M0 -87.5A87.5 87.5 0 0 1 0 87.5L0 55.5A55.5 55.5 0 0 0 0 -55.5Z'/%3E%3C/svg%3E") center / 24px 24px no-repeat !important;
+  filter: drop-shadow(0 1px 2px rgba(var(--halo-shadow-rgb), 0.5)) !important;
+}
+
+/* Mirrored, so the two hands face each other. */
+.virtualkeyboard_TouchpadPointerContainer.virtualkeyboard_LeftTrackpad .virtualkeyboard_TouchpadPointer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-92 -92 184 184'%3E%3Ccircle r='43' fill='%23ff6e00'/%3E%3Cpath fill='%23e2e2e2' d='M0 -87.5A87.5 87.5 0 0 0 0 87.5L0 55.5A55.5 55.5 0 0 1 0 -55.5Z'/%3E%3C/svg%3E") !important;
+}

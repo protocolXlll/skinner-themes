@@ -1,0 +1,221 @@
+/* Halo: game properties (Steam menu of a game > Properties), drawn like settings (settings.css). */
+
+/* The game's name over the page list (settings have none): Steam's 22/700 is off the type scale; section-title size,
+   its text in line with the items' (their 8px margin + 15px padding). */
+.gamepadpagedsettings_PagedSettingsDialog_Title {
+  padding-left: calc(8px + 15px);
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* This page scrolls at the row area, which cut the rows' focus fill and rounded corners off square. */
+.appproperties_AppProperties .DialogBody {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+/* Focusing a row resets its top margin (undoing Steam's focus offset), which made these jump. */
+.appproperties_AppProperties .DialogBody .appproperties_TopGapSmall.gamepaddialog_Field {
+  margin-top: 5px !important;
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_TopGap.gamepaddialog_Field {
+  margin-top: 10px !important;
+}
+
+/* Launch Options and the Family Sharing note: Steam left the notes at the card edge, the field a bare grey box and a
+   line above the note. Notes at the text inset like row descriptions; the field a row card like the rows above. */
+.appproperties_AppProperties .DialogBody .appproperties_Detail,
+.appproperties_AppProperties .DialogBody .appproperties_SectionTopLine:not(:has(.gamepaddialog_Field)) {
+  padding-left: var(--halo-text-inset);
+  padding-right: var(--halo-text-inset);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+/* Installed Files: the Verify row stands under Steam's top line, outside the sections that draw row cards. */
+.appproperties_AppProperties .DialogBody .appproperties_SectionTopLine {
+  border-top: none;
+}
+
+.appproperties_AppProperties .appproperties_SectionTopLine > .gamepaddialog_Field {
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_Detail {
+  margin-bottom: var(--halo-title-gap);
+}
+
+.appproperties_AppProperties .appproperties_AsyncBackedInputChildren .gamepaddialog_BasicTextInput {
+  box-sizing: border-box;
+  height: var(--halo-row);
+  padding: 0 var(--halo-text-inset);
+  border-radius: var(--halo-radius-card) !important;
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+  font-size: var(--halo-fs-label);
+}
+
+.appproperties_AppProperties .appproperties_AsyncBackedInputChildren .gamepaddialog_BasicTextInput.gpfocus,
+.appproperties_AppProperties .appproperties_AsyncBackedInputChildren .gamepaddialog_BasicTextInput:focus {
+  background: var(--halo-focus) !important;
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_BlueHighlight {
+  color: var(--halo-fg) !important;
+  font-weight: 600 !important;
+}
+
+.appproperties_AppProperties .appproperties_Checkbox {
+  padding: 9px 12px !important;
+  background: transparent !important;
+  transition: background-color 0.12s ease-out;
+}
+
+.appproperties_AppProperties .appproperties_Checkbox.gpfocus,
+.appproperties_AppProperties .appproperties_Checkbox:focus {
+  background: var(--halo-active) !important;
+  box-shadow: none !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetaHeaderRow {
+  background: transparent !important;
+  border-bottom: 1px solid var(--halo-hairline);
+  color: var(--halo-fg-dim) !important;
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow {
+  margin: 2px 0;
+  border-radius: var(--halo-radius-item);
+  background: transparent !important;
+  transition: background-color 0.12s ease-out;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow.appproperties_Selected {
+  background: rgba(var(--halo-fg-rgb), 0.06) !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow.gpfocuswithin {
+  background: var(--halo-active) !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetaRadioButton,
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaRadioButton {
+  width: 40px !important;
+  border-left: none !important;
+}
+
+.appproperties_AppProperties ._zzZzSSlx_BetaRadioButton input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(var(--halo-fg-rgb), 0.4);
+}
+
+.appproperties_AppProperties ._zzZzSSlx_BetaRadioButton input[type="radio"]:checked {
+  box-shadow: inset 0 0 0 2px var(--halo-focus), inset 0 0 0 5px var(--halo-base), inset 0 0 0 8px var(--halo-focus);
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_SteamInputStatusGrid {
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_SteamInputStatusGrid .appproperties_Controller .appproperties_ControllerPip.appproperties_ControllerConnected {
+  background: var(--halo-fg) !important;
+  filter: none !important;
+}
+
+/* DLC: Steam's table in its navy (35,38,46 and a 61,68,80 header) becomes one card; its rows are display: contents,
+   so the cells carry the type. */
+.appproperties_AppProperties .appproperties_DlcGrid {
+  padding: var(--halo-inset);
+  border: none !important;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-card-edge) !important;
+  backdrop-filter: var(--halo-frost);
+}
+
+.appproperties_AppProperties .appproperties_DlcHeader {
+  background: transparent !important;
+  color: var(--halo-fg-dim) !important;
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+}
+
+.appproperties_AppProperties .appproperties_NameText {
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+.appproperties_AppProperties .appproperties_Added,
+.appproperties_AppProperties .appproperties_SizeDisk {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+/* Names are store links: Steam underlined them like a web page. */
+.appproperties_AppProperties .appproperties_DlcGrid a {
+  text-decoration: none;
+}
+
+.appproperties_AppProperties .appproperties_DlcArt {
+  border-radius: var(--halo-radius-bar);
+  overflow: hidden;
+}
+
+/* Texts Steam puts straight in the page body (build info, install size, Steam Input and beta notes) sat at the card
+   edge in 14/400: at the text inset, as descriptions. */
+.appproperties_AppProperties .DialogBody > :is(.appproperties_BuildInfo, .appproperties_BrowseDiskRow, .appproperties_TopGap, .appproperties_TopGapLarge:not(.appproperties_BetaLabel), div:not([class]):not(:has(*))) {
+  padding-inline: var(--halo-text-inset);
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+.appproperties_AppProperties .appproperties_BrowseDiskRow .appproperties_BlueHighlight {
+  font-size: var(--halo-fs-desc);
+}
+
+/* "Private Versions" heads its own section. */
+.appproperties_AppProperties .DialogBody > .appproperties_BetaLabel {
+  padding-inline: var(--halo-text-inset);
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.appproperties_AppProperties ._zzZzSSlx_BetaRow .appproperties_NameText,
+.appproperties_AppProperties .appproperties_SteamInputStatusGrid .appproperties_Controller {
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+.appproperties_AppProperties :is(._zzZzSSlx_DescText, ._zzZzSSlx_BetaLastUpdated, .appproperties_PrivacyDLCDescription),
+.appproperties_AppProperties .appproperties_SteamInputStatusGrid .appproperties_SteamInputStatus,
+.appproperties_AppProperties .appproperties_SteamInputStatusGrid .appproperties_SteamInputStatus ~ span {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}

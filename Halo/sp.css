@@ -1,0 +1,447 @@
+/* Halo: the main window (Big Picture). Screen-specific rules are in their own files. */
+
+#GamepadUI_Full_Root,
+.gamepadlibrary_GamepadLibrary,
+.gamepadpage_DialogBackground {
+  background: var(--halo-base) !important;
+}
+
+/* While a game runs Steam makes the root see-through, so the game shows behind the menu. */
+#GamepadUI_Full_Root.gamepadui_TransparentBackground {
+  background: transparent !important;
+}
+
+/* ---------- Volume pop-up: a glass pill mirroring the status pill ---------- */
+
+.audio_VolumePopin {
+  top: var(--halo-gap);
+  left: var(--halo-gap);
+  width: 220px;
+  height: var(--halo-bar);
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: var(--halo-radius-bar);
+  background: var(--halo-glass-tinted);
+  backdrop-filter: var(--halo-frost);
+}
+
+.audio_VolumePopinHidden {
+  box-shadow: none !important;
+}
+
+.audio_VolumeSliderPosition {
+  /* Onto the line of the status pill's (optically lowered) contents. */
+  position: relative;
+  top: 0.8333px;
+  padding: 0 13px 0 12px;
+}
+
+.audio_VolumePopin .gamepaddialog_Field::before,
+.audio_VolumePopin .gamepaddialog_Field::after {
+  display: none;
+}
+
+.audio_VolumePopin .gamepaddialog_FieldIcon {
+  min-width: 0;
+  color: var(--halo-fg);
+}
+
+.audio_VolumePopin .gamepaddialog_FieldIcon svg {
+  height: 15px;
+  fill: currentColor;
+}
+
+.audio_VolumePopin .gamepadslider_SliderTrack {
+  height: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- Focus ---------- */
+
+/* Steam's focus ring overlay is never drawn: every element has its own focus (fill, or an outline on art tiles), the
+   ring drew a second, moving outline around it and cost a repaint on every move (DESIGN.md 1.2). */
+.focusring_FocusRing {
+  display: none !important;
+}
+
+/* Art tiles without a fill of their own: the outline Steam's ring used to draw. */
+._rKoMOS7e_Collection.gpfocus,
+._iE3ZBm74_CommunityItem.gpfocus,
+.appdetailsachievementssection_AchievementHoverContainer.gpfocus,
+.appdetailstradingcardssection_Loaded.gpfocus,
+#sgdb-wrap .image-wrap.gpfocus {
+  outline: 2px solid var(--halo-focus) !important;
+  outline-offset: 0 !important;
+}
+
+/* ---------- Tabs ---------- */
+
+.gamepadtabbedpage_Tab {
+  max-height: none !important;
+  letter-spacing: 0;
+  color: var(--halo-fg);
+  animation: none !important;
+  box-sizing: border-box;
+  height: calc(var(--halo-bar-h) - 2 * var(--halo-bar-inset));
+  padding: 0 11px !important;
+  border-radius: var(--halo-radius-small);
+  /* Navigation, not a caption (DESIGN.md D5). */
+  font-size: var(--halo-fs-desc);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.gamepadtabbedpage_Tab .gamepadtabbedpage_TabCount {
+  color: var(--halo-fg-dim);
+  font-weight: 600;
+}
+
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected .gamepadtabbedpage_TabCount {
+  color: rgba(var(--halo-base-rgb), 0.6) !important;
+}
+
+/* Steam's band behind the tab row has a hard bottom edge even at the top of the page: nothing until the content
+   scrolls under the row, then a soft fade. */
+.gamepadtabbedpage_TabHeaderRowWrapper::before {
+  background: linear-gradient(to bottom, rgba(var(--halo-base-rgb), 0.7), rgba(var(--halo-base-rgb), 0)) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown::before {
+  opacity: 1;
+}
+
+.gamepadtabbedpage_TabRow {
+  margin-top: 16.92px !important;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: var(--halo-bar-h);
+  padding: 0 var(--halo-bar-inset);
+  border-radius: var(--halo-bar-radius);
+  background: var(--halo-glass-light), var(--halo-glass-pill);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+}
+
+.gamepadtabbedpage_TabRowTabs {
+  flex: 0 1 auto;
+}
+
+.gamepadtabbedpage_TabRowSpacer {
+  display: none;
+}
+
+/* Steam fades the tab row's edges, which clips the first and last pills. */
+.gamepadtabbedpage_TabsRowScroll {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.gamepadtabbedpage_Glyphs {
+  align-items: center;
+  padding: 0 4px;
+}
+
+.gamepadtabbedpage_Glyphs img {
+  opacity: 0.75;
+  width: 18px;
+  height: 18px;
+}
+
+/* Room under the last grid row (made for the hint pill, which is gone). */
+.cssgrid_Container {
+  padding-bottom: 56px;
+}
+
+/* ---------- Backdrop behind Quick Access and the main menu ---------- */
+
+/* Blur only under the open menu's panel, cut to its box. Steam keeps one layer per menu: the first shows under the
+   main menu (left), the second under Quick Access (right). Panel boxes measured in this window's px. */
+.gamepadui_MainNavMenuMainSplit {
+  --halo-menu-panel-top: var(--halo-menu-top);
+  --halo-menu-panel-bottom: 38px;
+  --halo-menu-panel-side: 10px;
+  --halo-menu-panel-width: 61.5px;
+}
+
+.backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground {
+  background: var(--halo-menu-backdrop);
+  backdrop-filter: blur(16px);
+  clip-path: inset(var(--halo-menu-panel-top) calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width))
+    var(--halo-menu-panel-bottom) var(--halo-menu-panel-side) round var(--halo-radius-card));
+}
+
+.backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground + .backgroundglass_BackgroundGlass {
+  --halo-menu-panel-width: 336px;
+  clip-path: inset(var(--halo-menu-panel-top) var(--halo-menu-panel-side) var(--halo-menu-panel-bottom)
+    calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width)) round var(--halo-radius-card));
+}
+
+/* The menu window slides in natively (no event in the page): the blur waits for it to arrive, then fades in.
+   Only on showing, so on closing it leaves with the window. Delay chosen by eye. */
+.backgroundglass_BackgroundGlass.backgroundglass_Visible {
+  transition-delay: 0.15s;
+}
+
+/* ---------- Dialogs ---------- */
+
+.gamepadui_GamepadDialogOverlay .ModalOverlayBackground {
+  background: rgba(var(--halo-base-rgb), 0.55);
+  backdrop-filter: none;
+}
+
+/* The same dark glass as context menus: a floating surface over the page, not a solid card. */
+.gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent.DialogContent {
+  border: none !important;
+  border-radius: var(--halo-radius-card) !important;
+  background: var(--halo-glass-dark) !important;
+  box-shadow: var(--halo-glass-dark-edge), 0 0 60px rgba(var(--halo-shadow-rgb), 0.5) !important;   /* even all round */
+}
+
+.gamepaddialog_ModalPosition .DialogHeader {
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+}
+
+.gamepaddialog_ModalPosition .DialogBodyText {
+  color: var(--halo-fg-soft) !important;
+}
+
+/* The licence dialog (before a game's first launch) kept Steam's navy text box and 16/22px text. */
+._do21Vd4X_EulaIntro {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+}
+
+/* Steam clips this frame (40px from the top, 42px from the bottom), cutting the dialog's shadow off. A dialog that
+   scrolls within itself never needs the frame to scroll. */
+.gamepaddialog_ModalPosition.gamepaddialog_ScrollWithin {
+  overflow: visible;
+}
+
+/* The full-height licence box: top at the QAM's line under the header, bottom level with the Play button. Steam's
+   ModalPosition holds it 40px from the top and 42px from the bottom; the Play button ends 6px below the play row's
+   bottom space (measured). */
+.gamepaddialog_ModalPosition > ._do21Vd4X_EulaModalDialog.DialogContent {
+  margin-top: calc(var(--halo-menu-top) - 40px);
+  margin-bottom: calc(var(--halo-bottom-space) + 6px - 42px);
+}
+
+/* The card is the scrolling frame, not the text (10 000px tall, its bottom corners never in view). Steam bled the
+   frame to the dialog's edges with a negative margin and matching padding. */
+.BasicUI ._do21Vd4X_EULAScrolling {
+  margin: 0;
+  padding: 0;
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-glass-card);
+  box-shadow: var(--halo-card-edge);
+}
+
+._do21Vd4X_EULAContent {
+  border-radius: 0;
+  background: none;
+  padding: var(--halo-text-inset);
+  color: var(--halo-fg-soft);
+  font-size: var(--halo-fs-label);
+}
+
+._do21Vd4X_EULAContent .BB_Header2 {
+  color: inherit;
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+}
+
+/* ---------- Context menus ---------- */
+
+/* A page title, like the QAM's: left, on the menu's text line. No width of its own, so a long game name wraps
+   instead of widening the column. */
+.gamepadcontextmenu_BasicContextMenuHeader {
+  contain: inline-size;
+  margin: 0 0 var(--halo-title-gap);
+  padding: 0 var(--halo-text-inset);
+  text-align: left;
+  font-size: var(--halo-fs-page);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--halo-fg);
+  background: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The menu's padding counts toward its height limit, so its rounded ends aren't clipped. The larger bottom room
+   was made for the hint pill, which is gone. Steam's column spans the window with the title centred in it;
+   as wide as the menus and centred, it puts the title over the menu's left edge. */
+.BasicUIContextMenu {
+  width: fit-content;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: 12px 0 20px;
+}
+
+/* Steam runs a 0s slide-in animation on the menu container; while it is attached, the menus' backdrop-filter
+   doesn't blur. Without it the opening looks the same. Steam's 70% cap would count from the column, which now
+   takes its width from the menus. */
+.gamepadcontextmenu_BasicContextMenuContainer {
+  max-width: 70vw;
+  animation: none;
+}
+
+/* Steam lets the menu pair grow to 70% of the window and clips the rest, so a long item cut off both menus.
+   Each menu gets half of that (minus the gap before a submenu), and long items wrap instead. */
+.gamepadcontextmenu_contextMenuContents {
+  box-sizing: border-box !important;
+  max-width: calc((70vw - 10px) / 2);
+  padding: var(--halo-inset) var(--halo-inset) !important;
+  border-radius: var(--halo-radius-card) !important;
+  background: var(--halo-glass-dark) !important;
+  /* Inset only: the container clips overflow, so an outer shadow shows as a square behind the corners. */
+  box-shadow: var(--halo-glass-dark-edge) !important;
+  filter: none !important;
+}
+
+.gamepadcontextmenu_contextMenuItem {
+  min-width: 260px !important;
+  box-sizing: border-box !important;
+  min-height: var(--halo-row) !important;
+  margin: 2.2px 0 !important;
+  padding: var(--halo-row-pad-y) 14px !important;
+  border-radius: var(--halo-radius-item) !important;
+  background: transparent !important;
+  color: var(--halo-fg-soft) !important;
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 600 !important;
+  overflow-wrap: anywhere;
+  animation: none !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.library_ContextMenuAction {
+  background: transparent !important;
+  color: var(--halo-fg) !important;
+  font-weight: 700 !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused,
+.gamepadcontextmenu_contextMenuItem.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* The item whose submenu is open: marked, but not focused. */
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_active:not(.gamepadcontextmenu_Focused):not(.gpfocus) {
+  background: var(--halo-active) !important;
+  color: var(--halo-fg) !important;
+}
+
+.gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents {
+  margin-left: 10px !important;
+}
+
+/* Steam doesn't mark Uninstall in a game's Manage submenu as Destructive; it is the item right after the
+   submenu's separator, so that position is styled too. */
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive,
+.gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_ContextMenuSeparator + .gamepadcontextmenu_contextMenuItem {
+  color: var(--halo-accent) !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive.gamepadcontextmenu_Focused,
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive.gpfocus,
+.gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_ContextMenuSeparator + .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused,
+.gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_ContextMenuSeparator + .gamepadcontextmenu_contextMenuItem.gpfocus {
+  background: var(--halo-accent) !important;
+  color: var(--halo-base) !important;
+}
+
+/* Only this dialog's Uninstall button: Steam gives it its own class. */
+._jE84Md8d_UninstallDialog .DialogButton.Primary {
+  color: var(--halo-accent) !important;
+}
+
+._jE84Md8d_UninstallDialog .DialogButton.Primary.gpfocus,
+._jE84Md8d_UninstallDialog .DialogButton.Primary:focus {
+  background: var(--halo-accent) !important;
+  color: var(--halo-base) !important;
+}
+
+.gamepadcontextmenu_ContextMenuSeparator {
+  height: 1px !important;
+  min-height: 1px !important;
+  margin: 4px 10px !important;
+  background: var(--halo-hairline) !important;
+}
+
+/* ---------- Friends ---------- */
+
+.friendlist.GamepadMode,
+.multiChatDialog.GamepadMode,
+.FriendsListSteamDeckTopSection {
+  background: transparent !important;
+}
+
+#GamepadUI_Full_Root .friendlist.GamepadMode {
+  border-right: 1px solid var(--halo-hairline) !important;
+}
+
+.emptyChatDialogs {
+  letter-spacing: 0 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+.libraryassetimage_GreyBackground {
+  background-color: rgba(var(--halo-fg-rgb), 0.05) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field,
+.gamepadcontextmenu_contextMenuContents,
+.gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent.DialogContent,
+.gamepadtabbedpage_TabRow,
+.protondb-decky-indicator-container .protondb-decky-indicator,
+.protondb-decky-indicator-container .protondb-decky-info-button,
+.protondb-decky-indicator-container .protondb-decky-submit-button {
+  backdrop-filter: var(--halo-frost);
+}
+
+/* Tab bars as tall as the status pill. */
+:root {
+  --halo-bar-h: 34px;
+  --halo-bar-radius: 8.46px;
+  --halo-bar-inset: 3px;
+}
+
+.gamepadtabbedpage_FixCenterAlignScroll {
+  padding: 0;
+}
+
+/* Hidden with visibility, not display: none, so Steam's own transitions on it still run. */
+#Footer.footer_BasicFooter {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+._fjV3P89c_TextToolTip {
+  border-radius: var(--halo-radius-bar) !important;
+}
+
+/* The window's background in the palette dark, not black: when the keyboard opens, Steam shrinks the page a few
+   frames before painting the keyboard, and the strip flashed black. Only behind the interface: over a game the
+   window is see-through. */
+html:has(.gamepadui_OpaqueBackground),
+body:has(.gamepadui_OpaqueBackground) {
+  background: var(--halo-bg-grain), var(--halo-base) !important;
+  background-blend-mode: overlay, normal !important;
+}

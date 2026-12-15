@@ -1,0 +1,353 @@
+/* Halo: smaller screens Steam draws on its navy: achievements, Add a Friend, media. Achievement classes have no
+   readable names (not in the class table), so they are raw hashes. */
+
+/* Page backgrounds as the settings pages' without the logo: grain, the light from the edges and the palette gradient,
+   on the box that spans the whole window (the list itself starts under the header, which left a dark strip above).
+   Glass on them is the dark lift (DESIGN.md 2.2). */
+.gamepadpage_GamepadPage.halo-page-achievements,
+.gamepadpage_GamepadPage.halo-page-toplist,
+.friendslist_InvitesListWrapper {
+  --halo-glass: rgba(var(--halo-base-rgb), 0.25);
+  --halo-control-fill: var(--halo-glass-tinted);
+  background: var(--halo-bg-grain), var(--halo-edge-glow), var(--halo-page-gradient) !important;
+  background-blend-mode: overlay, normal, normal, normal !important;
+}
+
+/* Steam paints the Add a Friend list navy over the page. */
+._26jUFFxA_InvitesList {
+  background: none;
+}
+
+/* The game art behind the achievements header fades into the palette dark (dimmed: bright art washed the page out).
+   This layer spans the whole page and is opaque at its bottom, so it carries the grain too, or the page showed none. */
+.achievementspage_Blur {
+  background-image: var(--halo-bg-grain), linear-gradient(rgba(var(--halo-base-rgb), 0.55), var(--halo-base)) !important;
+  background-blend-mode: overlay, normal;
+}
+
+/* Achievements page, from the components (DESIGN.md). The module has no readable names and uses atomic classes, so
+   every hash below was checked to match only its box. One column from the page's 16px edge. */
+
+/* Cover art (the achievements capsule, and every cover on home): card corners. */
+.libraryassetimage_PortraitImage {
+  border-radius: var(--halo-radius-capsule);
+  overflow: hidden;
+}
+
+/* The achievements capsule stands alone on the page: the thin light edge every card has. */
+.gamepadpage_GamepadPage.halo-page-achievements .libraryassetimage_PortraitImage {
+  box-shadow: inset 0 0 0 1px var(--halo-stroke);
+}
+
+/* Toggles row: their labels are labels, not descriptions. */
+._3Sp8OG8KyWGRbDbGEZNtrB > .ja5o2GZTopxfGJArsZgFh > span.f6hU22EA7Z8peFWZVBJU {
+  color: var(--halo-fg) !important;
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+/* The filters (toggles, list, search) on one card. */
+._12ampOcrpRamy1y301kEaK:has(> ._3Sp8OG8KyWGRbDbGEZNtrB) {
+  box-sizing: border-box;
+  height: auto !important;
+  padding: var(--halo-inset) !important;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+/* Each toggle with its label is one focusable item: the white fill takes both, Steam's ring is hidden. This page
+   marks focus with the DOM's :focus, not gpfocus. */
+._3Sp8OG8KyWGRbDbGEZNtrB > * {
+  box-sizing: border-box;
+  height: var(--halo-control);
+  padding: 0 var(--halo-text-inset);
+  align-items: center;
+  border-radius: var(--halo-radius-item);
+}
+
+._3Sp8OG8KyWGRbDbGEZNtrB > :focus-within {
+  background: var(--halo-focus);
+}
+
+._3Sp8OG8KyWGRbDbGEZNtrB > :focus-within span.f6hU22EA7Z8peFWZVBJU {
+  color: var(--halo-focus-fg) !important;
+}
+
+/* Steam outlines the focused toggle itself: a second highlight inside the fill. */
+._3GAcWYWoOxZKAt2NY-d-M- {
+  outline: none;
+}
+
+/* Steam's other toggle drawn as the theme's: a 16px knob 3px inside the track. */
+._14qr0P2xMoRiEbcekixcZh {
+  width: 16px;
+  height: 16px;
+  margin: 3px;
+  background: var(--halo-fg);
+  box-shadow: 0 1px 2px rgba(var(--halo-shadow-rgb), 0.45), 0 2px 5px rgba(var(--halo-shadow-rgb), 0.25);
+}
+
+/* Rhythm (DESIGN.md 3.1). Hero, filters and list are three groups a section gap apart: Steam's column puts an empty
+   box between hero and filters, so its own gap is half of that. */
+.ZBrEpMlUTpZXA3Jtzp7Td._3-4uPm6iJyvxHpK3DT7x6L._3N3KVUKs9soeYCWc3BpHkM {
+  row-gap: calc(var(--halo-section-gap) / 2);
+}
+
+._3JCkAyd9cnB90tRcDLPp4W:has(> ._1BnbXfdEvRubouJucJRU7z) {
+  row-gap: var(--halo-section-gap);
+}
+
+/* List sections and rows span the column; the section title sits at the text inset, a title gap above its rows
+   (Steam had 16px above it and none below). */
+._3SAnkvn0B-LMdMFaduuu-r {
+  padding: 0 0 var(--halo-title-gap);
+}
+
+._3SAnkvn0B-LMdMFaduuu-r > span._3KfHV-wUo5sKXQAsJZO5Uw.f6hU22EA7Z8peFWZVBJU {
+  padding-left: var(--halo-text-inset);
+  color: var(--halo-fg) !important;
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* A row card per achievement: Steam's virtual list fixes each item's height, so the card is the item less a gap and
+   the row's padding the inset (art as far from the top and bottom as from the left). */
+.ZjLfk-YYYg2BeAX0wJt3k {
+  margin-bottom: var(--halo-gap);
+  border: none !important;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.ZjLfk-YYYg2BeAX0wJt3k:is(:focus, :focus-within) {
+  background: var(--halo-focus);
+}
+
+.ZjLfk-YYYg2BeAX0wJt3k:is(:focus, :focus-within) .Cgo8G5L7D0oP0OHVGcq_D :is(h1, span, div) {
+  color: var(--halo-focus-fg) !important;
+}
+
+.Cgo8G5L7D0oP0OHVGcq_D {
+  padding: var(--halo-inset) var(--halo-text-inset) var(--halo-inset) var(--halo-inset);
+}
+
+/* Text roles (DESIGN.md 2.3): page title 24/800, the achievement's name a label (15/500), its description and date
+   descriptions (13/500). */
+h1.Ena8Nl7MJg7YAYsWql_jo {
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.Cgo8G5L7D0oP0OHVGcq_D h1._1zvMJY9dUjwMSI0j5QoEdq {
+  font-weight: 500;
+}
+
+.Cgo8G5L7D0oP0OHVGcq_D span.f6hU22EA7Z8peFWZVBJU {
+  font-weight: 500;
+}
+
+/* The global-stats column beside the date is empty while the stats are off, but its 5px margins and Steam's 8px gap
+   kept the date 18px off the text inset. */
+.Cgo8G5L7D0oP0OHVGcq_D .dB7ipW28YN-_GytLR4EuE.duFFD6JnLWyjjpuQrgjmq {
+  margin-left: -8px;
+}
+
+.Cgo8G5L7D0oP0OHVGcq_D .dB7ipW28YN-_GytLR4EuE.duFFD6JnLWyjjpuQrgjmq > div {
+  margin-inline: 0;
+}
+
+._1DmdUWkRKPlUYGtbBrrRtx {
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+/* Store Page: Steam's blue button. */
+._2rbqjlRz2ShvIiYodebfc2 {
+  border-radius: var(--halo-radius-bar) !important;
+  background: var(--halo-glass-tinted) !important;
+  box-shadow: var(--halo-control-edge) !important;
+  color: var(--halo-fg) !important;
+}
+
+._2rbqjlRz2ShvIiYodebfc2.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* Steam's other toggle (Show Global Stats, Pin Achievements): the off track like the theme's toggles. */
+.wCPKWvwCOuo-4mHzhEcBW {
+  background-color: var(--halo-toggle-off);
+  box-shadow: var(--halo-pressed);
+}
+
+/* Media: the empty-state box is a card, the "NEW!" callout and the button in the theme's colours. */
+._mP9RJOCZ_ExplainerBox {
+  /* As tall as its content (Steam stretched it to the page's bottom, a card of empty space). */
+  flex: none;
+  height: auto;
+  /* Steam starts it under the header pill. */
+  margin: var(--halo-header-bottom) var(--halo-gap) var(--halo-gap);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-tinted);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+._mP9RJOCZ_NewCallout {
+  color: var(--halo-accent) !important;
+}
+
+._mP9RJOCZ_Header {
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+}
+
+._mP9RJOCZ_HeaderSmall,
+._mP9RJOCZ_NewCallout {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 600 !important;
+}
+
+._mP9RJOCZ_ExplainerBox div:not([class]) {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Interactable {
+  box-sizing: border-box;
+  min-height: var(--halo-control);
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500;
+  border-radius: var(--halo-radius-item);
+  background: var(--halo-glass-tinted);
+  box-shadow: var(--halo-control-edge);
+  color: var(--halo-fg);
+}
+
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Interactable.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* Add a Friend, from the components (DESIGN.md): page title and note, the code entry as a row card, the own code
+   as a card, "Invitations Sent" as a section title over row cards. */
+._26jUFFxA_TopSection {
+  gap: var(--halo-gap);
+  padding: var(--halo-header-bottom) var(--halo-gap) 0;
+}
+
+._26jUFFxA_Title {
+  margin: 0 0 var(--halo-title-gap) !important;
+  padding-left: var(--halo-text-inset);
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-page) !important;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+._26jUFFxA_Description {
+  margin: 0 0 var(--halo-title-gap) !important;
+  padding-left: var(--halo-text-inset);
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500;
+}
+
+._26jUFFxA_InputForm,
+._26jUFFxA_FriendCodeSection,
+._26jUFFxA_InvitesRow {
+  box-sizing: border-box;
+  padding: var(--halo-inset);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+._26jUFFxA_InputForm {
+  gap: var(--halo-inset);
+}
+
+._26jUFFxA_InputForm .DialogInput_Wrapper {
+  flex: 1;
+}
+
+._26jUFFxA_InputForm :is(input, button) {
+  height: var(--halo-control);
+  font-size: var(--halo-fs-label) !important;
+}
+
+/* The own code: a card as tall as the entry beside it (a control and its insets), the caption and the value on one
+   line. */
+._26jUFFxA_FriendCodeSection {
+  box-sizing: border-box;
+  flex: none;
+  width: auto;
+  height: calc(var(--halo-control) + 2 * var(--halo-inset));
+  align-self: flex-end;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: var(--halo-gap);
+  padding-inline: var(--halo-text-inset);
+}
+
+._26jUFFxA_FriendCode {
+  margin: 0 !important;
+  background: none !important;
+  box-shadow: none;
+}
+
+._26jUFFxA_Code {
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700;
+}
+
+._26jUFFxA_Caption {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600;
+}
+
+._26jUFFxA_Divider {
+  display: none !important;
+}
+
+._26jUFFxA_InvitesSectionHeader {
+  margin-top: var(--halo-section-gap);
+  padding: 0 calc(var(--halo-gap) + var(--halo-text-inset)) !important;
+}
+
+._26jUFFxA_InvitesSectionHeader ._26jUFFxA_Text {
+  color: var(--halo-fg) !important;
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+}
+
+._26jUFFxA_InvitesRow {
+  margin: var(--halo-title-gap) var(--halo-gap) 0;
+}
+
+._26jUFFxA_InvitesRow + ._26jUFFxA_InvitesRow {
+  margin-top: var(--halo-gap);
+}
+
+._26jUFFxA_InvitesRow button {
+  height: var(--halo-control) !important;
+  font-size: var(--halo-fs-label) !important;
+}
+
+/* The achievement count bar: Steam's translucent navy. */
+._1l2NMjcaz7o9zoIcsd2qz6 {
+  border-radius: var(--halo-radius-item) !important;
+  background: var(--halo-glass-tinted) !important;
+  box-shadow: var(--halo-control-edge) !important;
+}

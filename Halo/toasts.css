@@ -1,0 +1,50 @@
+/* Halo: pop-up toasts (their own small window at the bottom right: download complete, friend online, ...). */
+
+html,
+body {
+  background: transparent !important;
+}
+
+.gamepadtoasts_GamepadToastPopup {
+  right: 12px !important;
+}
+
+/* Steam: a bare 40px square flush with the left edge, its 60px image overflowing the rounded corner. */
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate {
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: var(--halo-inset) !important;
+  align-items: center !important;
+  border-radius: var(--halo-radius-card) !important;
+  background: rgba(var(--halo-base-rgb), 0.94) !important;
+  box-shadow: inset 0 0 0 1px var(--halo-stroke), 0 10px 30px rgba(var(--halo-shadow-rgb), 0.45) !important;
+}
+
+/* Steam's layers inside (a larger art behind, the small logo on top) keep their own layout; the box clips them. */
+.shorttemplates_ShortLogoDimensions {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--halo-radius-item) !important;
+  overflow: hidden !important;
+}
+
+.shorttemplates_Content {
+  margin-left: var(--halo-text-inset) !important;
+  padding-right: var(--halo-text-inset) !important;
+}
+
+.shorttemplates_Title {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+  color: var(--halo-fg) !important;
+}
+
+.shorttemplates_Body,
+.shorttemplates_Body * {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+  color: rgba(var(--halo-fg-rgb), 0.62) !important;
+}

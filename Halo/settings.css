@@ -1,0 +1,708 @@
+/* Halo: settings and the screens drawn like them (game properties, controller layouts, SteamGridDB, account). */
+
+/* ---------- Settings ---------- */
+
+/* These screens replace the page entirely (no art behind them); Steam paints them navy or black. */
+.gamepadpagedsettings_PagedSettingsDialog,
+.controllerconfiguratormapping_PagedSettingsDialog,
+.controllerconfiguratorsummary_FlexColumn,
+.gamepadpage_GamepadPage.halo-page-controller,
+.gamepadpage_GamepadPage.halo-page-account,
+#sgdb-wrap {
+  background:
+    var(--halo-bg-grain),
+    /* The logo shape is 175 of the image's 204 units; the rest is room for its soft edges. */
+    var(--halo-deck-logo) center / auto calc((100% - 2 * var(--halo-gap)) * 204 / 175) no-repeat,
+    var(--halo-edge-glow),
+    var(--halo-page-gradient) !important;
+  /* Blended in, not laid over as grey. */
+  background-blend-mode: overlay, normal, normal, normal, normal !important;
+}
+
+/* SteamGridDB's top margin becomes padding, so the page's background covers the header strip too. */
+#sgdb-wrap {
+  box-sizing: border-box;
+  height: 100% !important;
+  margin-top: 0 !important;
+  padding-top: var(--basicui-header-height, 40px);
+}
+
+/* The page's padding moves inside its scroll area, so content scrolls under the header and to the bottom edge. */
+.gamepadpage_GamepadPage.halo-page-controller {
+  padding-block: 0 !important;
+}
+
+.controllerconfigurator_ControllerConfiguratorMain {
+  padding-block: var(--basicui-header-height, 40px) 40px;
+  scroll-padding-block: 60px !important;
+  background: transparent !important;
+}
+
+.controllerconfigurator_TopSection,
+.controllerconfigurator_BottomSection {
+  background: transparent !important;
+}
+
+/* Steam inset the section 10px and each row another 12px from the layout buttons above. */
+.controllerconfigurator_ControllerConfiguratorMain .controllerconfigurator_BottomSection {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* A focused row's fill reaches past the content, as in settings. */
+.controllerconfigurator_ControllerConfiguratorMain .controllerconfigurator_BottomSection .gamepaddialog_Field {
+  margin-left: calc(-1 * var(--halo-text-inset)) !important;
+  margin-right: calc(-1 * var(--halo-text-inset)) !important;
+  padding-left: var(--halo-text-inset) !important;
+  padding-right: var(--halo-text-inset) !important;
+}
+
+/* Steam pulls the tab row 56px out on both sides for L1/R1 hints, which stay invisible here. */
+.controllerconfigurator_ControllerConfiguratorMain .gamepadtabbedpage_TabRow {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: fit-content !important;
+}
+
+.controllerconfigurator_ControllerConfiguratorMain .gamepadtabbedpage_TabRow .gamepadtabbedpage_Glyphs {
+  display: none !important;
+}
+
+/* Steam's 10% fill let the Deck logo run through their text. */
+.controllerconfigurator_ControllerConfiguratorMain button.DialogButton:not(.gpfocus):not(:focus) {
+  /* Over the logo's white arc a light tint left white text on near-white glass. */
+  background: var(--halo-glass-light), rgba(var(--halo-base-rgb), 0.35) !important;
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke) !important;
+  backdrop-filter: var(--halo-frost) !important;
+}
+
+/* The controller configurator's settings pages copy the settings layout under their own class names. */
+.controllerconfiguratormapping_PagedSettingsDialog {
+  margin-top: 0 !important;
+  height: 100% !important;
+}
+
+.gamepadpage_GamepadPage > .controllerconfiguratorsummary_FlexColumn {
+  position: absolute;
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary {
+  background: transparent !important;
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_DirectAccessButton {
+  border-radius: var(--halo-radius-item);
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_DirectAccessButton:is(:focus, .gpfocus) {
+  border-color: transparent !important;
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+/* Steam caps the groups at 90px and fades their last pixels, which faded a trackpad group's focus fill. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary :is(.controllerconfiguratorsummary_Left, .controllerconfiguratorsummary_Right) .controllerconfiguratorsummary_ControlContainer > .controllerconfiguratorsummary_DirectAccessButton {
+  max-height: 120px !important;
+  -webkit-mask-image: linear-gradient(#000 118px, transparent 128px) !important;
+  mask-image: linear-gradient(#000 118px, transparent 128px) !important;
+  margin-inline: 12px;
+}
+
+/* It floats there; the space it took stays, so the page keeps its place. */
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary {
+  padding-top: 24px !important;
+}
+
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary > .controllerconfiguratorsummary_TitleLabel {
+  position: absolute;
+  top: 44px;
+  inset-inline: 0;
+  margin: 0 !important;
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+  color: var(--halo-fg) !important;
+}
+
+/* Its labels set their own light colour. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_DirectAccessButton:is(:focus, .gpfocus) * {
+  color: var(--halo-focus-fg) !important;
+}
+
+.controllerconfiguratorsummary_DirectAccessButton:is(:focus, .gpfocus) img[src*="glyphs"] {
+  filter: invert(1);
+}
+
+.controllerconfiguratormapping_RightColumnContainer {
+  box-sizing: border-box;
+  height: 100% !important;
+  padding-block: var(--basicui-header-height, 40px) 40px;
+  scroll-padding-block: 60px;
+}
+
+/* SteamGridDB's loading screen covers the page in navy. */
+#sgdb-wrap .spinnyboi {
+  background: transparent !important;
+}
+
+#sgdb-wrap .spinnyboi > img {
+  transform: scale(0.375) !important;
+}
+
+#sgdb-wrap .spinnyboi.loaded > img {
+  transform: scale(0.3) !important;
+}
+
+/* Its top margin is dropped for good, not only on focus, so focusing it no longer moves it. */
+#sgdb-wrap .sgdb-asset-toolbar .size-slider {
+  margin-top: 0 !important;
+  padding-block: 8px !important;
+}
+
+#sgdb-wrap .sgdb-asset-toolbar .size-slider .gamepadslider_SliderNotchContainer {
+  display: none;
+}
+
+#sgdb-wrap #images-container .image-wrap,
+#sgdb-wrap #images-container .image-wrap > .thumb,
+#sgdb-wrap #images-container .image-wrap > .dload-overlay {
+  border-radius: var(--halo-radius-item);
+}
+
+#sgdb-wrap #images-container .image-wrap > .thumb {
+  overflow: hidden;
+}
+
+#sgdb-wrap #images-container .image-wrap.gpfocus,
+#sgdb-wrap #images-container .image-wrap:hover {
+  z-index: 3 !important;
+}
+
+/* Tags start below the rounded corner and rest 4px in, so antialiasing never shows a sliver (the plugin left them
+   peeking out at the corner). */
+#sgdb-wrap #images-container .image-wrap .chips {
+  top: 12px !important;
+  right: 4px !important;
+}
+
+#sgdb-wrap #images-container .image-wrap .chips.chips-left {
+  right: auto !important;
+  left: 4px !important;
+}
+
+#sgdb-wrap #images-container .image-wrap:is(.gpfocus, :hover) .chips > .chip {
+  transform: translateX(calc(100% + 3px)) !important;
+}
+
+#sgdb-wrap #images-container .image-wrap:is(.gpfocus, :hover) .chips.chips-left > .chip {
+  transform: translateX(calc(-100% - 3px)) !important;
+}
+
+/* Sized only by max-height the glyph was left out of the tag's width, and the label overflowed. */
+#sgdb-wrap #images-container .chip > img {
+  width: 1.85em;
+  height: 1.85em;
+}
+
+/* The plugin fills a loading tile with Steam's blue default image; once loaded, no fill: the thumbnail can be a
+   fraction of a pixel shorter than its tile and the fill showed as a line. */
+#sgdb-wrap #images-container .image-wrap {
+  background: rgba(var(--halo-fg-rgb), 0.06) !important;
+}
+
+#sgdb-wrap #images-container .image-wrap:has(> .thumb > [data-loaded="true"]:not(.blur-bg)) {
+  background: none !important;
+}
+
+#sgdb-wrap #images-container .asset-box-wrap .author {
+  padding: 6px 0 0 6px !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog .DialogContentTransition {
+  background: transparent;
+}
+
+/* Steam lays newer rows out as separate grey cards with 6px gaps; Halo keeps one list per card. The negative margin
+   cancels Steam's inner padding (20px on screens 1500px and wider). */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_Field,
+.gamepaddialog_Field.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI:not(.size-slider) {
+  margin-top: 0;
+  background: transparent;
+}
+
+@media (min-width: 1500px) {
+  .gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_Field,
+  .gamepaddialog_Field.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI:not(.size-slider) {
+    margin-inline: -20px;
+  }
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_Field::after,
+.gamepaddialog_Field.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI:not(.size-slider)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  /* Separators inside their own row: straddling the joint, the next row's glass overlapped them and they flickered. */
+  bottom: 0;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,
+.controllerconfiguratormapping_PageListColumn {
+  flex: 0 0 226px;
+  min-width: 226px;
+  max-width: 226px;
+  margin: var(--halo-gap) 0 var(--halo-gap) var(--halo-gap); 
+  padding-bottom: 0;
+  border-radius: var(--halo-radius-card);
+  overflow: hidden;
+  /* Buttons get the light only while not focused (focused ones stay solid white). */
+  background: var(--halo-glass-light), var(--halo-glass);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.controllerconfiguratormapping_PageList {
+  padding: 8px 0;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem,
+.controllerconfiguratormapping_PageListItem {
+  box-sizing: border-box;
+  min-height: var(--halo-row);
+  margin-block: 2.2px;
+  margin-inline: 8px;
+  padding: var(--halo-row-pad-y) 12px var(--halo-row-pad-y) 15px;
+  /* Steam marks the current tab with a blue left border. */
+  border: none !important;
+  border-radius: var(--halo-radius-item);
+  font-size: var(--halo-fs-label);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--halo-fg-soft);
+  background: transparent;
+  transform: none !important;
+  animation: none !important;
+}
+
+.gamepadpagedsettings_PageListItem_Icon {
+  margin-right: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gamepadpagedsettings_PageListItem_Icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active,
+.controllerconfiguratormapping_PageListItem.controllerconfiguratormapping_Active {
+  background: var(--halo-active) !important;
+  color: var(--halo-fg) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus,
+.controllerconfiguratormapping_PageListItem.gpfocus,
+.controllerconfiguratormapping_PageListItem:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.gamepadpagedsettings_Separator {
+  margin: 6px 20px;
+  background: var(--halo-hairline);
+}
+
+/* Steam: 27.6px on both sides. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  padding-left: var(--halo-gap) !important;
+  padding-right: var(--halo-gap) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogHeader {
+  font-size: var(--halo-fs-page); 
+  padding-left: 15px; 
+  font-weight: 800;
+  color: var(--halo-fg);
+  letter-spacing: -0.3px;
+}
+
+/* Decky's settings title its sections with Steam's desktop DialogControlsSectionHeader: the same title. */
+:is(.SettingsDialogSubHeader, .DialogControlsSectionHeader) {
+  font-size: var(--halo-fs-title); 
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--halo-fg);
+}
+
+.DialogBody .gamepaddialog_Field {
+  --field-negative-horizontal-margin: 12px;
+}
+
+/* No fade mask on the scrolling content: a mask on an ancestor stops the glass cards inside from blurring. */
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent a {
+  color: var(--halo-fg) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--halo-fg-dim);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field {
+  padding-inline: 15px;
+  border-radius: 0;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > :is(.SettingsDialogSubHeader, .DialogControlsSectionHeader) + .gamepaddialog_Field {
+  border-top-left-radius: var(--halo-radius-card);
+  border-top-right-radius: var(--halo-radius-card);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:last-child {
+  border-bottom-left-radius: var(--halo-radius-card);
+  border-bottom-right-radius: var(--halo-radius-card);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:last-child::after,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field::after {
+  display: none;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::before {
+  inset: var(--halo-inset) !important;
+  border-radius: var(--halo-radius-item) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection {
+  margin-bottom: var(--halo-gap);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection {
+  margin-top: 0 !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent :is(.SettingsDialogSubHeader, .DialogControlsSectionHeader) {
+  padding: 4px 15px 0;
+  margin: 0 0 6px;
+  border-bottom: none;
+}
+
+/* A titled section after other content starts --halo-section-gap below it (the content above keeps --halo-gap under
+   itself). On the section, not the title, so the card drawn from the section's top stays under its title. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection:not(:first-child):has(> .SettingsDialogSubHeader:first-child, > .DialogControlsSectionHeader:first-child, > .DialogLabelledControlsSection:first-child > .SettingsDialogSubHeader:first-child) {
+  margin-top: calc(var(--halo-section-gap) - var(--halo-gap)) !important;
+}
+
+/* Steam's texts between and inside rows outside its row classes were 16/400, 14/600, 12/400 and 10/700: on the scale. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .settings_SettingsDialogBodyText {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  color: var(--halo-fg);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent :is(.settings_SettingsDialogDescriptionText, .homesettings_Description, .homesettings_Instructions, ._ZSDYGBEE_LastGamePlayed),
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .RadioButton {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+/* Standing alone in a section (Notifications > Flash window) the text sat at the card edge. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .settings_SettingsDialogBodyText {
+  padding: 0 var(--halo-text-inset);
+}
+
+/* Notifications: the "Show Toast" / "Play Sound" column labels, ending where the toggles under them end (the text
+   inset), not at the card's edge. */
+._PxFNrUxD_NotificationSectionHeader .notificationssettings_Toggles {
+  padding-right: var(--halo-text-inset);
+}
+
+._PxFNrUxD_NotificationSectionHeader .notificationssettings_Toggles > * {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+  color: var(--halo-fg-dim);
+}
+
+/* The connected network's and the chosen startup movie's tick: the accent, not Steam's green. */
+.networksettings_Checkmark,
+.customizationsettings_Checkmark {
+  color: var(--halo-accent);
+}
+
+.gamepaddialog_FieldLabel {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  color: var(--halo-fg) !important;
+}
+
+.gamepaddialog_FieldDescription {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+/* A card is any unbroken run of rows: first row = no row right before it; last row = no row right after it. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(.gamepaddialog_Field + .gamepaddialog_Field) {
+  border-top-left-radius: var(--halo-radius-card);
+  border-top-right-radius: var(--halo-radius-card);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(:has(+ .gamepaddialog_Field)) {
+  border-bottom-left-radius: var(--halo-radius-card) !important;
+  border-bottom-right-radius: var(--halo-radius-card) !important;
+  box-shadow: inset 0 -1px 0 var(--halo-stroke), inset 1px 0 0 var(--halo-stroke), inset -1px 0 0 var(--halo-stroke) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(.gamepaddialog_Field + .gamepaddialog_Field):not(:has(+ .gamepaddialog_Field)) {
+  box-shadow: inset 0 0 0 1px var(--halo-stroke) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(:has(+ .gamepaddialog_Field))::after {
+  display: none !important;
+}
+
+/* Inside these screens the glass tokens are a dark lift: the home screen's light glass read as grey here. */
+.gamepadpagedsettings_PagedSettingsDialog,
+.controllerconfiguratormapping_PagedSettingsDialog,
+.accountpanel_AccountPanelPage {
+  --halo-glass: rgba(var(--halo-base-rgb), 0.25);
+  --halo-control-fill: var(--halo-glass-tinted);
+  --halo-glass-card: rgba(var(--halo-base-rgb), 0.25);
+  --halo-stroke: var(--halo-rim);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(.gamepaddialog_Field + .gamepaddialog_Field) {
+  background: var(--halo-glass-light), var(--halo-glass-card) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(.gamepaddialog_Field + .gamepaddialog_Field):not(:has(+ .gamepaddialog_Field)) {
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent :is(button.DialogButton, .DialogButton.gamepaddialog_Button, .gamepaddropdown_DropDownControlButton):not(.gpfocus):not(:focus),
+.accountpanel_AccountPanelPage button.DialogButton:not(.gpfocus):not(:focus) {
+  background: var(--halo-control-fill) !important;
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-hairline) !important;
+}
+
+/* Page switch is instant (Steam's fade left glass unblurred), but not `transition: none`: Steam then never removes
+   the old page, and every visited tab stays in the DOM. */
+.gamepadpagedsettings_ContentTransition.gamepadpagedsettings_Enter,
+.gamepadpagedsettings_ContentTransition.gamepadpagedsettings_EnterActive,
+.gamepadpagedsettings_ContentTransition.gamepadpagedsettings_Exit,
+.gamepadpagedsettings_ContentTransition.gamepadpagedsettings_ExitActive {
+  transition-duration: 1ms !important;
+  transition-delay: 0s !important;
+}
+
+/* One glass box per card: Steam has no element around a card's rows, and a slice of glass per row showed seams and
+   made separators flicker. The section's ::before is the card. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection:has(.gamepaddialog_Field) {
+  position: relative;
+  z-index: 0;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection:has(.gamepaddialog_Field)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-light), var(--halo-glass-card);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+  backdrop-filter: var(--halo-frost);
+  pointer-events: none;
+}
+
+/* The title can also sit one level down, in its own labelled section (Settings > Downloads > Game Updates). */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection:has(> .SettingsDialogSubHeader):has(.gamepaddialog_Field)::before,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection:has(> .DialogControlsSectionHeader):has(.gamepaddialog_Field)::before,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection:has(> .DialogLabelledControlsSection:first-child > .SettingsDialogSubHeader):has(.gamepaddialog_Field)::before {
+  top: 34px;
+}
+
+/* Steam's FakeContainer (Game update timing) is filled with its navy. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._ZSDYGBEE_FakeContainer {
+  background: transparent;
+  border-radius: 0;
+  padding-inline: var(--halo-text-inset);
+}
+
+/* Steam's -12px side margins pushed wrapped rows (Customization's startup movies) past the card's edges. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection .gamepaddialog_Field.gamepaddialog_Field.gamepaddialog_Field.gamepaddialog_Field {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  padding-inline: 15px;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent ._Y1HZCx4V_StartupMoviesSelectionDesc {
+  padding: 12px 15px 0;
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+/* ===== Type and corners from the audit (tools/dsaudit.js) ===== */
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogButton,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddropdown_DropDownControlButton,
+.accountpanel_AccountPanelPage .DialogButton {
+  border-radius: var(--halo-radius-item) !important;
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogDropDown_CurrentDisplay,
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogButton div,
+.accountpanel_AccountPanelPage .DialogButton div,
+.gamepaddialog_LabelFieldValue,
+.dropdownlabel_DropDownLabelTitle,
+.displaysettings_And,
+.sortingdropdowncontrolbutton_BasicHomeDropDownControlButton,
+.contentmanagement_AppHeader,
+.contentmanagement_AppHeaderValue,
+.contentmanagement_AppName,
+.contentmanagement_DriveName {
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500 !important;
+}
+
+.gamepadslider_SliderNotchLabel,
+.dropdownlabel_DropDownLabelUpperDescription,
+.contentmanagement_AppSize,
+.contentmanagement_DriveSize,
+.contentmanagement_AppUsageValue,
+.contentmanagement_DriveUsageNumber,
+.contentmanagement_DriveUsageText,
+.contentmanagement_DriveName:not(:last-child),
+.appportrait_AppPortraitBanner {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+}
+
+/* Steam uses the same class for the drive name and the path under it. */
+.contentmanagement_DriveName + .contentmanagement_DriveName {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600 !important;
+  color: var(--halo-fg-dim) !important;
+}
+
+/* Steam's blue-grey fought the dark card. */
+._tTQwnZZA_DriveName {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+  color: var(--halo-fg) !important;
+}
+
+/* Steam's blue clashed with the orange; a grey merged with the white text. */
+/* A white rim faded into the light glass. */
+._tTQwnZZA_DriveUsageIndicator {
+  box-shadow: 0 1px 4px rgba(var(--halo-shadow-rgb), 0.6);
+}
+
+._tTQwnZZA_DriveUsageGames {
+  background-color: var(--halo-accent);
+}
+
+/* Steam's line between label and count is kept (the user's choice). */
+/* Steam put the first game row 0px under the header, so its focus touched the sort bar. */
+._tTQwnZZA_AppHeaderContainer {
+  margin-bottom: var(--halo-title-gap);
+}
+
+._tTQwnZZA_AppHeader {
+  align-items: center;
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+  color: var(--halo-fg) !important;
+}
+
+._tTQwnZZA_AppHeaderValue {
+  margin-left: var(--halo-title-gap) !important;
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500;
+  color: var(--halo-fg) !important;
+}
+
+._WYHXELyy_SortingDropDownControlButton {
+  box-sizing: border-box;
+  height: var(--halo-bar);
+  padding: 0 var(--halo-text-inset);
+  align-items: center;
+  gap: var(--halo-title-gap);
+  border-radius: var(--halo-radius-bar);
+  font-size: var(--halo-fs-label);
+  font-weight: 500 !important;
+}
+
+._WYHXELyy_SortingDropDownControlButton:not(.gpfocus) {
+  background: rgba(var(--halo-fg-rgb), 0.1) !important;
+  box-shadow: inset 0 0 0 1px var(--halo-hairline) !important;
+  color: var(--halo-fg) !important;
+}
+
+._tTQwnZZA_DriveUsageNumber,
+._tTQwnZZA_AppUsageValue {
+  color: var(--halo-fg) !important;
+}
+
+._kPaMbDof_NotConnectedLabel {
+  font-size: var(--halo-fs-caption);
+  font-weight: 600;
+}
+
+/* Settings > Storage on one card, so the background's logo and glows don't run through the list. */
+.contentmanagement_InPagedSettings .contentmanagement_LibraryContent {
+  margin-top: var(--halo-gap);
+  padding: var(--halo-inset);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-tinted);
+  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  backdrop-filter: var(--halo-frost);
+}
+
+.contentmanagement_InPagedSettings .contentmanagement_LibraryHeader {
+  padding: 0 8.1px;
+}
+
+.contentmanagement_InPagedSettings .contentmanagement_AppBody {
+  border-radius: var(--halo-radius-item);
+  /* Steam: 8px at the side, 6px above and below. */
+  padding: var(--halo-inset);
+}
+
+/* A tap gives the row DOM :focus, which Steam paints blue-grey. */
+.contentmanagement_InPagedSettings .contentmanagement_AppBody:hover,
+.contentmanagement_InPagedSettings .contentmanagement_AppBody:focus,
+.contentmanagement_InPagedSettings .contentmanagement_AppBody.gpfocus,
+.contentmanagement_InPagedSettings .contentmanagement_AppBody.gpfocuswithin,
+.contentmanagement_InPagedSettings .contentmanagement_AppSelected,
+.contentmanagement_InPagedSettings .contentmanagement_AppSelected .contentmanagement_AppBody {
+  background: var(--halo-active) !important;
+}
+
+/* Steam's transition group has will-change: transform, which made it the backdrop root: the cards inside couldn't blur
+   the background (only tinted, the logo sharp). The page switch has no slide any more, so nothing needs the hint. */
+.gamepadpagedsettings_PagedSettingsDialog .overlappingtransition_TransitionGroup {
+  will-change: auto !important;
+}
+
+/* Steam keeps 54px under settings pages for the hint pill, which is gone. */
+.gamepaddialog_GamepadDialogContent:has(.contentmanagement_InPagedSettings) {
+  padding-bottom: var(--halo-gap) !important;
+}
+

@@ -1,0 +1,290 @@
+/* Halo: Steam's main menu (its own 240px window) as a strip of icons. Item classes are mistranslated by the class table,
+   so items are matched structurally. */
+
+.mainmenu_Menu {
+  margin: var(--halo-menu-top) 0 var(--halo-mainmenu-bottom) 10px;
+  width: calc(var(--halo-row) + 2 * var(--halo-inset));
+  /* As tall as the QAM; the items centred in it, so the game's extra item spreads them evenly up and down. With a
+     game (10 items) they fill it, focus on the first and last one as far from the edge as on the sides. */
+  height: calc(100% - var(--halo-menu-top) - var(--halo-mainmenu-bottom));
+  justify-content: center;
+  padding: calc(var(--halo-inset) - var(--halo-mainmenu-item-gap)) var(--halo-inset);
+  box-sizing: border-box;
+  border-radius: var(--halo-radius-card);
+}
+
+:root {
+  /* With a game running the strip holds 10 items; at this spacing it is as tall as the panels beside it. */
+  --halo-mainmenu-item-gap: 1.7px;
+  /* Bottom edge of the strip and the game panels: in line with the QAM's. */
+  --halo-mainmenu-bottom: 39.7px;
+}
+
+.mainmenu_Menu > div {
+  width: 100%;
+  align-self: stretch;
+}
+
+.mainmenu_Menu > div > div {
+  box-sizing: border-box;
+  width: var(--halo-row);
+  height: var(--halo-row);
+  justify-content: center;
+  margin: var(--halo-mainmenu-item-gap) 0;
+  padding: 0;
+  border-radius: var(--halo-radius-item);
+  color: var(--halo-fg-soft);
+  transform: none !important;
+  animation: none !important;
+}
+
+.mainmenu_Menu > div > div > div:last-child {
+  display: none;
+}
+
+.mainmenu_Menu > div > div > div:nth-last-child(2),
+.mainmenu_Menu > div > div > div:nth-last-child(2) svg {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  fill: currentColor;
+}
+
+/* Steam draws the Console icon as ">_" text, wider than the 18px box; drawn as a filled glyph like the others. */
+.mainmenu_Menu > div > div > div:nth-last-child(2) > div:not([class]) {
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill-rule='evenodd' d='M7 5h22a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM9.5 12.6l2.1-2.1 6.5 6.5-6.5 6.5-2.1-2.1 4.4-4.4zM19 21h8v3h-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The blue edge dot is the extra first child. */
+.mainmenu_Menu > div > div:has(> div:nth-child(3)) {
+  background: var(--halo-active) !important;
+  color: var(--halo-fg) !important;
+}
+
+.mainmenu_Menu > div > div:has(> div:nth-child(3)) > div:first-child {
+  display: none !important;
+}
+
+/* Listed again: the current page's faint-fill rule above is more specific. */
+.mainmenu_Menu > div > div.gpfocus,
+.mainmenu_Menu > div > div:focus,
+.mainmenu_Menu > div > div.gpfocus:has(> div:nth-child(3)),
+.mainmenu_Menu > div > div:focus:has(> div:nth-child(3)) {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+.mainmenu_Menu > div:last-child {
+  box-shadow: none;
+}
+
+/* ---------- With a game running: the game's item and the panel of game actions ---------- */
+
+.mainmenu_Menu > .mainmenu_RunnningAppSeparator {
+  display: none !important;
+}
+
+/* Sized to its content (942px) the panel overflowed the 986px window, which scrolled to keep focus in view and
+   pushed the menu card off the left edge. Flex like Steam's, overflow scrolls inside. */
+._xfZ18oWU_ScrollMask {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  margin: var(--halo-menu-top) 10px var(--halo-mainmenu-bottom) 10px !important;
+  height: calc(100% - var(--halo-menu-top) - var(--halo-mainmenu-bottom)) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+._xfZ18oWU_AppRunningControls {
+  gap: 10px;
+  /* The main window's tint lies only under the strip (one clip per menu): the game panels carry it themselves. */
+  --halo-menu-panel-under: var(--halo-menu-backdrop);
+}
+
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn {
+  border-radius: var(--halo-radius-card);
+  overflow: hidden;
+}
+
+/* Hidden by making it clear, not display: none: Steam waits for its 320ms transition to end; without it the menu
+   state stuck at "open" and the next STEAM press only closed the invisible menu. */
+._xfZ18oWU_NavigationColumn::before {
+  opacity: 0 !important;
+  background: none !important;
+}
+
+._xfZ18oWU_NavigationColumn {
+  border: none !important;
+  /* Steam collapses the action list to zero width when focus is in the content, but its 10px gap stayed. */
+  transition-property: opacity, transform, width, margin !important;
+  transition-duration: 320ms !important;
+  transition-timing-function: ease-in-out !important;
+}
+
+._xfZ18oWU_NavigationColumn._xfZ18oWU_Collapsible._xfZ18oWU_ControllerColumnFocused {
+  margin-right: -10px;
+}
+
+img._xfZ18oWU_CurrentGameLogo {
+  width: 220px !important;
+  height: 64px !important;
+  margin: 8px 20px 14px !important;
+}
+
+._xfZ18oWU_NavigationBox {
+  padding: 0 var(--halo-inset);
+}
+
+._xfZ18oWU_NavigationMenuItem {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--halo-row) !important;
+  margin: 2px 0 !important;
+  padding: 0 12px 0 calc(var(--halo-text-inset) - var(--halo-inset)) !important;
+  border-radius: var(--halo-radius-item);
+  background: transparent !important;
+  color: var(--halo-fg-soft) !important;
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 600 !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+  animation: none !important;
+}
+
+._xfZ18oWU_NavigationMenuItem ._xfZ18oWU_ActiveDot {
+  display: none !important;
+}
+
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active {
+  background: var(--halo-active) !important;
+  color: var(--halo-fg) !important;
+}
+
+._xfZ18oWU_NavigationMenuItem.gpfocus,
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active.gpfocus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Disabled {
+  color: rgba(var(--halo-fg-rgb), 0.35) !important;
+}
+
+._xfZ18oWU_NavigationMenuItemSeparator {
+  margin: 6px 14px !important;
+  background: var(--halo-hairline) !important;
+}
+
+/* Steam's collapsed-menu class (stable / beta hash), matched as a substring since the class table mistranslates it;
+   the strip is already narrow, so the rows stay put. */
+.mainmenu_Menu[class*="3I23qeyanGptsMyU2bKr8w"] > *,
+.mainmenu_Menu[class*="1dYGeZbWvl8-"] > * {
+  transform: none !important;
+}
+
+/* The running game's cover, the size of the glyphs. The image frame is filled with Steam's navy. */
+.mainmenu_Menu > div > div > div:nth-last-child(2) > .libraryassetimage_Container,
+.mainmenu_Menu > div > div > div:nth-last-child(2) img,
+.mainmenu_Menu > div > div > div:nth-last-child(2) .mainmenu_RunningAppIcon {
+  width: 18px !important;
+  height: 18px !important;
+  background: transparent !important;
+  border-radius: var(--halo-radius-small);
+  overflow: hidden;
+}
+
+/* Its own window: it cannot blur what lies under it. */
+
+.mainmenu_Menu,
+.mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator),
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn {
+  background: var(--halo-glass-light), linear-gradient(var(--halo-glass-dark-fill) 0 0),
+    var(--halo-menu-panel-under, transparent) !important;
+  box-shadow: var(--halo-glass-dark-edge) !important;
+  backdrop-filter: none !important;
+}
+
+/* Notes tab: Steam's paged settings page inside the main menu window, where settings styles (main window only)
+   don't reach, so it kept Steam's navy. */
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog,
+._xfZ18oWU_OverlayNotes .DialogContentTransition,
+._xfZ18oWU_OverlayNotes .DialogContent {
+  background: transparent !important;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
+  background: rgba(var(--halo-shine-rgb), 0.04) !important;
+  box-shadow: inset 0 0 0 1px var(--halo-hairline);
+  margin: var(--halo-gap) 0 var(--halo-gap) var(--halo-gap) !important;
+  border-radius: var(--halo-radius-card) !important;
+  overflow: hidden;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active {
+  background: var(--halo-active) !important;
+  color: var(--halo-fg) !important;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus,
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus {
+  background: var(--halo-focus) !important;
+  color: var(--halo-focus-fg) !important;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageList {
+  padding: 4.7px var(--halo-inset) 0 !important;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
+  border: none !important;
+  background: transparent !important;
+  color: var(--halo-fg-soft) !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+  min-height: var(--halo-row) !important;
+  margin: 2.2px 0 !important;
+  padding: var(--halo-row-pad-y) 12px var(--halo-row-pad-y) 15px !important;
+  border-radius: var(--halo-radius-item) !important;
+  font-size: var(--halo-fs-label) !important;
+  line-height: 20px !important;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListColumn > .tool-tip-source,
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListColumn > div:has(> .tool-tip-source) {
+  padding: 0 var(--halo-inset) var(--halo-inset) !important;
+}
+
+._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog_PageListColumn .tool-tip-source > * {
+  box-sizing: border-box !important;
+  min-height: var(--halo-row) !important;
+  border-radius: var(--halo-radius-item) !important;
+}
+
+._xfZ18oWU_OverlayNotes .DialogContent {
+  padding: var(--halo-gap) !important;
+}
+
+._xfZ18oWU_OverlayNotes ._kVI5IYSD_EditorInput {
+  /* Steam's editor was a flat #111 box with a hard inset shadow; tinted, since over a running game nothing blurs
+     behind the menu and the game showed through the note. */
+  background: rgba(var(--halo-base-rgb), 0.85) !important;
+  box-shadow: inset 0 0 0 1px var(--halo-hairline) !important;
+  color: var(--halo-fg) !important;
+  border-radius: var(--halo-radius-card) !important;
+}
+
+/* Steam sets the editor 10px from the right, 25px from the bottom, 75vh tall. */
+._xfZ18oWU_OverlayNotes ._kVI5IYSD_NoteEditorArea {
+  margin: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+}
