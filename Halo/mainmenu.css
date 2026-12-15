@@ -2,12 +2,12 @@
    so items are matched structurally. */
 
 .mainmenu_Menu {
-  margin: var(--halo-menu-top) 0 var(--halo-mainmenu-bottom) 10px;
-  width: calc(var(--halo-row) + 2 * var(--halo-inset));
+  margin: var(--halo-menu-top) 0 var(--halo-mainmenu-bottom) 10px !important;
+  width: calc(var(--halo-row) + 2 * var(--halo-inset)) !important;
   /* As tall as the QAM; the items centred in it, so the game's extra item spreads them evenly up and down. With a
      game (10 items) they fill it, focus on the first and last one as far from the edge as on the sides. */
-  height: calc(100% - var(--halo-menu-top) - var(--halo-mainmenu-bottom));
-  justify-content: center;
+  height: calc(100% - var(--halo-menu-top) - var(--halo-mainmenu-bottom)) !important;
+  justify-content: center !important;
   padding: calc(var(--halo-inset) - var(--halo-mainmenu-item-gap)) var(--halo-inset);
   box-sizing: border-box;
   border-radius: var(--halo-radius-card);
@@ -21,25 +21,25 @@
 }
 
 .mainmenu_Menu > div {
-  width: 100%;
+  width: 100% !important;
   align-self: stretch;
 }
 
 .mainmenu_Menu > div > div {
   box-sizing: border-box;
-  width: var(--halo-row);
-  height: var(--halo-row);
-  justify-content: center;
+  width: var(--halo-row) !important;
+  height: var(--halo-row) !important;
+  justify-content: center !important;
   margin: var(--halo-mainmenu-item-gap) 0;
-  padding: 0;
+  padding: 0 !important;
   border-radius: var(--halo-radius-item);
-  color: var(--halo-fg-soft);
+  color: var(--halo-fg-soft) !important;
   transform: none !important;
   animation: none !important;
 }
 
 .mainmenu_Menu > div > div > div:last-child {
-  display: none;
+  display: none !important;
 }
 
 .mainmenu_Menu > div > div > div:nth-last-child(2),
