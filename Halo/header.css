@@ -274,7 +274,7 @@
   border-radius: 50%;
   background:
     conic-gradient(var(--halo-battery-rim, currentColor) calc(var(--halo-battery-level, 100) * 1%), transparent 0),
-    repeating-conic-gradient(var(--halo-battery-ticks) 0 4deg, transparent 0 10deg);
+    var(--halo-battery-ticks);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--halo-icon) / 12), #000 calc(100% - var(--halo-icon) / 12 + 0.3px));
   pointer-events: none;
 }

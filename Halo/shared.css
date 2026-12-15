@@ -90,7 +90,8 @@
   --halo-surface-sunk: rgb(31, 30, 30);    /* solid panels, a step below the palette dark ... */
   --halo-surface: rgb(47, 46, 46);         /* ... and above it, where glass would show the grain */
   --halo-surface-raised: rgb(57, 56, 56);
-  --halo-battery-ticks: rgba(140, 140, 140, 0.6);
+  /* Drawn as SVG: a repeating-conic-gradient aliased the 36 ticks into jagged bits on a 34px ring. */
+  --halo-battery-ticks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='none' stroke='rgba(140,140,140,.6)' stroke-width='2' pathLength='360' stroke-dasharray='4 6' transform='rotate(-90 12 12)'/%3E%3C/svg%3E");
   --halo-header-bottom: calc(var(--halo-gap) + var(--halo-bar));   /* the header pill's bottom edge: page content starts a gap below it */
   --halo-menu-top: calc(var(--halo-header-bottom) + var(--halo-gap));   /* QAM and main menu top: a gap under the pill (screen px) */
   --halo-download-hero: 217px;   /* the downloads banner with both progress bars, so it keeps its height */
