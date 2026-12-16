@@ -318,6 +318,18 @@ button.DialogButton[class*="Destruct"].gpfocus svg,
   animation: none !important;
 }
 
+/* Bindings around the drawing span their column, text pushed to the drawing: the focus fill would start at the
+   panel's edge, so they shrink to the text (left ones kept against the drawing). Steam fades a binding out after 85px,
+   made for its 10px labels: the theme's larger ones lost their last line. */
+.controllerconfiguratorsummary_TopSection .controllerconfiguratorsummary_DirectAccessButton {
+  width: fit-content;
+  -webkit-mask: none !important;
+}
+
+.controllerconfiguratorsummary_Left .controllerconfiguratorsummary_DirectAccessButton {
+  margin-left: auto;
+}
+
 /* Each binding in the preview is focusable: Steam marked it with its slate fill. */
 .controllerconfiguratorsummary_DirectAccessButton.gpfocus {
   border-radius: var(--halo-radius-small) !important;
