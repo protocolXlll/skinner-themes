@@ -173,27 +173,28 @@
   --halo-menu-panel-bottom: 38px;
   --halo-menu-panel-side: 10px;
   --halo-menu-panel-width: 61.5px;
+  --halo-menu-panel-open: 0;
 }
 
 .backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground {
-  background: var(--halo-menu-backdrop);
+  background: none;
   backdrop-filter: blur(16px);
-  clip-path: inset(var(--halo-menu-panel-top) calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width))
+  clip-path: inset(var(--halo-menu-panel-top) calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-shown))
     var(--halo-menu-panel-bottom) var(--halo-menu-panel-side) round var(--halo-radius-card));
 }
 
 .backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground + .backgroundglass_BackgroundGlass {
   --halo-menu-panel-width: 336px;
+  background: var(--halo-menu-backdrop);
   clip-path: inset(var(--halo-menu-panel-top) var(--halo-menu-panel-side) var(--halo-menu-panel-bottom)
-    calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width)) round var(--halo-radius-card));
+    calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-shown)) round var(--halo-radius-card));
 }
 
 /* A running game's panels (action list and its page) sit beside the strip: the second layer, idle while Quick Access
    is shut, blurs under them. menu-glass.js in the menu window sets the flag and the panels' boxes. */
 html.halo-game-menu .backgroundglass_BackgroundGlass.backgroundglass_Visible + .backgroundglass_BackgroundGlass {
   opacity: 1 !important;
-  transition-delay: 0.15s;
-  background: var(--halo-menu-backdrop);
+  background: none;
   backdrop-filter: blur(16px);
   clip-path: none;
   -webkit-mask:
@@ -201,10 +202,22 @@ html.halo-game-menu .backgroundglass_BackgroundGlass.backgroundglass_Visible + .
     var(--halo-card-mask) var(--halo-game-content-pos) / var(--halo-game-content-size) no-repeat;
 }
 
-/* The menu window slides in natively (no event in the page): the blur waits for it to arrive, then fades in.
-   Only on showing, so on closing it leaves with the window. Delay chosen by eye. */
+/* Quick Access slides in natively (no event in the page). Its slide has the curve and length of Steam's own fade
+   of this layer, so the blur's edge travels from the screen edge with it (matched on a 90 fps screen recording).
+   The main menu strip appears in place and both windows vanish at once on closing: there the blur goes at once too,
+   instead of a second motion of its own. */
+.backgroundglass_BackgroundGlass {
+  --halo-menu-panel-shown: calc(var(--halo-menu-panel-width) * var(--halo-menu-panel-open));
+  transition-property: opacity, clip-path;
+}
+
+.backgroundglass_BackgroundGlass:first-child,
+.backgroundglass_BackgroundGlass:not(.backgroundglass_Visible) {
+  transition-duration: 0s;
+}
+
 .backgroundglass_BackgroundGlass.backgroundglass_Visible {
-  transition-delay: 0.15s;
+  --halo-menu-panel-open: 1;
 }
 
 /* ---------- Dialogs ---------- */

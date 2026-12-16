@@ -43,7 +43,10 @@
   --halo-glass-dark: var(--halo-glass-light), var(--halo-glass-dark-fill);
   /* A card-radius box as a mask image (sized by mask-size); SVG cannot read --halo-radius-card. */
   --halo-card-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='18.85'/%3E%3C/svg%3E");
-  --halo-menu-backdrop: rgba(var(--halo-base-rgb), 0.32);   /* main window's tint under the open main menu / QAM */
+  --halo-menu-backdrop: rgba(var(--halo-base-rgb), 0.32);   /* main window's tint under the open QAM */
+  /* The strip's fill with that tint folded in (0.5 over 0.32): Steam shows the strip and its blur layer up to 3 frames
+     apart, and a tint on the layer made the strip flash light or dark. */
+  --halo-menu-fill: rgba(var(--halo-base-rgb), 0.66);
   --halo-over-game: rgba(var(--halo-base-rgb), 0.92);   /* QAM and its header over a game, where nothing blurs */
   --halo-glass-tinted: var(--halo-glass-light), rgba(var(--halo-base-rgb), 0.25);
   --halo-page-gradient: linear-gradient(to bottom, #302f2f 0%, var(--halo-base) 50%, #1d1c1c 100%);
