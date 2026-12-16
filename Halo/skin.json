@@ -40,5 +40,6 @@
       "shared.css",
       "toasts.css"
     ]
-  }
+  },
+  "gamescope-blur": true
 }
