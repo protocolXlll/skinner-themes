@@ -209,6 +209,99 @@ img._xfZ18oWU_CurrentGameLogo {
   backdrop-filter: none !important;
 }
 
+/* Achievements tab: the achievements page's styles (pages.css) apply here too; only the menu's own list wraps every
+   item in a navy box, and its header's title and game icon are the menu's. */
+._xfZ18oWU_AppColumn ._1i6AhxSEgz1FAUyiEt1Xsk,
+._xfZ18oWU_AppColumn ._2E7G8grj_-tgxXbTXs1t2E {
+  background: transparent;
+}
+
+._xfZ18oWU_AppColumn h1._1196Oisy8jDA4szPu-KrKP {
+  font-size: var(--halo-fs-title);
+}
+
+/* Steam's focus ring overlay, hidden as in the main window (sp.css): every item here has its own focus fill. */
+.focusring_FocusRing {
+  display: none !important;
+}
+
+/* Guides tab: Steam's overlay guides on navy boxes, from the components: titles in the title role, each guide a row
+   card, the empty list an empty card (Steam's white frame was its focus). */
+.overlayguides_AppName,
+.overlayguides_ListTitle {
+  color: var(--halo-fg) !important;
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+}
+
+.overlayguides_GuidesHomeHeaderDesc,
+.overlayguides_GuideAuthor,
+.overlayguides_GuideDescription {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+.overlayguides_GuideTitle,
+.overlayguides_PageNumber,
+.overlayguides_PagingButton {
+  color: var(--halo-fg);
+  font-size: var(--halo-fs-label) !important;
+  font-weight: 500;
+}
+
+.overlayguides_GuideList {
+  row-gap: var(--halo-gap);
+  background: transparent;
+}
+
+/* Steam's 8px inside the row is the art's inset; a long description makes the row taller than the art, which then
+   centres. */
+.overlayguides_Container {
+  align-items: center;
+  padding: var(--halo-inset) !important;
+}
+
+.overlayguides_GuideListItemBase,
+.overlayguides_NoGuides {
+  border: none;
+  border-radius: var(--halo-radius-card);
+  outline: none;
+  background: var(--halo-glass);
+  box-shadow: var(--halo-card-edge);
+}
+
+.overlayguides_NoGuides {
+  padding: var(--halo-inset);
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-label);
+}
+
+.overlayguides_GuideListItemBase img {
+  border-radius: var(--halo-radius-small);
+}
+
+:is(.overlayguides_GuideListItemBase, .overlayguides_NoGuides).gpfocus {
+  background: var(--halo-focus);
+}
+
+:is(.overlayguides_GuideListItemBase, .overlayguides_NoGuides).gpfocus,
+.overlayguides_GuideListItemBase.gpfocus :is(.overlayguides_GuideTitle, .overlayguides_GuideAuthor,
+  .overlayguides_GuideDescription) {
+  color: var(--halo-focus-fg);
+}
+
+/* Game Recording tab (recording off): a status line and a button. */
+._rlFxjFkH_ExplainerContainer {
+  color: var(--halo-fg-dim) !important;
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500 !important;
+}
+
+._xfZ18oWU_AppColumn button.DialogButton {
+  font-size: var(--halo-fs-label) !important;
+}
+
 /* Notes tab: Steam's paged settings page inside the main menu window, where settings styles (main window only)
    don't reach, so it kept Steam's navy. */
 ._xfZ18oWU_OverlayNotes .gamepadpagedsettings_PagedSettingsDialog,

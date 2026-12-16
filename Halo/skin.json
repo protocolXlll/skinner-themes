@@ -31,6 +31,7 @@
     "main-menu": [
       "shared.css",
       "components.css",
+      "pages.css",
       "mainmenu.css",
       "menu-glass.js",
       "steam-images.js"

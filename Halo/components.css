@@ -313,6 +313,7 @@ button.DialogButton[class*="Destruct"].gpfocus svg,
   padding-inline: 22px !important;
   background: var(--halo-control-fill) !important;
   color: var(--halo-fg) !important;
+  font-size: var(--halo-fs-label) !important;
   font-weight: 500 !important;
   animation: none !important;
 }
@@ -400,7 +401,7 @@ div[role="img"] > div[aria-hidden="true"] > div {
   .personanameandstatus_gameName, .personanameandstatus_playerNicknameBracket, .notificationcontent_Desc,
   .notificationcontent_Timestamp, .standardtemplates_StandardNotificationSubText, .appdetailsachievementssection_Achieved,
   .appdetailsachievementssection_Description, .appdetailsfeatureicon_Label, .appdetailsgameinfopanel_Label,
-  .posttextentry_Label):not(.gpfocus, .gpfocus *) {
+  .posttextentry_Label, .controllerconfiguratorsummary_Title):not(.gpfocus, .gpfocus *) {
   color: var(--halo-fg-dim) !important;
 }
 
