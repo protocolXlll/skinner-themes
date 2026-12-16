@@ -318,6 +318,18 @@ button.DialogButton[class*="Destruct"].gpfocus svg,
   animation: none !important;
 }
 
+/* Each binding in the preview is focusable: Steam marked it with its slate fill. */
+.controllerconfiguratorsummary_DirectAccessButton.gpfocus {
+  border-radius: var(--halo-radius-small) !important;
+  background: var(--halo-focus) !important;
+}
+
+/* Steam colours the title and the binding inside on their own. */
+.controllerconfiguratorsummary_DirectAccessButton.gpfocus,
+.controllerconfiguratorsummary_DirectAccessButton.gpfocus * {
+  color: var(--halo-focus-fg) !important;
+}
+
 .controllerconfiguratorsummary_ConfigButton.gpfocus {
   background: var(--halo-focus) !important;
   color: var(--halo-focus-fg) !important;
@@ -328,7 +340,8 @@ button.DialogButton[class*="Destruct"].gpfocus svg,
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus img,
 button.DialogButton.gpfocus img[src*="glyphs"],
 .DialogButton.gamepaddialog_Button.gpfocus img[src*="glyphs"],
-.gamepaddropdown_DropDownControlButton.gpfocus img[src*="glyphs"] {
+.gamepaddropdown_DropDownControlButton.gpfocus img[src*="glyphs"],
+.controllerconfiguratorsummary_DirectAccessButton.gpfocus img {
   filter: invert(1) !important;
 }
 

@@ -291,8 +291,22 @@ img._xfZ18oWU_CurrentGameLogo {
   color: var(--halo-focus-fg);
 }
 
-/* Game Recording tab (recording off): a status line and a button. */
+/* Game Recording tab (recording off): Steam's 260px column of a status line and a button sat against the panel's left
+   edge with the rest empty; it is the panel's empty state, centred. */
+._xfZ18oWU_OverlayGR {
+  align-items: center;
+}
+
+._rlFxjFkH_RecordingPage {
+  gap: var(--halo-gap);
+}
+
+._rlFxjFkH_Separator {
+  display: none;
+}
+
 ._rlFxjFkH_ExplainerContainer {
+  text-align: center;
   color: var(--halo-fg-dim) !important;
   font-size: var(--halo-fs-desc) !important;
   font-weight: 500 !important;
