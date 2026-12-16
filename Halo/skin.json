@@ -32,6 +32,7 @@
       "shared.css",
       "components.css",
       "mainmenu.css",
+      "menu-glass.js",
       "steam-images.js"
     ],
     "toasts": [

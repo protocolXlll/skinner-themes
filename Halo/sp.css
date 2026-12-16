@@ -188,6 +188,19 @@
     calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width)) round var(--halo-radius-card));
 }
 
+/* A running game's panels (action list and its page) sit beside the strip: the second layer, idle while Quick Access
+   is shut, blurs under them. menu-glass.js in the menu window sets the flag and the panels' boxes. */
+html.halo-game-menu .backgroundglass_BackgroundGlass.backgroundglass_Visible + .backgroundglass_BackgroundGlass {
+  opacity: 1 !important;
+  transition-delay: 0.15s;
+  background: var(--halo-menu-backdrop);
+  backdrop-filter: blur(16px);
+  clip-path: none;
+  -webkit-mask:
+    var(--halo-card-mask) var(--halo-game-actions-pos) / var(--halo-game-actions-size) no-repeat,
+    var(--halo-card-mask) var(--halo-game-content-pos) / var(--halo-game-content-size) no-repeat;
+}
+
 /* The menu window slides in natively (no event in the page): the blur waits for it to arrive, then fades in.
    Only on showing, so on closing it leaves with the window. Delay chosen by eye. */
 .backgroundglass_BackgroundGlass.backgroundglass_Visible {

@@ -102,8 +102,6 @@
 
 ._xfZ18oWU_AppRunningControls {
   gap: 10px;
-  /* The main window's tint lies only under the strip (one clip per menu): the game panels carry it themselves. */
-  --halo-menu-panel-under: var(--halo-menu-backdrop);
 }
 
 ._xfZ18oWU_NavigationColumn,
@@ -206,8 +204,7 @@ img._xfZ18oWU_CurrentGameLogo {
 .mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator),
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn {
-  background: var(--halo-glass-light), linear-gradient(var(--halo-glass-dark-fill) 0 0),
-    var(--halo-menu-panel-under, transparent) !important;
+  background: var(--halo-glass-light), linear-gradient(var(--halo-glass-dark-fill) 0 0) !important;
   box-shadow: var(--halo-glass-dark-edge) !important;
   backdrop-filter: none !important;
 }
