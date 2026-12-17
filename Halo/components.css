@@ -93,23 +93,17 @@ button.DialogButton:focus .DialogDropDown_CurrentDisplay *,
 
 /* Destructive buttons: orange instead of Steam's red. Matched by part of the word: the class table renames the whole word
    "Destructive" (even in an attribute selector) to the context menu's hash, so it never matched. */
-button.DialogButton[class*="Destruct"],
-._xbe197bk_Destructive,
-._69bNVq98_Destructive {
+button.DialogButton[class*="Destruct"] {
   color: var(--halo-accent) !important;
 }
 
 button.DialogButton[class*="Destruct"].gpfocus,
-button.DialogButton[class*="Destruct"]:focus,
-._xbe197bk_Destructive.gpfocus,
-._69bNVq98_Destructive.gpfocus {
+button.DialogButton[class*="Destruct"]:focus {
   background: var(--halo-accent) !important;
   color: var(--halo-base) !important;
 }
 
-button.DialogButton[class*="Destruct"].gpfocus svg,
-._xbe197bk_Destructive.gpfocus svg,
-._69bNVq98_Destructive.gpfocus svg {
+button.DialogButton[class*="Destruct"].gpfocus svg {
   color: var(--halo-base) !important;
 }
 
@@ -436,34 +430,15 @@ div[role="img"] > div[aria-hidden="true"] > div {
 }
 
 /* ---------- Progress (achievements: game page and the achievements page) ----------
-   Steam's track in its navy holds two parts: the unlocked share in blue and the rest. No readable names. */
-._2RYinm9bxw0vanLueNM8f- {
+   Steam's track in its navy holds the unlocked share in blue. No readable names. */
+.zANRA1HSa28-:has(> .tfw018uk03s-) {
   background: var(--halo-active);
   border-radius: var(--halo-radius-small);
   overflow: hidden;
 }
 
-._2RYinm9bxw0vanLueNM8f- > ._3WOeX9PHv29FSw4EKlG77h {
+.tfw018uk03s- {
   background: var(--halo-accent);
-}
-
-._2RYinm9bxw0vanLueNM8f- > :not(._3WOeX9PHv29FSw4EKlG77h) {
-  background: transparent;
-}
-
-/* ---------- Text roles on screens without readable class names (achievements page) ---------- */
-:is(._3KfHV-wUo5sKXQAsJZO5Uw:not(.f6hU22EA7Z8peFWZVBJU), .mGlMCg85s0ULA8kYCZzMB):not(.gpfocus, .gpfocus *) {
-  color: var(--halo-fg) !important;
-}
-
-.f6hU22EA7Z8peFWZVBJU:not(.mGlMCg85s0ULA8kYCZzMB):not(.gpfocus, .gpfocus *),
-.FYJ4NYxpWeIha0N1-jUcm {
-  color: var(--halo-fg-dim) !important;
-}
-
-.FYJ4NYxpWeIha0N1-jUcm {
-  font-size: var(--halo-fs-desc);
-  font-weight: 500;
 }
 
 /* ---------- Friend rows: name and status (QAM friends, Add a Friend) ---------- */
@@ -489,53 +464,53 @@ div[role="img"] > div[aria-hidden="true"] > div {
   font-size: var(--halo-fs-desc) !important;
 }
 
-/* ---------- Dropdown, multi-choice variant (Notifications; achievements filter and search) ----------
-   Steam's own control box (module not in the translation table; atomic classes shared with other boxes, so matched
-   by three of them): navy, 2px corners. Its value is primary text. */
-._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK {
+/* ---------- Dropdown and search of Steam's newer component kit (achievements filter) ----------
+   Steam's: a bare label (the list) and a black box with 2px corners (the search). Its value is primary text. */
+:is(.k9-hKA0sTXo-, .cD3sooLYRIw-).Qq0VJLggr78- {
   box-sizing: border-box;
   min-height: var(--halo-control);
+  padding: 0 var(--halo-text-inset);
   border-radius: var(--halo-radius-item);
   background: var(--halo-control-fill);
   box-shadow: inset 0 0 0 1px var(--halo-hairline);
+  outline: none;
+}
+
+:is(.k9-hKA0sTXo-, .cD3sooLYRIw-).Qq0VJLggr78- :is(span, input, svg) {
   color: var(--halo-fg);
   font-size: var(--halo-fs-label);
   font-weight: 500;
 }
 
-._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK:not(.gpfocus, :focus, :focus-within) * {
-  color: var(--halo-fg) !important;
+.cD3sooLYRIw-.Qq0VJLggr78- input::placeholder {
+  color: var(--halo-fg-dim);
+  font-style: normal;
 }
 
-/* Focus: the white fill. The achievements page marks it with the DOM's :focus, not gpfocus. */
-._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK:is(.gpfocus, :focus, :focus-within) {
-  background: var(--halo-focus) !important;
+/* Focus: the white fill. The page marks it with the DOM's :focus, not gpfocus. */
+:is(.k9-hKA0sTXo-, .cD3sooLYRIw-).Qq0VJLggr78-:is(.gpfocus, :focus, :focus-within) {
+  background: var(--halo-focus);
 }
 
-._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK:is(.gpfocus, :focus, :focus-within) * {
-  color: var(--halo-focus-fg) !important;
+:is(.k9-hKA0sTXo-, .cD3sooLYRIw-).Qq0VJLggr78-:is(.gpfocus, :focus, :focus-within) :is(span, input, svg) {
+  color: var(--halo-focus-fg);
 }
 
-._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK input,
-._3AocqvUfA7f6sPEQVWiDCC._1SxQuUnaM-MXeF5UfssWve._8JNTStqpIYaMWQJx6g6hK input::placeholder {
-  font-style: normal !important;
-}
-
-/* ---------- Its menu (achievements filter): drawn as the theme's context menu (sp.css) ----------
-   Steam's own popup: slate-blue panel with 2px corners, 12px items, a black veil behind. Focus is the DOM's :focus. */
-.b6REwy0BZ4AsRkjoOYX0G {
+/* ---------- Its menu: drawn as the theme's context menu (sp.css) ----------
+   Steam's own popup: slate panel with square corners, a black veil behind. */
+.a7R7ZlNGFnc- {
   background: rgba(var(--halo-base-rgb), 0.6);
 }
 
-._1dhvtWTnQHytZWk5i-f-We._1i6AhxSEgz1FAUyiEt1Xsk {
-  box-sizing: border-box;
+._3jpwJsAoUYI-.bd8TgcyHNCM- {
   padding: var(--halo-inset);
   border-radius: var(--halo-radius-card);
   background: var(--halo-base);
   box-shadow: inset 0 0 0 1px var(--halo-stroke);
+  filter: none;
 }
 
-._1PBYi_MJRnTnb78ieSkZdM._17dh99ftEgW6MqUUyBEx9n {
+._1ogKYNGwSuc-.bd8TgcyHNCM- {
   box-sizing: border-box;
   min-height: var(--halo-row);
   display: flex;
@@ -548,12 +523,13 @@ div[role="img"] > div[aria-hidden="true"] > div {
   font-weight: 600;
 }
 
-._1PBYi_MJRnTnb78ieSkZdM._17dh99ftEgW6MqUUyBEx9n:focus {
+._1ogKYNGwSuc-.bd8TgcyHNCM-[data-focused="true"] {
   background: var(--halo-focus);
   color: var(--halo-focus-fg);
 }
 
-._1zkUYDDyfzPgesBbGmMsxP._2v8lnOhHPKk5DrlAD0yAwc {
+._3jpwJsAoUYI-.bd8TgcyHNCM- > .vNNhEahPBA0- {
+  width: auto;
   margin: var(--halo-inset) var(--halo-text-inset);
   background: var(--halo-hairline);
 }
@@ -592,12 +568,36 @@ div[role="img"] > div[aria-hidden="true"] > div {
 }
 
 /* ---------- Card: Steam's translucent navy boxes (achievements count) ---------- */
-._1NBFz9qQu7S4tSVNyypXBZ._1jkRBcprAG-KoLJ4aRxwVr {
+.F0eRwJLT4Nw- {
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass-tinted);
   box-shadow: var(--halo-card-edge);
   /* Frosted like every card: without it the page's grain showed through. */
   backdrop-filter: var(--halo-frost);
+}
+
+/* ---------- Toggle of Steam's newer component kit (Show Global Stats, Pin Achievements) ----------
+   Drawn as the theme's toggle: the off track, the accent when on, a 16px knob 3px inside. */
+.d-BLqkeCLbk- {
+  --track-width: 38px;
+  --track-height: 22px;
+}
+
+.d-BLqkeCLbk- .Ehgs1xAPJUY- {
+  background: var(--halo-toggle-off);
+  box-shadow: var(--halo-pressed);
+}
+
+.d-BLqkeCLbk- .Ehgs1xAPJUY-::before {
+  background: var(--halo-accent);
+}
+
+.d-BLqkeCLbk- .BiPJnzSoYb4- {
+  width: 16px;
+  height: 16px;
+  margin: 3px;
+  background: var(--halo-fg);
+  box-shadow: 0 1px 2px rgba(var(--halo-shadow-rgb), 0.45), 0 2px 5px rgba(var(--halo-shadow-rgb), 0.25);
 }
 
 /* Storage: the "other" share of the drive bar in Steam's yellow. */

@@ -180,9 +180,8 @@ img._xfZ18oWU_CurrentGameLogo {
   background: var(--halo-hairline) !important;
 }
 
-/* Steam's collapsed-menu class (stable / beta hash), matched as a substring since the class table mistranslates it;
+/* Steam's collapsed-menu class, matched as a substring since the class table mistranslates it;
    the strip is already narrow, so the rows stay put. */
-.mainmenu_Menu[class*="3I23qeyanGptsMyU2bKr8w"] > *,
 .mainmenu_Menu[class*="1dYGeZbWvl8-"] > * {
   transform: none !important;
 }
@@ -209,14 +208,13 @@ img._xfZ18oWU_CurrentGameLogo {
   backdrop-filter: none !important;
 }
 
-/* Achievements tab: the achievements page's styles (pages.css) apply here too; only the menu's own list wraps every
-   item in a navy box, and its header's title and game icon are the menu's. */
-._xfZ18oWU_AppColumn ._1i6AhxSEgz1FAUyiEt1Xsk,
-._xfZ18oWU_AppColumn ._2E7G8grj_-tgxXbTXs1t2E {
+/* Achievements tab: the achievements page's styles (pages.css) apply here too; its header's title and game icon are
+   the menu's. */
+._xfZ18oWU_AppColumn .libraryassetimage_GreyBackground {
   background: transparent;
 }
 
-._xfZ18oWU_AppColumn h1._1196Oisy8jDA4szPu-KrKP {
+._xfZ18oWU_AppColumn h1._2hFrLV1TIRs- {
   font-size: var(--halo-fs-title);
 }
 
