@@ -658,6 +658,11 @@
   color: var(--halo-fg-dim) !important;
 }
 
+/* "You've unlocked 13/42" in Steam's grey #ccc: a label in the primary text colour. */
+.appdetailsachievementssection_UnlockedLabel {
+  color: var(--halo-fg);
+}
+
 .appdetailsgameinfopanel_CompatLabel,
 .appdetailscommunityfeed_GuideTitle,
 .appdetailsachievementssection_Achieved:not(:has(img)) {

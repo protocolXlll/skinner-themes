@@ -139,8 +139,21 @@
 /* Text roles (DESIGN.md 2.3): page title 24/800, the achievement's name a label (15/500), its description and date
    descriptions (13/500). */
 h1.iPtXWzTzC0Y- {
+  color: var(--halo-fg);
   font-weight: 800;
   letter-spacing: -0.3px;
+}
+
+/* The game's numbers under the title and the share in the count card: descriptions (Steam: 12/400 in its grey). */
+.halo-page-achievements .ZRy341OHOcI-,
+.RIS7imY3rYQ- > span {
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}
+
+.RIS7imY3rYQ- {
+  color: var(--halo-fg);
 }
 
 .mO--At6y9Bk- h1.cR6P2y5vl7Q- {
