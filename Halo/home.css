@@ -17,7 +17,6 @@
 .gamepadhomerecentgames_RecentGamesBackgroundImages .gamepadhomerecentgames_RecentGamesBackground {
   /* The same distance the title and covers were lowered, so the art fades out under them. */
   height: calc(66% + var(--halo-home-lowered));
-  animation: none !important;
   -webkit-mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%) !important;
   mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%) !important;
 }
