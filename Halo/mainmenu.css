@@ -203,8 +203,8 @@ img._xfZ18oWU_CurrentGameLogo {
 .mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator),
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn {
-  background: var(--halo-glass-light), linear-gradient(var(--halo-menu-fill) 0 0) !important;
-  box-shadow: var(--halo-glass-dark-edge) !important;
+  background: var(--halo-menu-glass) !important;
+  box-shadow: var(--halo-menu-edge) !important;
   backdrop-filter: none !important;
 }
 

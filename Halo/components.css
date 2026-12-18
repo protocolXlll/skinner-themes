@@ -397,7 +397,8 @@ div[role="img"] > div[aria-hidden="true"] > div {
 
 /* ---------- Text roles (DESIGN.md 2.3, D6) ----------
    Steam colours many texts on their own (#fff, its greys and slate blues), past the window's base colour. Not inside
-   a focused element: there the text takes the focus colour. */
+   a focused element: there the text takes the focus colour. Decky's file picker focuses its rows with :focus alone,
+   without gpfocus. */
 
 /* Primary: names, values, headings. */
 :is(.TabPanelHeader, .quickaccessmenu_Title, .quickaccesscontrols_BatteryPercentageLabel,
@@ -410,7 +411,7 @@ div[role="img"] > div[aria-hidden="true"] > div {
   .notificationcontent_Name, .standardtemplates_PinnedBody, .standardtemplates_Title, .downloads_Title,
   .downloads_Value.downloads_InProgress, .appdetailsprimarylinkssection_Text, .appdetailsgameinfopanel_Details,
   .homesettings_GameCount, .displaysettings_And, .dropdownlabel_DropDownLabelTitle,
-  ._mP9RJOCZ_Header, ._mP9RJOCZ_HeaderSmall, .controllerconfiguratorsummary_PlusSign):not(.gpfocus, .gpfocus *) {
+  ._mP9RJOCZ_Header, ._mP9RJOCZ_HeaderSmall, .controllerconfiguratorsummary_PlusSign):not(.gpfocus, .gpfocus *, :where(button.DialogButton:focus *)) {
   color: var(--halo-fg) !important;
 }
 
@@ -420,7 +421,7 @@ div[role="img"] > div[aria-hidden="true"] > div {
   .personanameandstatus_gameName, .personanameandstatus_playerNicknameBracket, .notificationcontent_Desc,
   .notificationcontent_Timestamp, .standardtemplates_StandardNotificationSubText, .appdetailsachievementssection_Achieved,
   .appdetailsachievementssection_Description, .appdetailsfeatureicon_Label, .appdetailsgameinfopanel_Label,
-  .posttextentry_Label, .controllerconfiguratorsummary_Title):not(.gpfocus, .gpfocus *) {
+  .posttextentry_Label, .controllerconfiguratorsummary_Title):not(.gpfocus, .gpfocus *, :where(button.DialogButton:focus *)) {
   color: var(--halo-fg-dim) !important;
 }
 

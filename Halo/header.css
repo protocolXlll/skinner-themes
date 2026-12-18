@@ -493,10 +493,11 @@
   right: 12px !important;
 }
 
-/* Over a running game nothing blurs what is behind this window: a near-solid fill, and no backdrop-filter, which
-   over the empty window drew a pixelated black strip. */
+/* Over a running game: the panel's glass (gamescope blurs the game under it), and no backdrop-filter, which over the
+   empty window drew a pixelated black strip. */
 #header.header_Header.header_InQuickAccess::before {
-  background: var(--halo-over-game) !important;
+  background: var(--halo-menu-glass) !important;
+  box-shadow: var(--halo-menu-edge);
   backdrop-filter: none !important;
 }
 

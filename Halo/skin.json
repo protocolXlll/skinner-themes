@@ -12,6 +12,7 @@
       "settings.css",
       "appproperties.css",
       "settings-pages.css",
+      "decky.css",
       "account.css",
       "pages.css",
       "downloads.css",
@@ -26,6 +27,7 @@
       "components.css",
       "qam.css",
       "battery.js",
+      "qam-sync.js",
       "steam-images.js"
     ],
     "main-menu": [

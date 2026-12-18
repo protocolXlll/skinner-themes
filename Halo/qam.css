@@ -15,6 +15,19 @@
   border-radius: var(--halo-radius-card);
 }
 
+/* The same motion as the main menu: in place at once, out with its curve. Steam's own slide in showed only when the window
+   was ready in time. Steam hides the window before the slide ends and shows its last frame first on the next opening: the
+   panel fades out before that, or its edge flashed there. The slider's class is mistranslated by the class table. */
+._2zh9IsDz_IMEVisible {
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 0.86, 0.43, 0.99), opacity 0.1s linear;
+}
+
+._2zh9IsDz_IMEVisible._2zh9IsDz_Open {
+  opacity: 1;
+  transition-timing-function: step-start;
+}
+
 /* Tab rail */
 .quickaccessmenu_Tabs {
   width: var(--halo-qam-rail);
@@ -291,8 +304,13 @@
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible {
   margin-top: var(--halo-menu-top) !important;
   height: calc(100% - var(--halo-menu-top) - 48px) !important;
-  /* Over a game nothing lies under it (gamescope blurs the game only for the main menu): filled like its header. */
-  --halo-qam-glass: var(--halo-over-game);
+  /* The whole tint in the panel itself, as the main menu: the main window draws none over a game (sp.css). */
+  --halo-qam-glass: var(--halo-menu-glass);
+}
+
+/* The main menu opens over it: the window slides out across the menu, and the two glasses together turn black. Gone at once instead (qam-sync.js sets the flag); opacity keeps the focus. */
+html.halo-main-menu-open :is(#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible, #header.header_InQuickAccess) {
+  opacity: 0;
 }
 
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_HeaderContainer {
@@ -361,7 +379,7 @@
 #QuickAccess-Menu.quickaccessmenu_QuickAccessMenu,
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible {
   background: var(--halo-qam-glass, var(--halo-glass-dark)) !important;
-  box-shadow: var(--halo-glass-dark-edge) !important;
+  box-shadow: var(--halo-menu-edge) !important;
   backdrop-filter: none !important;
 }
 

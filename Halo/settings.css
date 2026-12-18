@@ -331,8 +331,10 @@
   letter-spacing: -0.3px;
 }
 
-/* Decky's settings title its sections with Steam's desktop DialogControlsSectionHeader: the same title. */
-:is(.SettingsDialogSubHeader, .DialogControlsSectionHeader) {
+/* Decky's settings title its sections with Steam's desktop DialogControlsSectionHeader: the same title. Steam styles
+   that one by three classes, so here it takes four. */
+:is(.SettingsDialogSubHeader, .DialogControlsSectionHeader),
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody .DialogControlsSection > .DialogControlsSectionHeader {
   font-size: var(--halo-fs-title); 
   line-height: 24px;
   font-weight: 700;

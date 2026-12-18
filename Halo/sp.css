@@ -173,21 +173,20 @@
   --halo-menu-panel-bottom: 38px;
   --halo-menu-panel-side: 10px;
   --halo-menu-panel-width: 61.5px;
-  --halo-menu-panel-open: 0;
 }
 
 .backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground {
   background: none;
-  backdrop-filter: blur(16px);
-  clip-path: inset(var(--halo-menu-panel-top) calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-shown))
+  backdrop-filter: var(--halo-menu-blur);
+  clip-path: inset(var(--halo-menu-panel-top) calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width))
     var(--halo-menu-panel-bottom) var(--halo-menu-panel-side) round var(--halo-radius-card));
 }
 
 .backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground + .backgroundglass_BackgroundGlass {
   --halo-menu-panel-width: 336px;
-  background: var(--halo-menu-backdrop);
+  background: var(--halo-menu-backdrop, none);
   clip-path: inset(var(--halo-menu-panel-top) var(--halo-menu-panel-side) var(--halo-menu-panel-bottom)
-    calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-shown)) round var(--halo-radius-card));
+    calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width)) round var(--halo-radius-card));
 }
 
 /* A running game's panels (action list and its page) sit beside the strip: the second layer, idle while Quick Access
@@ -195,29 +194,27 @@
 html.halo-game-menu .backgroundglass_BackgroundGlass.backgroundglass_Visible + .backgroundglass_BackgroundGlass {
   opacity: 1 !important;
   background: none;
-  backdrop-filter: blur(16px);
+  backdrop-filter: var(--halo-menu-blur);
   clip-path: none;
   -webkit-mask:
     var(--halo-card-mask) var(--halo-game-actions-pos) / var(--halo-game-actions-size) no-repeat,
     var(--halo-card-mask) var(--halo-game-content-pos) / var(--halo-game-content-size) no-repeat;
 }
 
-/* Quick Access slides in natively (no event in the page). Its slide has the curve and length of Steam's own fade
-   of this layer, so the blur's edge travels from the screen edge with it (matched on a 90 fps screen recording).
-   The main menu strip appears in place and both windows vanish at once on closing: there the blur goes at once too,
-   instead of a second motion of its own. */
+/* Both menus appear in place and vanish at once: Steam's 0.3s fade of the blur would be a second motion. */
 .backgroundglass_BackgroundGlass {
-  --halo-menu-panel-shown: calc(var(--halo-menu-panel-width) * var(--halo-menu-panel-open));
-  transition-property: opacity, clip-path;
-}
-
-.backgroundglass_BackgroundGlass:first-child,
-.backgroundglass_BackgroundGlass:not(.backgroundglass_Visible) {
   transition-duration: 0s;
 }
 
-.backgroundglass_BackgroundGlass.backgroundglass_Visible {
-  --halo-menu-panel-open: 1;
+/* Steam lights Quick Access's layer before its window shows: an empty blurred box was seen first (qam-sync.js). */
+html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) {
+  opacity: 0;
+}
+
+/* Over a game the Quick Access window follows this box, and the box hangs under Steam's header: when the main menu opened
+   over Quick Access, the header came back and the panel dropped 40px. */
+._2zh9IsDz_ViewPlaceholder._2zh9IsDz_HeaderAndFooterVisible {
+  top: 0;
 }
 
 /* ---------- Dialogs ---------- */
@@ -470,4 +467,7 @@ html:has(.gamepadui_OpaqueBackground),
 body:has(.gamepadui_OpaqueBackground) {
   background: var(--halo-bg-grain), var(--halo-base) !important;
   background-blend-mode: overlay, normal !important;
+  /* The tint under the open Quick Access. Not over a game: there the panel has its whole tint (qam.css). Never hide the
+     layers themselves: Steam places the Quick Access window by them (with display: none it opened at the left edge). */
+  --halo-menu-backdrop: rgba(var(--halo-base-rgb), 0.32);
 }

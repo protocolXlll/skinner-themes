@@ -1,0 +1,214 @@
+/* Halo: Decky Loader's own screens: its settings, the file picker and the plugin store. Decky sets most sizes and
+   colours inline, hence the !important here. Its settings' cards, rows and titles are Steam's: settings.css. */
+
+/* ---------- Settings ---------- */
+
+/* Developer: the URL field lies straight in the card, flush with its edges. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .DialogInputLabelGroup {
+  padding: 0 var(--halo-text-inset) var(--halo-gap);
+}
+
+/* Testing: the warning over the list is a bold browser heading, flush with the card's edge. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > h4 {
+  margin: 0;
+  padding: var(--halo-text-inset) var(--halo-text-inset) 0;
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > h4 + ul {
+  margin: 0;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent li:last-child > .gamepaddialog_Field::after {
+  display: none;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent span[style*="color: red"] {
+  color: var(--halo-danger) !important;
+}
+
+/* General: the version, in the place of a row's value. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field div[style*="--gpSystemLighterGrey"] {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim) !important;
+}
+
+/* ---------- File picker ---------- */
+
+/* The path and its "up" button touched. */
+.deckyFilePicker > .DialogControlsSection:first-child > .Panel:first-child {
+  gap: var(--halo-inset);
+  margin-bottom: var(--halo-gap) !important;
+}
+
+.deckyFilePicker > .DialogControlsSection:first-child > .Panel:first-child > button.DialogButton {
+  flex: none;
+}
+
+.deckyFilePicker input.DialogInput {
+  color: var(--halo-fg);
+}
+
+/* The toggle's row is taller than the dropdowns beside it: one centre line, no row separator. */
+.deckyFilePicker > .DialogControlsSection:first-child > .Panel:last-child {
+  align-items: center;
+}
+
+.deckyFilePicker .gamepaddialog_Field::after {
+  display: none;
+}
+
+.deckyFilePicker > .DialogControlsSection + .DialogControlsSection {
+  margin-top: var(--halo-gap) !important;
+}
+
+/* Decky's 60vh list pushed "Select this file" off the screen. 358px: Steam's 82px above and below dialogs, its
+   24px over this one and the same under it, the dialog's other parts (228px). */
+.deckyFilePicker > .DialogControlsSection + .DialogControlsSection > .Panel {
+  gap: var(--halo-inset) !important;
+  height: calc(100vh - 358px) !important;
+}
+
+/* Size and date: 9.6px at half opacity. */
+.deckyFilePicker button.DialogButton > div + div {
+  font-size: var(--halo-fs-caption) !important;
+  font-weight: 600;
+  opacity: 0.62 !important;
+}
+
+:is(.deckyFilePicker, .deckyFilePicker + .DialogFooter) button.DialogButton,
+.deckyFilePicker .DialogDropDown_CurrentDisplay {
+  font-size: var(--halo-fs-label);
+}
+
+/* ---------- Plugin store ---------- */
+
+/* Decky wraps the page in a div with an inline dark fill: the page background instead (as pages.css). No top
+   margin: the page runs under the header, as the library does. */
+div[style*="background: rgba(0, 0, 0, 0.333)"]:has(> .gamepadtabbedpage_GamepadTabbedPage) {
+  --halo-control-fill: var(--halo-glass-tinted);
+  height: 100% !important;
+  margin-top: 0 !important;
+  background: var(--halo-bg-grain), var(--halo-edge-glow), var(--halo-page-gradient) !important;
+  background-blend-mode: overlay, normal, normal, normal;
+}
+
+div[style*="background: rgba(0, 0, 0, 0.333)"] .gamepadtabbedpage_TabHeaderRowWrapper {
+  padding-top: var(--basicui-header-height, 40px);
+}
+
+/* Steam's 58px and 116px for the tab row, plus the header: the library's own values. */
+div[style*="background: rgba(0, 0, 0, 0.333)"] .gamepadtabbedpage_TabContentsScroll {
+  padding-top: 98px;
+  scroll-padding-top: 156px;
+}
+
+/* Steam leaves L1 and R1 transparent here, two empty places in the tab bar. */
+div[style*="background: rgba(0, 0, 0, 0.333)"] .gamepadtabbedpage_Glyphs {
+  opacity: 1;
+}
+
+/* Steam's will-change: transform on the tab's content stops the glass under it from blurring. No readable name. */
+.xHfPnCn4bHY-:has(.deckyStoreCard) {
+  will-change: auto !important;
+}
+
+/* Sort and Search touched. */
+.gamepadtabbedpage_TabContentsScroll > div:has(+ div > .deckyStoreCard),
+.gamepadtabbedpage_TabContentsScroll > div:has(+ div + div > .deckyStoreCard) {
+  margin-bottom: var(--halo-gap);
+}
+
+.gamepadtabbedpage_TabContentsScroll > div:has(+ div > .deckyStoreCard) > .Panel > div > .DialogInputLabelGroup {
+  margin: 0;
+  padding: 0;
+}
+
+:is(.gamepadtabbedpage_TabContentsScroll:has(.deckyStoreCard), .gamepadpagedsettings_PagedSettingsDialog_PageContent) .DialogLabel {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+.gamepadtabbedpage_TabContentsScroll:has(.deckyStoreCard) .DialogLabel {
+  padding-left: var(--halo-text-inset);
+}
+
+/* A plugin: the glass card (DESIGN.md 4.5) with its picture as an item in it. */
+.deckyStoreCard {
+  margin: 0 0 var(--halo-gap) !important;
+  padding: var(--halo-inset);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass-tinted);
+  box-shadow: var(--halo-card-edge);
+  backdrop-filter: var(--halo-frost);
+}
+
+.deckyStoreCardImageContainer {
+  flex: none;
+  border-radius: var(--halo-radius-item);
+  overflow: hidden;
+}
+
+/* "Missing image" */
+.deckyStoreCardImageContainer > div {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+  background: var(--halo-hairline) !important;
+}
+
+.deckyStoreCardInfo {
+  min-width: 0;
+  margin-left: var(--halo-text-inset) !important;
+}
+
+.deckyStoreCardTitle {
+  font-size: var(--halo-fs-title) !important;
+  font-weight: 700 !important;
+  color: var(--halo-fg);
+}
+
+.deckyStoreCardAuthor {
+  margin-bottom: var(--halo-title-gap);
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+.deckyStoreCardDescription {
+  font-size: var(--halo-fs-desc) !important;
+  font-weight: 500;
+  color: var(--halo-fg-soft) !important;
+}
+
+/* The root access warning: the accent, not Decky's yellow. */
+.deckyStoreCardDescriptionRoot,
+.deckyStoreCardDescriptionRootLink {
+  color: var(--halo-accent) !important;
+}
+
+.deckyStoreCardInstallText,
+.gamepadtabbedpage_TabContentsScroll:has(.deckyStoreCard) .DialogDropDown_CurrentDisplay {
+  font-size: var(--halo-fs-label);
+}
+
+/* About: browser-sized text and a blue link. */
+.deckyStoreAboutHeader {
+  font-size: var(--halo-fs-title);
+  font-weight: 700;
+  color: var(--halo-fg);
+}
+
+.deckyStoreAboutHeader + span {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  color: var(--halo-fg-soft);
+}
+
+.deckyStoreAboutHeader + span a {
+  color: var(--halo-accent);
+}
