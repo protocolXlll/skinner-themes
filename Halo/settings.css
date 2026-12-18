@@ -70,9 +70,8 @@
 
 /* Steam's 10% fill let the Deck logo run through their text. */
 .controllerconfigurator_ControllerConfiguratorMain button.DialogButton:not(.gpfocus):not(:focus) {
-  /* Over the logo's white arc a light tint left white text on near-white glass. */
-  background: var(--halo-glass-light), rgba(var(--halo-base-rgb), 0.35) !important;
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke) !important;
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-glass-shadow) !important;
   backdrop-filter: var(--halo-frost) !important;
 }
 
@@ -258,8 +257,8 @@
   border-radius: var(--halo-radius-card);
   overflow: hidden;
   /* Buttons get the light only while not focused (focused ones stay solid white). */
-  background: var(--halo-glass-light), var(--halo-glass);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
 }
 
 .gamepadpagedsettings_PagedSettingsDialog_PageList,
@@ -471,30 +470,27 @@
   display: none !important;
 }
 
-/* Inside these screens the glass tokens are a dark lift: the home screen's light glass read as grey here. */
+/* The bright stroke read as grey lines on these dark screens. */
 .gamepadpagedsettings_PagedSettingsDialog,
 .controllerconfiguratormapping_PagedSettingsDialog,
 .accountpanel_AccountPanelPage {
-  --halo-glass: rgba(var(--halo-base-rgb), 0.25);
-  --halo-control-fill: var(--halo-glass-tinted);
-  --halo-glass-card: rgba(var(--halo-base-rgb), 0.25);
   --halo-stroke: var(--halo-rim);
 }
 
 .gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
 .gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(.gamepaddialog_Field + .gamepaddialog_Field) {
-  background: var(--halo-glass-light), var(--halo-glass-card) !important;
+  background: var(--halo-glass) !important;
 }
 
 .gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogBody > .gamepaddialog_Field,
 .gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field:not(.gamepaddialog_Field + .gamepaddialog_Field):not(:has(+ .gamepaddialog_Field)) {
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke) !important;
+  box-shadow: var(--halo-glass-shadow) !important;
 }
 
 .gamepadpagedsettings_PagedSettingsDialog_PageContent :is(button.DialogButton, .DialogButton.gamepaddialog_Button, .gamepaddropdown_DropDownControlButton):not(.gpfocus):not(:focus),
 .accountpanel_AccountPanelPage button.DialogButton:not(.gpfocus):not(:focus) {
   background: var(--halo-control-fill) !important;
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-hairline) !important;
+  box-shadow: none !important;
 }
 
 /* Page switch is instant (Steam's fade left glass unblurred), but not `transition: none`: Steam then never removes
@@ -523,8 +519,8 @@
   bottom: 0;
   z-index: -1;
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-light), var(--halo-glass-card);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
   pointer-events: none;
 }
@@ -672,8 +668,8 @@
   margin-top: var(--halo-gap);
   padding: var(--halo-inset);
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-rim);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 

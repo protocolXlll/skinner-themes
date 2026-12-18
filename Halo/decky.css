@@ -89,7 +89,6 @@
 /* Decky wraps the page in a div with an inline dark fill: the page background instead (as pages.css). No top
    margin: the page runs under the header, as the library does. */
 div[style*="background: rgba(0, 0, 0, 0.333)"]:has(> .gamepadtabbedpage_GamepadTabbedPage) {
-  --halo-control-fill: var(--halo-glass-tinted);
   height: 100% !important;
   margin-top: 0 !important;
   background: var(--halo-bg-grain), var(--halo-edge-glow), var(--halo-page-gradient) !important;
@@ -142,8 +141,8 @@ div[style*="background: rgba(0, 0, 0, 0.333)"] .gamepadtabbedpage_Glyphs {
   margin: 0 0 var(--halo-gap) !important;
   padding: var(--halo-inset);
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 

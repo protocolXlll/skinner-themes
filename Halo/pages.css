@@ -2,13 +2,10 @@
    readable names (not in the class table), so they are raw hashes. */
 
 /* Page backgrounds as the settings pages' without the logo: grain, the light from the edges and the palette gradient,
-   on the box that spans the whole window (the list itself starts under the header, which left a dark strip above).
-   Glass on them is the dark lift (DESIGN.md 2.2). */
+   on the box that spans the whole window (the list itself starts under the header, which left a dark strip above). */
 .gamepadpage_GamepadPage.halo-page-achievements,
 .gamepadpage_GamepadPage.halo-page-toplist,
 .friendslist_InvitesListWrapper {
-  --halo-glass: rgba(var(--halo-base-rgb), 0.25);
-  --halo-control-fill: var(--halo-glass-tinted);
   background: var(--halo-bg-grain), var(--halo-edge-glow), var(--halo-page-gradient) !important;
   background-blend-mode: overlay, normal, normal, normal !important;
 }
@@ -46,7 +43,7 @@
   padding: var(--halo-inset);
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass);
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
@@ -113,7 +110,7 @@
   margin-bottom: var(--halo-gap);
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass);
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
@@ -176,8 +173,8 @@ h1.iPtXWzTzC0Y- {
   /* Steam starts it under the header pill. */
   margin: var(--halo-header-bottom) var(--halo-gap) var(--halo-gap);
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
@@ -208,8 +205,8 @@ h1.iPtXWzTzC0Y- {
   font-size: var(--halo-fs-label) !important;
   font-weight: 500;
   border-radius: var(--halo-radius-item);
-  background: var(--halo-glass-tinted) !important;
-  box-shadow: var(--halo-control-edge) !important;
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-glass-shadow) !important;
   color: var(--halo-fg);
 }
 
@@ -249,7 +246,7 @@ h1.iPtXWzTzC0Y- {
   padding: var(--halo-inset);
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass);
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 

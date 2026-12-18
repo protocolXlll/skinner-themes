@@ -28,6 +28,16 @@
   pointer-events: none;
 }
 
+/* Steam's preserve-3d (with no perspective, so nothing is drawn in 3D) cut the glass inside off from the art: it stayed
+   clear. isolation keeps the stacking order preserve-3d gave. */
+.appdetails_ScrollContainer .appdetails_InnerContainer,
+.appdetails_AppDetailsOverviewPanel,
+.appdetailsoverview_Container,
+.BasicUI .basicappdetailssectionstyler_AppDetailsRoot {
+  transform-style: flat;
+  isolation: isolate;
+}
+
 .sharedappdetailsheader_TopGradient,
 .sharedappdetailsheader_ImgBlur,
 .sharedappdetailsheader_ImgBlurBackdrop {
@@ -140,8 +150,8 @@
 /* At rest Steam left Play as bare text and "Play from" as a bare arrow. */
 .appactionbutton_PlayButton.appactionbutton_ButtonChild:not(.gpfocus):not(:focus),
 .appactionbutton_StreamingSelector:not(.gpfocus) {
-  background: var(--halo-glass-pill) !important;
-  box-shadow: inset 0 0 0 1px var(--halo-stroke) !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
 /* While the game runs: Resume, with a round "close game" button beside it. */
@@ -202,84 +212,82 @@
   box-shadow: var(--halo-shadow-lift) !important;
 }
 
-.protondb-decky-indicator {
-  background: var(--halo-glass-pill) !important;
-  color: var(--halo-fg) !important;
-}
-
-/* ProtonDB plugin: badge, its two buttons and the trend outline share one shape. */
-.protondb-decky-indicator-container .protondb-decky-indicator {
-  border-radius: var(--halo-radius-bar);
-  display: inline-flex;
+/* ProtonDB plugin: the rating and its two buttons, in the status pill's glass and height on the other side of the screen.
+   "button" in the selector outweighs the plugin's own two-class rules (the orange "not logged in" button). */
+.protondb-decky-indicator-container button:is(.protondb-decky-indicator, .protondb-decky-info-button, .protondb-decky-submit-button) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 9px;
-  height: 40.15px;
-  padding: 0 11.9px;
+  gap: var(--halo-inset);
+  min-width: var(--halo-bar);
+  height: var(--halo-bar);
+  padding: 0;
+  border: none;
+  border-radius: var(--halo-radius-bar);
+  position: relative;
+  background: none;
+  color: var(--halo-fg);
 }
 
+.protondb-decky-indicator-container button.protondb-decky-indicator {
+  padding: 0 var(--halo-gap);
+}
+
+/* Focus as everywhere: white. The plugin draws a black outline and brightens the button. */
+.protondb-decky-indicator-container button:is(.protondb-decky-indicator, .protondb-decky-info-button, .protondb-decky-submit-button):is(.gpfocus, :focus, :hover) {
+  outline: none;
+  filter: none;
+}
+
+.protondb-decky-indicator-container button:is(.protondb-decky-indicator, .protondb-decky-info-button, .protondb-decky-submit-button):is(.gpfocus, :focus),
+.protondb-decky-indicator-container button:is(.protondb-decky-indicator, .protondb-decky-info-button, .protondb-decky-submit-button):is(.gpfocus, :focus) svg * {
+  color: var(--halo-focus-fg);
+}
+
+.protondb-decky-indicator-container button:is(.protondb-decky-indicator, .protondb-decky-info-button, .protondb-decky-submit-button):is(.gpfocus, :focus) {
+  background: var(--halo-focus);
+  box-shadow: none;
+}
+
+.protondb-decky-indicator-container:not(.protondb-store-context) {
+  top: var(--halo-gap) !important;
+  left: var(--halo-gap) !important;
+}
+
+/* The plugin's trend outline. */
 .protondb-decky-indicator-container div:has(> .protondb-decky-indicator) {
-  border-radius: 11.34px !important;
-  /* The trend outline becomes a ring inside the badge, so the badge keeps the height of its neighbours. */
   border: none !important;
   box-shadow: none !important;
 }
 
-.protondb-decky-indicator-container .protondb-decky-info-button,
-.protondb-decky-indicator-container .protondb-decky-submit-button {
-  border-radius: var(--halo-radius-bar);
-  background: var(--halo-glass-pill);
-  box-shadow: inset 0 0 0 1px var(--halo-stroke);
-  color: var(--halo-fg);
+/* The rating's colour on the badge's icon only: the plugin fills the whole button, and the report button too. Focused, the icon is dark like the text. */
+.protondb-decky-indicator-platinum { --halo-rating: var(--halo-rating-platinum); }
+.protondb-decky-indicator-gold { --halo-rating: var(--halo-rating-gold); }
+.protondb-decky-indicator-silver { --halo-rating: var(--halo-rating-silver); }
+.protondb-decky-indicator-bronze { --halo-rating: var(--halo-rating-bronze); }
+.protondb-decky-indicator-borked { --halo-rating: var(--halo-danger); }
+.protondb-decky-indicator-pending { --halo-rating: var(--halo-fg-dim); }
+
+.protondb-decky-indicator-container button.protondb-decky-indicator:not(.gpfocus, :focus) > div {
+  color: var(--halo-rating, inherit);
 }
 
-.protondb-decky-indicator-container .protondb-decky-info-button.gpfocus,
-.protondb-decky-indicator-container .protondb-decky-submit-button.gpfocus,
-.protondb-decky-indicator-container .protondb-decky-info-button:focus,
-.protondb-decky-indicator-container .protondb-decky-submit-button:focus {
-  background: var(--halo-focus) !important;
-  color: var(--halo-focus-fg) !important;
-}
-
-.protondb-decky-indicator-container .protondb-decky-info-button.gpfocus svg *,
-.protondb-decky-indicator-container .protondb-decky-submit-button.gpfocus svg *,
-.protondb-decky-indicator-container .protondb-decky-info-button:focus svg *,
-.protondb-decky-indicator-container .protondb-decky-submit-button:focus svg * {
-  color: var(--halo-focus-fg) !important;
-}
-
-/* The plugin draws 51px: scaled to the status pill's 44 screen px. */
-.protondb-decky-indicator-container:not(.protondb-store-context) {
-  top: var(--halo-gap) !important;
-  left: var(--halo-gap) !important;
-  transform: scale(0.8435) !important;
-  transform-origin: 0 0 !important;
-}
-
-.protondb-decky-indicator-container div[style*="74, 222, 128"] > .protondb-decky-indicator {
-  box-shadow: inset 0 0 0 2px var(--halo-trend-up);
-}
-
-/* Values before the row scale (×1.096 to screen px). */
-.protondb-decky-indicator-container .protondb-decky-indicator svg,
-.protondb-decky-indicator-container .protondb-decky-info-button svg,
-.protondb-decky-indicator-container .protondb-decky-submit-button svg {
-  width: 20.2px;
-  height: 20.2px;
-}
-
-.protondb-decky-indicator-container .protondb-decky-indicator svg {
-  flex: 0 0 20.2px;
-}
-
-.protondb-decky-indicator-container .protondb-decky-indicator span {
-  font-size: 17.4px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.protondb-decky-indicator-container .protondb-decky-indicator > * {
+.protondb-decky-indicator-container button > div {
   display: flex;
   align-items: center;
   height: auto;
+}
+
+.protondb-decky-indicator-container button > div > svg {
+  width: 18px;   /* the status pill's Wi-Fi sign */
+  height: 18px;
+}
+
+.protondb-decky-indicator-container .protondb-decky-indicator > span {
   margin: 0;
+  font-family: var(--halo-font);
+  font-size: var(--halo-fs-label);
+  font-weight: 600;
+  line-height: 1;
 }

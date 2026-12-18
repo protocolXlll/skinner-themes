@@ -45,7 +45,7 @@
 .appproperties_AppProperties .appproperties_SectionTopLine > .gamepaddialog_Field {
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass);
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
@@ -59,7 +59,7 @@
   padding: 0 var(--halo-text-inset);
   border-radius: var(--halo-radius-card) !important;
   background: var(--halo-glass) !important;
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
   font-size: var(--halo-fs-label);
 }
@@ -133,7 +133,7 @@
 .appproperties_AppProperties .DialogBody .appproperties_SteamInputStatusGrid {
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass) !important;
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
@@ -149,7 +149,7 @@
   border: none !important;
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass) !important;
-  box-shadow: var(--halo-card-edge) !important;
+  box-shadow: var(--halo-glass-shadow) !important;
   backdrop-filter: var(--halo-frost);
 }
 

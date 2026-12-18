@@ -21,13 +21,13 @@
   margin-bottom: 0;
   padding: var(--halo-text-inset);
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-light), var(--halo-glass-card);
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
 .gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption._L9JpLJcP_Active {
-  background: var(--halo-glass-light), var(--halo-active) !important;
+  background: var(--halo-glass-shine), var(--halo-glass) !important;
 }
 
 .gamepadpagedsettings_PagedSettingsDialog_PageContent ._L9JpLJcP_RecordingModeOption.gpfocus {
@@ -73,8 +73,8 @@
   gap: var(--halo-gap);
   padding: var(--halo-inset) !important;
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-light), var(--halo-glass-card) !important;
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 

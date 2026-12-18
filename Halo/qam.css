@@ -304,8 +304,6 @@
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible {
   margin-top: var(--halo-menu-top) !important;
   height: calc(100% - var(--halo-menu-top) - 48px) !important;
-  /* The whole tint in the panel itself, as the main menu: the main window draws none over a game (sp.css). */
-  --halo-qam-glass: var(--halo-menu-glass);
 }
 
 /* The main menu opens over it: the window slides out across the menu, and the two glasses together turn black. Gone at once instead (qam-sync.js sets the flag); opacity keeps the focus. */
@@ -378,8 +376,8 @@ html.halo-main-menu-open :is(#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVi
 
 #QuickAccess-Menu.quickaccessmenu_QuickAccessMenu,
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible {
-  background: var(--halo-qam-glass, var(--halo-glass-dark)) !important;
-  box-shadow: var(--halo-menu-edge) !important;
+  background: var(--halo-menu-glass) !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
@@ -432,8 +430,8 @@ html.halo-main-menu-open :is(#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVi
   bottom: 0;
   z-index: -1;
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-light), rgba(var(--halo-shine-rgb), 0.05);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-hairline);
+  background: var(--halo-menu-shine);
+  box-shadow: none;
   pointer-events: none;
 }
 

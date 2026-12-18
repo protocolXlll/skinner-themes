@@ -16,8 +16,8 @@
   height: var(--halo-bar) !important;
   padding: 0 var(--halo-gap) !important;
   border-radius: var(--halo-radius-bar) !important;
-  background: var(--halo-glass-tinted) !important;
-  box-shadow: var(--halo-glass-dark-edge) !important;
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-glass-shadow) !important;
   font-size: var(--halo-fs-caption) !important;
   font-weight: 600 !important;
 }
@@ -28,7 +28,15 @@
 }
 
 .downloads_SectionTitle {
-  padding: 0 var(--halo-gap) !important;
+  padding: 0 calc(var(--halo-gap) + var(--halo-text-inset)) !important;   /* in line with the text in the cards */
+}
+
+.downloads_SectionTitle .downloads_Rule {
+  margin: 0 0 0 var(--halo-gap);
+}
+
+.downloads_SectionTitle .downloads_Rule + * {
+  margin-left: var(--halo-gap);
 }
 
 .downloads_Title {
@@ -47,11 +55,15 @@
   color: var(--halo-fg-dim) !important;
 }
 
+.downloads_AutoUpdate .downloads_AutoUpdateHours {
+  margin-right: 0;
+}
+
 .downloads_DownloadsPage .downloads_SectionTitle .DialogButton {
   height: var(--halo-bar);
   min-height: 0;
   padding: 0 var(--halo-text-inset) !important;
-  margin-right: 0 !important;
+  margin-right: calc(-1 * var(--halo-text-inset)) !important;   /* a box: in line with the cards */
   border-radius: var(--halo-radius-bar) !important;
   font-size: var(--halo-fs-label) !important;
   font-weight: 500 !important;
@@ -62,14 +74,19 @@
   margin: 6px var(--halo-gap) 0 !important;
   padding: var(--halo-inset) !important;
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
 }
 
 .downloads_SectionItem {
   border-radius: var(--halo-radius-item) !important;
-  padding: var(--halo-inset) !important;
+  padding: 0 var(--halo-text-inset) 0 0 !important;   /* the art on the card's inset, the button in line with Pause above */
+}
+
+/* Not a gap on the list: Steam ends it with an empty placeholder. */
+.downloads_SectionList > [role="listitem"] + [role="listitem"] ._o3QomEE0_SectionItemWrapper {
+  margin-top: var(--halo-inset);
 }
 
 .downloads_SectionItem.gpfocus,
@@ -133,6 +150,31 @@
   min-height: 0;
 }
 
+.downloads_SectionItemContent,
+._o3QomEE0_SectionItemCenter {
+  gap: var(--halo-gap);
+}
+
+/* Steam's box is 2px wider than the theme's button, which then stood off the edge. */
+._o3QomEE0_SectionItem ._o3QomEE0_ButtonWrapper {
+  width: var(--halo-bar);
+  height: var(--halo-bar);
+}
+
+/* Steam closes a button's tooltip only on "mouse left", and misses that when the press swaps the icon: it hung on. */
+._o3QomEE0_ButtonWrapper:not(:hover) > ._iqcKDDDj_HoverPositionOuter {
+  visibility: hidden;   /* Steam sets display inline */
+}
+
+/* Steam adds 40px under each section. */
+._o3QomEE0_Section:not(:last-child) {
+  padding-bottom: 0;
+}
+
+._o3QomEE0_Section:last-child {
+  padding-bottom: var(--halo-gap);
+}
+
 /* Steam nested the active download twice, turned it navy when paused, and changed its height between phases (the
    page jumped when a progress bar went away): one box, fixed height, dark glass in every state. */
 ._o3QomEE0_TopSection {
@@ -151,10 +193,16 @@
   padding: var(--halo-inset) !important;
 }
 
+/* Steam's height: 100% counts the margin under the header too: the card grew over the Up Next title. */
 ._o3QomEE0_TopSection ._o3QomEE0_Section,
-._o3QomEE0_TopSection ._o3QomEE0_SectionList,
-._o3QomEE0_TopSection ._o3QomEE0_SectionItemWrapper {
+._o3QomEE0_TopSection ._o3QomEE0_Section ._o3QomEE0_SectionList,
+._o3QomEE0_TopSection ._o3QomEE0_Section ._o3QomEE0_SectionItemWrapper {
   height: auto;
+  padding-bottom: 0;
+}
+
+._o3QomEE0_TopSection ._o3QomEE0_ActiveItemRightColumn {
+  padding: var(--halo-text-inset);
 }
 
 ._o3QomEE0_TopSection ._o3QomEE0_SectionItem {
@@ -169,6 +217,25 @@
 
 ._o3QomEE0_TopSection ._o3QomEE0_SectionItemContent {
   min-height: var(--halo-download-hero) !important;
+}
+
+/* Steam's blue for the network: the graph, its legend and the progress bar. */
+._40Fw3zhc_DownloadGraph ._40Fw3zhc_GraphBar._40Fw3zhc_GraphBarDownload {
+  color: var(--halo-accent);
+  opacity: 0.5;
+}
+
+.BasicUI ._40Fw3zhc_LegendRow ._40Fw3zhc_Network svg {
+  color: var(--halo-accent);
+}
+
+.BasicUI ._o3QomEE0_SectionItemStatus ._o3QomEE0_ProgressBar._o3QomEE0_Network div {
+  background-color: var(--halo-accent);
+}
+
+/* Steam tinted the art blue towards the graph. */
+.BasicUI ._40Fw3zhc_HeroAndLogo ._40Fw3zhc_HeroContainer ._40Fw3zhc_HeroGradient {
+  background: linear-gradient(90deg, transparent 15%, var(--halo-surface-sunk) 90%);
 }
 
 ._40Fw3zhc_LegendText {
@@ -208,11 +275,6 @@
   font-weight: 500 !important;
 }
 
-/* Steam adds 40px under each section. */
-._o3QomEE0_Section:not(:last-child) {
-  padding-bottom: 0;
-}
-
 /* Proportional digits made the live numbers, and the text beside them, shift every second. */
 .downloads_DownloadsPage,
 ._o3QomEE0_TopSection {
@@ -245,9 +307,9 @@
   margin: 0 0 0 var(--halo-gap) !important;
 }
 
-/* "Clear All" over the page itself: a glass control (frost, edge), not the flat light fill that showed the grain. */
+/* "Clear All" over the page itself: a glass control, not the flat light fill that showed the grain. */
 .downloads_RemoveAllButton.DialogButton:not(.gpfocus) {
-  background: var(--halo-glass-tinted) !important;
-  box-shadow: var(--halo-control-edge) !important;
+  background: var(--halo-glass) !important;
+  box-shadow: var(--halo-glass-shadow) !important;
   backdrop-filter: var(--halo-frost);
 }

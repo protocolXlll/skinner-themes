@@ -72,14 +72,16 @@ button.DialogButton:focus,
 .DialogButton.gamepaddialog_Button.gpfocus,
 .gamepaddropdown_DropDownControlButton.gpfocus,
 button.DialogButton.Primary.gpfocus,
-button.DialogButton.Primary:focus {
+button.DialogButton.Primary:focus,
+._o3QomEE0_SectionItemWrapper.gpfocus ._o3QomEE0_Button.DialogButton {   /* a download row in focus: A presses its button */
   background: var(--halo-focus) !important;
   color: var(--halo-focus-fg) !important;
   box-shadow: 0 4px 14px rgba(var(--halo-shadow-rgb), 0.3) !important;
 }
 
 button.DialogButton.gpfocus svg,
-.gamepaddropdown_DropDownControlButton.gpfocus svg {
+.gamepaddropdown_DropDownControlButton.gpfocus svg,
+._o3QomEE0_SectionItemWrapper.gpfocus ._o3QomEE0_SectionItem ._o3QomEE0_Button.DialogButton:enabled svg {
   color: var(--halo-focus-fg);
   fill: currentColor;
 }
@@ -535,6 +537,59 @@ div[role="img"] > div[aria-hidden="true"] > div {
   background: var(--halo-hairline);
 }
 
+/* ---------- Glass pill: the status pill (and the idle screen's), ProtonDB's buttons, the play row ---------- */
+:is(.protondb-decky-indicator-container button, .appactionbutton_PlayButton, .appactionbutton_StreamingSelector,
+  .appactionbutton_ShutdownAppButton, .appdetailsplaysection_MenuButton, ._zIsFjHSG_LeftStatus) {
+  --halo-pill-radius: var(--halo-radius-item);
+  isolation: isolate;   /* both layers stay under the button's content */
+}
+
+.protondb-decky-indicator-container button,
+._zIsFjHSG_Status._zIsFjHSG_LeftStatus {
+  --halo-pill-radius: var(--halo-radius-bar);
+}
+
+/* The glass, then the matte core over it. "#header" in the list gives every selector the weight to pass Steam's shine on Play. */
+:is(#header.header_Header, .protondb-decky-indicator-container button, .appactionbutton_PlayButton.appactionbutton_ButtonChild,
+  .appactionbutton_StreamingSelector, .appactionbutton_ShutdownAppButton, .appdetailsplaysection_MenuButton, ._zIsFjHSG_LeftStatus)::before,
+:is(#header.header_Header, .protondb-decky-indicator-container button, .appactionbutton_PlayButton.appactionbutton_ButtonChild,
+  .appactionbutton_StreamingSelector, .appactionbutton_ShutdownAppButton, .appdetailsplaysection_MenuButton, ._zIsFjHSG_LeftStatus)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: none;
+  border-radius: var(--halo-pill-radius);
+  background: var(--halo-pill-glass);
+  box-shadow: var(--halo-glass-shadow);
+  backdrop-filter: var(--halo-pill-lens);
+  opacity: 1;
+  animation: none;
+  pointer-events: none;
+}
+
+:is(#header.header_Header, .protondb-decky-indicator-container button, .appactionbutton_PlayButton.appactionbutton_ButtonChild,
+  .appactionbutton_StreamingSelector, .appactionbutton_ShutdownAppButton, .appdetailsplaysection_MenuButton, ._zIsFjHSG_LeftStatus)::after {
+  inset: var(--halo-pill-rim);
+  border-radius: calc(var(--halo-pill-radius) - var(--halo-pill-rim));
+  background: var(--halo-pill-core);
+  box-shadow: none;
+  backdrop-filter: none;
+  filter: blur(var(--halo-pill-soft));
+  clip-path: inset(calc(-1 * var(--halo-pill-rim)) round var(--halo-pill-radius));
+}
+
+/* Focused, the button is plain white. "Play from" keeps the DOM focus, so it takes the gamepad's only. */
+:is(.protondb-decky-indicator-container button, .appactionbutton_PlayButton, .appactionbutton_ShutdownAppButton,
+  .appdetailsplaysection_MenuButton):is(.gpfocus, :focus):not(#header)::before,
+:is(.protondb-decky-indicator-container button, .appactionbutton_PlayButton, .appactionbutton_ShutdownAppButton,
+  .appdetailsplaysection_MenuButton):is(.gpfocus, :focus):not(#header)::after,
+.appactionbutton_StreamingSelector.gpfocus:not(#header)::before,
+.appactionbutton_StreamingSelector.gpfocus:not(#header)::after {
+  content: none;
+}
+
 /* ---------- Icon button: a control-sized glass square beside Play (close game, game menu) ---------- */
 .appactionbutton_ShutdownAppButton,
 .appdetailsplaysection_MenuButton {
@@ -542,16 +597,13 @@ div[role="img"] > div[aria-hidden="true"] > div {
   inline-size: var(--halo-control) !important;
   block-size: var(--halo-control) !important;
   border-radius: var(--halo-radius-item) !important;
-  background: var(--halo-glass-pill) !important;
-  box-shadow: inset 0 0 0 1px var(--halo-stroke);
+  background: none !important;
+  box-shadow: none;
+  backdrop-filter: none !important;   /* Steam frosts the close button its own way */
   color: var(--halo-fg) !important;
 }
 
-/* Steam frosts the close button and pulses the menu button on page load. */
-.appactionbutton_ShutdownAppButton {
-  backdrop-filter: none !important;
-}
-
+/* Steam pulses the menu button on page load. */
 .appdetailsplaysection_MenuButton {
   animation: none !important;
 }
@@ -571,8 +623,8 @@ div[role="img"] > div[aria-hidden="true"] > div {
 /* ---------- Card: Steam's translucent navy boxes (achievements count) ---------- */
 .F0eRwJLT4Nw- {
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   /* Frosted like every card: without it the page's grain showed through. */
   backdrop-filter: var(--halo-frost);
 }
@@ -599,11 +651,6 @@ div[role="img"] > div[aria-hidden="true"] > div {
   margin: 3px;
   background: var(--halo-fg);
   box-shadow: 0 1px 2px rgba(var(--halo-shadow-rgb), 0.45), 0 2px 5px rgba(var(--halo-shadow-rgb), 0.25);
-}
-
-/* Storage: the "other" share of the drive bar in Steam's yellow. */
-.contentmanagement_DriveUsageBar.contentmanagement_DriveUsageOther {
-  background: var(--halo-fg-dim);
 }
 
 .personanameandstatus_playerNicknameBracket {

@@ -75,8 +75,8 @@
   content: "";
   grid-row: 4 / 6;
   border-radius: var(--halo-radius-card);
-  background: var(--halo-glass-light), var(--halo-glass-card);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
   pointer-events: none;
 }

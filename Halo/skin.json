@@ -16,9 +16,12 @@
       "account.css",
       "pages.css",
       "downloads.css",
+      "idle.css",
       "search.css",
       "keyboard.css",
       "page-flags.js",
+      "protondb-nav.js",
+      "idle-downloads.js",
       "steam-images.js"
     ],
     "quick-access": [
@@ -28,6 +31,7 @@
       "qam.css",
       "battery.js",
       "qam-sync.js",
+      "over-game.js",
       "steam-images.js"
     ],
     "main-menu": [
@@ -36,6 +40,7 @@
       "pages.css",
       "mainmenu.css",
       "menu-glass.js",
+      "over-game.js",
       "steam-images.js"
     ],
     "toasts": [

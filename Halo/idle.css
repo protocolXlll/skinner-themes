@@ -1,0 +1,186 @@
+/* Halo: Steam's idle screen, shown while downloads finish before sleep. */
+
+._zIsFjHSG_IdleStatusScreenContent {
+  --gpColor-Blue: var(--halo-accent);   /* the progress bar's colour, read by Steam's inline style */
+  background: var(--halo-bg-grain), var(--halo-page-gradient);
+  background-blend-mode: overlay, normal;
+}
+
+/* Clock and network: the header's pill (components.css) in the header's place, the clock last; whatever Steam shows on
+   the right goes left. */
+._zIsFjHSG_IdleStatusScreenContent ._zIsFjHSG_Status._zIsFjHSG_LeftStatus {
+  position: relative;
+  grid-area: right-status;
+  place-self: start end;
+  flex-direction: row-reverse;
+  height: var(--halo-bar);
+  margin: var(--halo-gap) var(--halo-gap) 0 0;
+  padding: 0 var(--halo-gap);
+  gap: var(--halo-inset);
+}
+
+._zIsFjHSG_IdleStatusScreenContent ._zIsFjHSG_Status._zIsFjHSG_RightStatus {
+  grid-area: left-status;
+  justify-content: left;
+  margin: 0 0 0 var(--halo-gap);
+}
+
+._zIsFjHSG_IdleStatusScreenContent ._zIsFjHSG_Status ._zIsFjHSG_Clock {
+  font-size: var(--halo-fs-label);
+  font-weight: 600;
+  color: var(--halo-fg);
+}
+
+._zIsFjHSG_IdleStatusScreenContent ._zIsFjHSG_Status ._zIsFjHSG_StatusItem ._zIsFjHSG_Icon {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: var(--halo-fg);
+}
+
+/* Steam fans the Wi-Fi arcs out of a corner; upright as in the header. */
+._zIsFjHSG_LeftStatus ._zIsFjHSG_StatusItem:has(> ._zIsFjHSG_Icon > path[d^="M3 33H10.54"]) {
+  transform: translate(-3%, -18%) rotate(-45deg);
+}
+
+/* One centred column, as wide as the card: the title starts in line with the card's text inset. */
+._zIsFjHSG_MainArea ._zIsFjHSG_DownloadStatusContainer {
+  display: grid;
+  place-content: center;
+  justify-items: stretch;
+}
+
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_Title {
+  padding-left: var(--halo-text-inset);
+  font-size: var(--halo-fs-title);
+  color: var(--halo-fg);
+}
+
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus {
+  align-items: center;
+  gap: var(--halo-gap);
+  margin-top: var(--halo-title-gap);
+  padding: var(--halo-inset) var(--halo-text-inset) var(--halo-inset) var(--halo-inset);
+  border-radius: var(--halo-radius-card);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
+  backdrop-filter: var(--halo-frost);
+}
+
+/* Steam draws the art as if hovered: nearer to the viewer, so larger than its box. */
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus ._zIsFjHSG_Logo {
+  min-width: 0;
+}
+
+._zIsFjHSG_DownloadStatus .appportrait_Draggable {
+  perspective: none;
+}
+
+._zIsFjHSG_DownloadStatus .appportrait_LibraryItemBox,
+._zIsFjHSG_DownloadStatus .appportrait_LibraryItemBox .libraryassetimage_Container,
+._zIsFjHSG_DownloadStatus .appportrait_LibraryItemBox img.libraryassetimage_Image {
+  border-radius: var(--halo-radius-item);
+}
+
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus ._zIsFjHSG_Details {
+  row-gap: 4px;
+}
+
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus ._zIsFjHSG_Details ._zIsFjHSG_Name {
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+  color: var(--halo-fg);
+}
+
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus ._zIsFjHSG_Details ._zIsFjHSG_TimeRemaining,
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus ._zIsFjHSG_Details ._zIsFjHSG_RemainingCount {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+  color: var(--halo-fg-dim);
+}
+
+._zIsFjHSG_DownloadStatus .progressbar_ProgressBar {
+  height: 4px;
+  background: rgba(var(--halo-fg-rgb), 0.15);
+}
+
+/* The Downloads page's card (idle-downloads.js), styled by downloads.css: here it is as wide as Steam's plain card
+   (art 136px + text 30rem + insets), with the title above it instead of the header. */
+._zIsFjHSG_DownloadStatusContainer ._zIsFjHSG_DownloadStatus:has(+ .halo-idle-download) {
+  display: none;
+}
+
+.halo-idle-download._o3QomEE0_TopSection {
+  --halo-header-bottom: calc(-1 * var(--halo-gap));
+  --halo-idle-card: calc(136px + 30rem + var(--halo-inset) + var(--halo-gap) + var(--halo-text-inset));
+  width: calc(var(--halo-idle-card) + 2 * var(--halo-gap));
+  margin: var(--halo-title-gap) calc(-1 * var(--halo-gap)) 0;
+  padding-bottom: 0;
+}
+
+/* Steam's navy band behind the card. */
+.BasicUI .halo-idle-download._o3QomEE0_TopSection ._o3QomEE0_Section {
+  background: none;
+}
+
+/* The card is a third narrower than on the Downloads page: the art gives way to the three rates, and the column takes
+   the space Steam keeps for the header. */
+.BasicUI .halo-idle-download ._o3QomEE0_DownloadGraph {
+  width: 46%;
+}
+
+.BasicUI .halo-idle-download ._o3QomEE0_ActiveItemRightColumn {
+  height: 100%;
+  margin-top: 0;
+}
+
+.BasicUI .halo-idle-download ._40Fw3zhc_DownloadGraphStats ._40Fw3zhc_SingleStat {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Steam sizes the art by the screen and zooms it; wider than its box, it lost the fade into the card. */
+.halo-idle-download ._40Fw3zhc_HeroAndLogo,
+.halo-idle-download ._40Fw3zhc_HeroAndLogo ._40Fw3zhc_HeroContainer {
+  width: 100%;
+}
+
+.BasicUI .halo-idle-download ._40Fw3zhc_HeroContainer ._40Fw3zhc_HeaderImage {
+  height: 100%;
+  transform: none;
+}
+
+.halo-idle-download ._40Fw3zhc_HeroAndLogo ._40Fw3zhc_HeroContainer ._40Fw3zhc_HeaderImage img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.BasicUI .halo-idle-download ._40Fw3zhc_DownloadGraphWrapper {
+  margin-left: 0;
+}
+
+/* Time and queue do not fit in one line here. */
+.halo-idle-download ._o3QomEE0_DownloadSectionActiveItem ._o3QomEE0_Bottom {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.halo-idle-download ._o3QomEE0_DownloadSectionActiveItem ._o3QomEE0_Bottom .halo-idle-queue {
+  color: var(--halo-fg-dim);
+}
+
+._zIsFjHSG_IdleStatusScreenContent ._zIsFjHSG_Footer {
+  background: none;
+  padding-right: var(--halo-text-inset);
+}
+
+._zIsFjHSG_WakeDeviceHint ._zIsFjHSG_Icon,
+._zIsFjHSG_WakeDeviceHint ._zIsFjHSG_Text {
+  color: var(--halo-fg-dim);
+}
+
+._zIsFjHSG_WakeDeviceHint ._zIsFjHSG_Text {
+  font-size: var(--halo-fs-desc);
+  font-weight: 500;
+}

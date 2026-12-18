@@ -204,7 +204,7 @@ img._xfZ18oWU_CurrentGameLogo {
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn {
   background: var(--halo-menu-glass) !important;
-  box-shadow: var(--halo-menu-edge) !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
@@ -266,7 +266,7 @@ img._xfZ18oWU_CurrentGameLogo {
   border-radius: var(--halo-radius-card);
   outline: none;
   background: var(--halo-glass);
-  box-shadow: var(--halo-card-edge);
+  box-shadow: var(--halo-glass-shadow);
 }
 
 .overlayguides_NoGuides {

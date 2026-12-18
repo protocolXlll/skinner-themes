@@ -2,6 +2,10 @@
    a game runs (header_InQuickAccess); both get the same styling. */
 
 #header.header_Header {
+  --halo-pill-radius: calc(12.5 * var(--halo-pill-px));
+  /* The pill is scaled; its rim is as wide as the buttons'. */
+  --halo-pill-rim: calc(7px / var(--halo-pill-scale));
+  --halo-pill-soft: calc(7px / var(--halo-pill-scale));
   right: 11.91px; 
   /* Whole screen pixels keep the pill's edges and the gaps around the search field crisp. */
   top: calc(15px / 1.3);
@@ -24,11 +28,6 @@
 
 #header.header_Header::before {
   opacity: 1 !important;
-  border-radius: calc(12.5 * var(--halo-pill-px));
-  backdrop-filter: var(--halo-frost);
-  /* A lighter tint than the menus (25% vs 50%) so the blurred colours behind show through. */
-  background: var(--halo-glass-tinted);
-  box-shadow: var(--halo-glass-dark-edge);
 }
 
 #header .header_HeaderItem {
@@ -118,8 +117,10 @@
   display: none;
 }
 
-/* On power (charging or full): Steam drops BatteryPower from the window's root, so no :has() on the bolt path. */
-.BasicUI:not(.BatteryPower) #header .header_BatteryIcon {
+/* On power (charging or full): Steam drops BatteryPower from the main window's root, so no :has() on the bolt path.
+   The Quick Access window never has that class: qam-sync.js brings the state over. */
+.BasicUI:not(.BatteryPower) #header:not(.header_InQuickAccess) .header_BatteryIcon,
+html.halo-on-power #header .header_BatteryIcon {
   --halo-battery-rim: var(--halo-accent);
 }
 
@@ -376,8 +377,10 @@
 
 /* ---------- Search: lives in the status pill ---------- */
 
-/* While a modal is open Steam removes the search icon but keeps its box. */
-#header .searchbar_SearchAndTitleContainer:not(.searchbar_ShowingSearch) {
+/* While a modal is open Steam removes the search icon but keeps its box. Over a game the pill is the same under the
+   main menu and Quick Access, and Steam draws no search in the Quick Access copy. */
+#header .searchbar_SearchAndTitleContainer:not(.searchbar_ShowingSearch),
+.gamepadui_TransparentBackground #header .searchbar_SearchAndTitleContainer {
   display: none !important;
 }
 
@@ -493,12 +496,13 @@
   right: 12px !important;
 }
 
-/* Over a running game: the panel's glass (gamescope blurs the game under it), and no backdrop-filter, which over the
-   empty window drew a pixelated black strip. */
+/* Over a game gamescope does the blur, wherever this window is more than 5% opaque: a shadow would blur a ragged ring
+   of the game around the pill. */
+.gamepadui_TransparentBackground #header.header_Header::before,
 #header.header_Header.header_InQuickAccess::before {
-  background: var(--halo-menu-glass) !important;
-  box-shadow: var(--halo-menu-edge);
-  backdrop-filter: none !important;
+  background: var(--halo-pill-glass-game);
+  backdrop-filter: none;
+  box-shadow: none;
 }
 
 #header .searchbar_SearchAndTitleContainer svg {

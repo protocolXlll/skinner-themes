@@ -21,7 +21,7 @@
   padding: 0;
   box-sizing: border-box;
   border-radius: var(--halo-radius-bar);
-  background: var(--halo-glass-tinted);
+  background: var(--halo-glass);
   backdrop-filter: var(--halo-frost);
 }
 
@@ -130,8 +130,8 @@
   height: var(--halo-bar-h);
   padding: 0 var(--halo-bar-inset);
   border-radius: var(--halo-bar-radius);
-  background: var(--halo-glass-light), var(--halo-glass-pill);
-  box-shadow: var(--halo-glass-highlight), inset 0 0 0 1px var(--halo-stroke);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
 }
 
 .gamepadtabbedpage_TabRowTabs {
@@ -166,7 +166,8 @@
 
 /* ---------- Backdrop behind Quick Access and the main menu ---------- */
 
-/* Blur only under the open menu's panel, cut to its box. Steam keeps one layer per menu: the first shows under the
+/* Blur only under the open menu's panel, cut to its box. Never hide the layers: Steam places the Quick Access window
+   by them (with display: none it opened at the left edge). Steam keeps one layer per menu: the first shows under the
    main menu (left), the second under Quick Access (right). Panel boxes measured in this window's px. */
 .gamepadui_MainNavMenuMainSplit {
   --halo-menu-panel-top: var(--halo-menu-top);
@@ -183,10 +184,30 @@
 }
 
 .backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground + .backgroundglass_BackgroundGlass {
-  --halo-menu-panel-width: 336px;
-  background: var(--halo-menu-backdrop, none);
+  /* A screen pixel inside the panel's left and bottom edges: the layer showed there as a light line. */
+  --halo-menu-panel-width: 335.2px;
+  --halo-menu-panel-bottom: 39.6px;
   clip-path: inset(var(--halo-menu-panel-top) var(--halo-menu-panel-side) var(--halo-menu-panel-bottom)
     calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width)) round var(--halo-radius-card));
+}
+
+/* The open menu's shadow, the buttons' own. Drawn here: the Quick Access window ends 2px left of its panel and cut it.
+   Not over a game, where the background is not opaque: gamescope would blur a ring as wide as the shadow. */
+.backgroundglass_BackgroundGlass.backgroundglass_Visible ~ .gamepadui_OpaqueBackground::before {
+  content: "";
+  position: fixed;
+  inset: var(--halo-menu-panel-top) auto 39.6px var(--halo-menu-panel-side);   /* the panels' bottom edge */
+  z-index: 3899;   /* under the blur layers (3900) */
+  width: var(--halo-menu-panel-width);
+  border-radius: var(--halo-radius-card);
+  box-shadow: var(--halo-glass-shadow);
+  pointer-events: none;
+}
+
+.backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) ~ .gamepadui_OpaqueBackground::before {
+  /* The panel as drawn: a screen pixel short of its box on the left and at the bottom, where the art showed as a light line. */
+  inset: var(--halo-menu-panel-top) var(--halo-menu-panel-side) 40.4px auto;
+  width: 335.2px;
 }
 
 /* A running game's panels (action list and its page) sit beside the strip: the second layer, idle while Quick Access
@@ -207,6 +228,7 @@ html.halo-game-menu .backgroundglass_BackgroundGlass.backgroundglass_Visible + .
 }
 
 /* Steam lights Quick Access's layer before its window shows: an empty blurred box was seen first (qam-sync.js). */
+html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) ~ .gamepadui_OpaqueBackground::before,
 html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) {
   opacity: 0;
 }
@@ -228,8 +250,8 @@ html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:no
 .gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent.DialogContent {
   border: none !important;
   border-radius: var(--halo-radius-card) !important;
-  background: var(--halo-glass-dark) !important;
-  box-shadow: var(--halo-glass-dark-edge), 0 0 60px rgba(var(--halo-shadow-rgb), 0.5) !important;   /* even all round */
+  background: var(--halo-glass) !important;
+  box-shadow: 0 0 60px rgba(var(--halo-shadow-rgb), 0.5) !important;   /* even all round */
 }
 
 .gamepaddialog_ModalPosition .DialogHeader {
@@ -269,8 +291,8 @@ html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:no
   margin: 0;
   padding: 0;
   border-radius: var(--halo-radius-item);
-  background: var(--halo-glass-card);
-  box-shadow: var(--halo-card-edge);
+  background: var(--halo-glass);
+  box-shadow: var(--halo-glass-shadow);
 }
 
 ._do21Vd4X_EULAContent {
@@ -330,9 +352,9 @@ html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:no
   max-width: calc((70vw - 10px) / 2);
   padding: var(--halo-inset) var(--halo-inset) !important;
   border-radius: var(--halo-radius-card) !important;
-  background: var(--halo-glass-dark) !important;
+  background: var(--halo-glass) !important;
   /* Inset only: the container clips overflow, so an outer shadow shows as a square behind the corners. */
-  box-shadow: var(--halo-glass-dark-edge) !important;
+  box-shadow: none !important;
   filter: none !important;
 }
 
@@ -432,10 +454,7 @@ html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:no
 .gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogControlsSection > .gamepaddialog_Field,
 .gamepadcontextmenu_contextMenuContents,
 .gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent.DialogContent,
-.gamepadtabbedpage_TabRow,
-.protondb-decky-indicator-container .protondb-decky-indicator,
-.protondb-decky-indicator-container .protondb-decky-info-button,
-.protondb-decky-indicator-container .protondb-decky-submit-button {
+.gamepadtabbedpage_TabRow {
   backdrop-filter: var(--halo-frost);
 }
 
@@ -467,7 +486,4 @@ html:has(.gamepadui_OpaqueBackground),
 body:has(.gamepadui_OpaqueBackground) {
   background: var(--halo-bg-grain), var(--halo-base) !important;
   background-blend-mode: overlay, normal !important;
-  /* The tint under the open Quick Access. Not over a game: there the panel has its whole tint (qam.css). Never hide the
-     layers themselves: Steam places the Quick Access window by them (with display: none it opened at the left edge). */
-  --halo-menu-backdrop: rgba(var(--halo-base-rgb), 0.32);
 }

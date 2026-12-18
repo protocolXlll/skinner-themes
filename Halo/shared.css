@@ -25,10 +25,12 @@
   --halo-radius-capsule: 18.85px; /* game covers, like panels */
   --halo-shadow-lift: 0 10px 26px rgba(var(--halo-shadow-rgb), 0.5);
   --halo-font: "Manrope", "Twemoji", "Noto Sans", sans-serif;
-  --halo-frost: blur(34px) saturate(1.35);
-  --halo-glass: rgba(var(--halo-fg-rgb), 0.18);
-  --halo-glass-pill: rgba(var(--halo-fg-rgb), 0.18);
-  --halo-glass-card: rgba(var(--halo-fg-rgb), 0.16);
+  --halo-frost: blur(34px) saturate(1.8);   /* no brightening, unlike the pills: over the settings logo it washed the text out */
+  /* Glass, one look for every card, menu and dialog: clear glass lit from the corner, with a grey matte core whose
+     border is blurred, so the rim melts into it. The pills (--halo-pill-*) draw the same with two layers. */
+  --halo-glass-core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3Crect x='7' y='7' rx='8' style='width:calc(100%25 - 14px);height:calc(100%25 - 14px)' fill='rgb(62,61,61)' fill-opacity='.4' filter='url(%23f)'/%3E%3C/svg%3E");
+  --halo-glass-shine: linear-gradient(135deg, rgba(var(--halo-shine-rgb), 0.2), rgba(var(--halo-shine-rgb), 0.04) 45%, rgba(var(--halo-shine-rgb), 0.1));
+  --halo-glass: var(--halo-glass-core), var(--halo-glass-shine), rgba(var(--halo-base-rgb), 0.5);
   --halo-stroke: rgba(240, 240, 240, 0.3);
   /* A damped spring (~4% overshoot) sampled into linear(); for focus lifts only, side menus keep their own curve. */
   --halo-spring: linear(0, 0.047, 0.16, 0.303, 0.452, 0.593, 0.715, 0.816, 0.894, 0.952, 0.992, 1.017, 1.032, 1.038, 1.038, 1.035, 1.03, 1.024, 1.019, 1.014, 1.009, 1.006, 1.003, 1.001, 1, 0.999, 0.999, 0.999, 0.999, 0.999, 1);
@@ -39,26 +41,31 @@
   --halo-bg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   /* Traced from Steam's own boot image. */
   --halo-deck-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-58 -102 160 204'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3ClinearGradient id='o' gradientUnits='userSpaceOnUse' x1='92' y1='-92' x2='-48' y2='92'%3E%3Cstop offset='0' stop-color='%23ff6e00' stop-opacity='0.95'/%3E%3Cstop offset='1' stop-color='%23ff6e00' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url%28%23b%29'%3E%3Ccircle r='43' fill='url%28%23o%29'/%3E%3Cpath fill='%23e2e2e2' d='M0 -87.5A87.5 87.5 0 0 1 0 87.5L0 55.5A55.5 55.5 0 0 0 0 -55.5Z'/%3E%3C/g%3E%3C/svg%3E");
-  --halo-glass-dark-fill: rgba(var(--halo-base-rgb), 0.5);
-  --halo-glass-dark: var(--halo-glass-light), var(--halo-glass-dark-fill);
   /* A card-radius box as a mask image (sized by mask-size); SVG cannot read --halo-radius-card. */
   --halo-card-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='18.85'/%3E%3C/svg%3E");
-  /* The strip's fill with the main window's tint (--halo-menu-backdrop, sp.css) folded in (0.5 over 0.32): Steam shows the strip and its blur layer up to 3 frames
-     apart, and a tint on the layer made the strip flash light or dark. */
-  --halo-menu-blur: blur(8px);   /* as strong as gamescope's blur over a game, which goes no further */
-  --halo-menu-fill: rgba(var(--halo-base-rgb), 0.66);
-  --halo-menu-glass: var(--halo-glass-light), linear-gradient(var(--halo-menu-fill) 0 0);   /* a menu that carries its whole tint: gamescope blurs the game under it */
-  --halo-glass-tinted: var(--halo-glass-light), rgba(var(--halo-base-rgb), 0.25);
+  /* Quick Access and the main menu: the same glass with a wider rim and more light. Values picked by the user in
+     prototypes/halo-menu.html. */
+  --halo-menu-core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3Crect x='24' y='24' style='width:calc(100%25 - 48px);height:calc(100%25 - 48px)' fill='rgb(62,61,61)' fill-opacity='.4' filter='url(%23f)'/%3E%3C/svg%3E");
+  --halo-menu-shine: linear-gradient(135deg, rgba(var(--halo-shine-rgb), 0.24), rgba(var(--halo-shine-rgb), 0.048) 45%, rgba(var(--halo-shine-rgb), 0.12));
+  --halo-menu-glass: var(--halo-menu-core), var(--halo-menu-shine), rgba(var(--halo-base-rgb), 0.5);
+  --halo-menu-blur: blur(8px) brightness(1.4);   /* drawn by the main window under them; the blur is as strong as gamescope's over a game, which goes no further */
   --halo-page-gradient: linear-gradient(to bottom, #302f2f 0%, var(--halo-base) 50%, #1d1c1c 100%);
   /* Light from beyond the side edges, palette light on the left and orange on the right; the centres sit 154px
      off-screen so it only reaches a little way in. Two background layers. */
   --halo-edge-glow:
     radial-gradient(circle 560px at calc(-14% - 154px) 50%, rgba(var(--halo-fg-rgb), 0.42) 0%, rgba(var(--halo-fg-rgb), 0.34) 18%, rgba(var(--halo-fg-rgb), 0.22) 36%, rgba(var(--halo-fg-rgb), 0.1) 56%, rgba(var(--halo-fg-rgb), 0.03) 76%, rgba(var(--halo-fg-rgb), 0) 92%),
     radial-gradient(circle 560px at calc(114% + 154px) 50%, rgba(255, 110, 0, 0.85) 0%, rgba(255, 110, 0, 0.68) 18%, rgba(255, 110, 0, 0.44) 36%, rgba(255, 110, 0, 0.2) 56%, rgba(255, 110, 0, 0.06) 76%, rgba(255, 110, 0, 0) 92%);
-  --halo-glass-dark-edge: var(--halo-glass-highlight), inset 0 0 0 1px rgba(var(--halo-shine-rgb), 0.06);
-  /* The menus' edge: light from above and a rim, strong enough to show over a bright game, where the dark edge is lost. */
-  --halo-menu-edge: inset 0 1px 0 rgba(var(--halo-shine-rgb), 0.4), inset 0 0 0 1px rgba(var(--halo-shine-rgb), 0.16),
-    inset 0 8px 16px -8px rgba(var(--halo-shine-rgb), 0.16);
+  /* Glass pill (components.css): clear bright glass with a grey matte core; the core's border is blurred, so the rim
+     melts into it. Values picked by the user in prototypes/halo-volume.html. */
+  --halo-pill-glass: var(--halo-glass-shine), rgba(var(--halo-base-rgb), 0.5);
+  /* Over a game nothing can brighten what lies under the glass; a thinner fill lets as much light through: 0.5 of it at
+     1.6 (the lens) is 0.8. */
+  --halo-pill-glass-game: var(--halo-glass-shine), rgba(var(--halo-base-rgb), 0.2);
+  --halo-pill-lens: blur(5px) brightness(1.6) saturate(1.8);
+  --halo-pill-core: rgba(62, 61, 61, 0.4);
+  --halo-pill-rim: 7px;
+  --halo-pill-soft: 7px;
+  --halo-glass-shadow: 0 8px 20px -4px rgba(var(--halo-shadow-rgb), 0.4), 0 2px 5px rgba(var(--halo-shadow-rgb), 0.22);
   /* ===== Halo design system =====
    CSS px; on screen ×1.3 (6.9 = 9, 11.54 = 15, 47.7 = 62). tools/dsaudit.js checks a screen against these. */
   /* Space */
@@ -94,7 +101,11 @@
   --halo-pressed: inset 0 1px 3px rgba(var(--halo-shadow-rgb), 0.45);          /* a track pressed into its surface */
   --halo-accent: #ff6e00;       /* palette orange: progress, highlights */
   --halo-danger: #ff453a;       /* force quit */
-  --halo-trend-up: #4ade80;     /* ProtonDB's rising-rating outline, as the plugin colours it */
+  /* ProtonDB's rating, on the badge's icon only */
+  --halo-rating-platinum: #b4d4f0;
+  --halo-rating-gold: #e8c33c;
+  --halo-rating-silver: #a6a6a6;
+  --halo-rating-bronze: #b9825a;   /* muted: the accent is orange too */
   --halo-surface-sunk: rgb(31, 30, 30);    /* solid panels, a step below the palette dark ... */
   --halo-surface: rgb(47, 46, 46);         /* ... and above it, where glass would show the grain */
   --halo-surface-raised: rgb(57, 56, 56);
@@ -103,6 +114,11 @@
   --halo-header-bottom: calc(var(--halo-gap) + var(--halo-bar));   /* the header pill's bottom edge: page content starts a gap below it */
   --halo-menu-top: calc(var(--halo-header-bottom) + var(--halo-gap));   /* QAM and main menu top: a gap under the pill (screen px) */
   --halo-download-hero: 217px;   /* the downloads banner with both progress bars, so it keeps its height */
+}
+
+/* The menus over a game (over-game.js), by the same count: 0.5 at 1.4 (--halo-menu-blur) is 0.7. */
+html.halo-over-game {
+  --halo-menu-glass: var(--halo-menu-core), var(--halo-menu-shine), rgba(var(--halo-base-rgb), 0.3);
 }
 
 /* One typeface and sentence case everywhere (Steam uppercases many labels with CSS). */
