@@ -1,7 +1,7 @@
 // Quick Access and Steam's main window change at different moments; flags bring them together.
 // 1. The main menu opens over Quick Access: Steam slides this window out across the menu. The flag on this window hides
 //    the panel at once (qam.css).
-// 2. Steam lights the blur behind Quick Access up to 100ms before this window shows. The flag on the main window holds
+// 2. Steam lights the blur behind Quick Access up to 100ms before this window draws. The flag on the main window holds
 //    the blur back until then (sp.css).
 // 3. Only the main window knows whether the Deck is on battery; the flag on this window colours the pill's battery ring
 //    (header.css).
@@ -14,7 +14,12 @@ const RETRY_MS = 1000;
 
 const mainDocument = () => window.opener?.g_PopupManager?.GetExistingPopup("SP BPM_uid0")?.m_popup?.document;
 
-const markHidden = () => mainDocument()?.documentElement.classList.toggle(QAM_HIDDEN_FLAG, document.hidden);
+// A window turns visible a frame before it draws: the flag goes after its first frame.
+const markHidden = () => {
+  const set = () => mainDocument()?.documentElement.classList.toggle(QAM_HIDDEN_FLAG, document.hidden);
+  if (document.hidden) set();
+  else requestAnimationFrame(() => requestAnimationFrame(set));
+};
 
 let layer = null;
 const markMenu = () => {

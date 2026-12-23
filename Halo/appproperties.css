@@ -37,16 +37,51 @@
   color: var(--halo-fg-dim);
 }
 
-/* Installed Files: the Verify row stands under Steam's top line, outside the sections that draw row cards. */
 .appproperties_AppProperties .DialogBody .appproperties_SectionTopLine {
   border-top: none;
 }
 
-.appproperties_AppProperties .appproperties_SectionTopLine > .gamepaddialog_Field {
+/* Installed Files: one card for the install size and the file check (a button row, or its progress). Steam left both on
+   the bare page, where the logo made them unreadable. */
+.appproperties_AppProperties .DialogBody:has(> .appproperties_BrowseDiskRow) {
+  flex: none;
+  margin-inline: 0;
+  padding-block: var(--halo-inset);
   border-radius: var(--halo-radius-card);
   background: var(--halo-glass);
   box-shadow: var(--halo-glass-shadow);
   backdrop-filter: var(--halo-frost);
+}
+
+.appproperties_AppProperties .DialogBody > .appproperties_BrowseDiskRow,
+.appproperties_AppProperties .DialogBody > .appproperties_LocalFilesVerify {
+  box-sizing: border-box;
+  align-self: stretch;
+  min-height: var(--halo-row);
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0 calc(var(--halo-text-inset) - 12px);   /* the page body already has 12px */
+  color: var(--halo-fg-dim);
+  font-size: var(--halo-fs-label);
+  font-weight: 500;
+}
+
+.appproperties_AppProperties .DialogBody > .appproperties_BrowseDiskRow {
+  border-bottom: 1px solid var(--halo-hairline);
+}
+
+.appproperties_AppProperties .DialogBody > .appproperties_LocalFilesVerify {
+  color: var(--halo-fg);
+}
+
+.appproperties_AppProperties .DialogBody > .appproperties_BrowseDiskRow ~ .appproperties_SectionTopLine {
+  margin: 0;
+  padding: 0;
+}
+
+.appproperties_AppProperties .appproperties_SectionTopLine > .gamepaddialog_Field {
+  padding-inline: calc(var(--halo-text-inset) - 12px);
 }
 
 .appproperties_AppProperties .DialogBody .appproperties_Detail {
@@ -183,9 +218,9 @@
   overflow: hidden;
 }
 
-/* Texts Steam puts straight in the page body (build info, install size, Steam Input and beta notes) sat at the card
+/* Texts Steam puts straight in the page body (build info, Steam Input and beta notes) sat at the card
    edge in 14/400: at the text inset, as descriptions. */
-.appproperties_AppProperties .DialogBody > :is(.appproperties_BuildInfo, .appproperties_BrowseDiskRow, .appproperties_TopGap, .appproperties_TopGapLarge:not(.appproperties_BetaLabel), div:not([class]):not(:has(*))) {
+.appproperties_AppProperties .DialogBody > :is(.appproperties_BuildInfo, .appproperties_TopGap, .appproperties_TopGapLarge:not(.appproperties_BetaLabel), div:not([class]):not(:has(*))) {
   padding-inline: var(--halo-text-inset);
   color: var(--halo-fg-dim);
   font-size: var(--halo-fs-desc);
@@ -193,7 +228,7 @@
 }
 
 .appproperties_AppProperties .appproperties_BrowseDiskRow .appproperties_BlueHighlight {
-  font-size: var(--halo-fs-desc);
+  font-size: inherit;
 }
 
 /* "Private Versions" heads its own section. */

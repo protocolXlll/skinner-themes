@@ -15,17 +15,18 @@
   border-radius: var(--halo-radius-card);
 }
 
-/* The same motion as the main menu: in place at once, out with its curve. Steam's own slide in showed only when the window
-   was ready in time. Steam hides the window before the slide ends and shows its last frame first on the next opening: the
-   panel fades out before that, or its edge flashed there. The slider's class is mistranslated by the class table. */
+/* No slide, as the main menu (mainmenu.css): it fades in where it stands and goes at once; the blur under it fades with
+   it (sp.css), so a frame between the two windows doesn't show. Steam's slide stays as a jump (step-start): Steam waits
+   for it to end. Clear while shut: Steam shows the window's last frame first on the next opening. The slider's class is
+   mistranslated by the class table. */
 ._2zh9IsDz_IMEVisible {
   opacity: 0;
-  transition: transform 0.3s cubic-bezier(0.16, 0.86, 0.43, 0.99), opacity 0.1s linear;
+  transition: transform 0.3s step-start, opacity 0s;
 }
 
 ._2zh9IsDz_IMEVisible._2zh9IsDz_Open {
   opacity: 1;
-  transition-timing-function: step-start;
+  transition: transform 0.3s step-start, opacity var(--halo-menu-fade);
 }
 
 /* Tab rail */

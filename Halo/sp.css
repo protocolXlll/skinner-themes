@@ -191,6 +191,12 @@
     calc(100% - var(--halo-menu-panel-side) - var(--halo-menu-panel-width)) round var(--halo-radius-card));
 }
 
+/* The main menu's glass has its dark base here, on the blur, not in the menu's window (mainmenu.css): on closing the window
+   goes a frame before the blur, and the blur alone, lightened, flashed white. Over a game the menu keeps it. */
+.backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground:first-child:has(~ .gamepadui_OpaqueBackground) {
+  background: var(--halo-menu-base);
+}
+
 /* The open menu's shadow, the buttons' own. Drawn here: the Quick Access window ends 2px left of its panel and cut it.
    Not over a game, where the background is not opaque: gamescope would blur a ring as wide as the shadow. */
 .backgroundglass_BackgroundGlass.backgroundglass_Visible ~ .gamepadui_OpaqueBackground::before {
@@ -202,6 +208,7 @@
   border-radius: var(--halo-radius-card);
   box-shadow: var(--halo-glass-shadow);
   pointer-events: none;
+  transition: opacity var(--halo-menu-fade);
 }
 
 .backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) ~ .gamepadui_OpaqueBackground::before {
@@ -222,12 +229,20 @@ html.halo-game-menu .backgroundglass_BackgroundGlass.backgroundglass_Visible + .
     var(--halo-card-mask) var(--halo-game-content-pos) / var(--halo-game-content-size) no-repeat;
 }
 
-/* Both menus appear in place and vanish at once: Steam's 0.3s fade of the blur would be a second motion. */
+/* The blur fades in with the menus (qam.css, mainmenu.css), so a frame between the windows doesn't show, and goes at once
+   as they do. */
 .backgroundglass_BackgroundGlass {
-  transition-duration: 0s;
+  transition: opacity 0s;
 }
 
-/* Steam lights Quick Access's layer before its window shows: an empty blurred box was seen first (qam-sync.js). */
+.backgroundglass_BackgroundGlass.backgroundglass_Visible {
+  transition: opacity var(--halo-menu-fade);
+}
+
+/* Steam lights a menu's layer before its window draws: an empty light blurred box was seen first (qam-sync.js,
+   menu-glass.js hold it until the window's first frame). */
+html.halo-main-menu-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:first-child ~ .gamepadui_OpaqueBackground::before,
+html.halo-main-menu-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:first-child,
 html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) ~ .gamepadui_OpaqueBackground::before,
 html.halo-qam-hidden .backgroundglass_BackgroundGlass.backgroundglass_Visible:not(:first-child) {
   opacity: 0;

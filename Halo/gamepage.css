@@ -7,8 +7,10 @@
   --halo-bottom-space: calc(24.56px + var(--halo-home-lift));
 }
 
+/* Through Steam's own variable: its launch animation starts from it, and the page jumped to Steam's height on Play. */
 .BasicUI .sharedappdetailsheader_TopCapsule {
-  height: calc(100vh - var(--halo-play-row) - var(--halo-bottom-space));
+  --header-height: calc(100vh - var(--halo-play-row) - var(--halo-bottom-space));
+  height: var(--header-height);
 }
 
 .sharedappdetailsheader_HeaderBackgroundImage {

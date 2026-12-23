@@ -11,6 +11,16 @@
   padding: calc(var(--halo-inset) - var(--halo-mainmenu-item-gap)) var(--halo-inset);
   box-sizing: border-box;
   border-radius: var(--halo-radius-card);
+  /* No slide: the strip fades in where it stands and goes at once, as Quick Access (qam.css). Steam's slide stays as a
+     jump (step-start); the other transitions are Steam's. Clear while shut: no last frame on the next opening. */
+  opacity: 0;
+  transition: width 0.32s ease-in-out, transform 0.3s step-start, background-color 0.5s ease-out, opacity 0s;
+}
+
+.mainmenu_Menu.mainmenu_Open {
+  opacity: 1;
+  transition: width 0.32s ease-in-out, transform 0.3s step-start, background-color 0.5s ease-out,
+    opacity var(--halo-menu-fade);
 }
 
 :root {
@@ -203,9 +213,14 @@ img._xfZ18oWU_CurrentGameLogo {
 .mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator),
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn {
-  background: var(--halo-menu-glass) !important;
+  background: var(--halo-panel-glass, var(--halo-menu-glass)) !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
+}
+
+/* Outside a game the strip's dark base lies on its blur in the main window (sp.css). */
+html:not(.halo-over-game) .mainmenu_Menu {
+  --halo-panel-glass: var(--halo-menu-core), var(--halo-menu-shine);
 }
 
 /* Achievements tab: the achievements page's styles (pages.css) apply here too; its header's title and game icon are

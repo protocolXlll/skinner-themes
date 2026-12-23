@@ -47,7 +47,8 @@
      prototypes/halo-menu.html. */
   --halo-menu-core: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='100%25' height='100%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3Crect x='24' y='24' style='width:calc(100%25 - 48px);height:calc(100%25 - 48px)' fill='rgb(62,61,61)' fill-opacity='.4' filter='url(%23f)'/%3E%3C/svg%3E");
   --halo-menu-shine: linear-gradient(135deg, rgba(var(--halo-shine-rgb), 0.24), rgba(var(--halo-shine-rgb), 0.048) 45%, rgba(var(--halo-shine-rgb), 0.12));
-  --halo-menu-glass: var(--halo-menu-core), var(--halo-menu-shine), rgba(var(--halo-base-rgb), 0.5);
+  --halo-menu-base: rgba(var(--halo-base-rgb), 0.5);   /* the glass's dark base; under the main menu drawn on its blur (sp.css) */
+  --halo-menu-glass: var(--halo-menu-core), var(--halo-menu-shine), var(--halo-menu-base);
   --halo-menu-blur: blur(8px) brightness(1.4);   /* drawn by the main window under them; the blur is as strong as gamescope's over a game, which goes no further */
   --halo-page-gradient: linear-gradient(to bottom, #302f2f 0%, var(--halo-base) 50%, #1d1c1c 100%);
   /* Light from beyond the side edges, palette light on the left and orange on the right; the centres sit 154px
@@ -113,12 +114,16 @@
   --halo-battery-ticks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='none' stroke='rgba(140,140,140,.6)' stroke-width='2' pathLength='360' stroke-dasharray='4 6' transform='rotate(-90 12 12)'/%3E%3C/svg%3E");
   --halo-header-bottom: calc(var(--halo-gap) + var(--halo-bar));   /* the header pill's bottom edge: page content starts a gap below it */
   --halo-menu-top: calc(var(--halo-header-bottom) + var(--halo-gap));   /* QAM and main menu top: a gap under the pill (screen px) */
+  --halo-menu-fade: 0.2s ease-out;   /* QAM, the main menu and the blur under them appear with it */
   --halo-download-hero: 217px;   /* the downloads banner with both progress bars, so it keeps its height */
 }
 
-/* The menus over a game (over-game.js), by the same count: 0.5 at 1.4 (--halo-menu-blur) is 0.7. */
+/* The menus over a game (over-game.js). A thicker fill than elsewhere: through 0.5 the ribs of gamescope's blur
+   still showed (STEAM_BUGS.md). */
 html.halo-over-game {
-  --halo-menu-glass: var(--halo-menu-core), var(--halo-menu-shine), rgba(var(--halo-base-rgb), 0.3);
+  /* Even light: any diagonal fall-off stepped into bands on panels this large. */
+  --halo-menu-shine: linear-gradient(rgba(var(--halo-shine-rgb), 0.048) 0 0);
+  --halo-menu-glass: var(--halo-menu-core), var(--halo-menu-shine), rgba(var(--halo-base-rgb), 0.75);
 }
 
 /* One typeface and sentence case everywhere (Steam uppercases many labels with CSS). */

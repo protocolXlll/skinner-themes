@@ -603,6 +603,11 @@ div[role="img"] > div[aria-hidden="true"] > div {
   color: var(--halo-fg) !important;
 }
 
+/* Steam leaves it static: its glass spread over the whole group and blurred Resume. */
+.appactionbutton_ShutdownAppButton {
+  position: relative;
+}
+
 /* Steam pulses the menu button on page load. */
 .appdetailsplaysection_MenuButton {
   animation: none !important;
