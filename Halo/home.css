@@ -151,21 +151,17 @@
   }
 }
 
-/* Blur before scale keeps it cheap. */
-.appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow {
-  filter: blur(9px) saturate(1.35) brightness(0.75);
-  /* Pinned to the screen centre instead of the focused cell. */
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  width: 134px;
-  height: 201px;
-  margin: -100.5px 0 0 -67px;
-  transform: scale(6) !important; 
-  transition: opacity 0.6s ease !important;
+/* The library shows the page background with light from the edges, without Steam's blurred copy of the focused cover. */
+.gamepadlibrary_GamepadLibrary {
+  background: var(--halo-bg-grain), var(--halo-edge-glow), var(--halo-page-gradient) !important;
+  background-blend-mode: overlay, normal, normal, normal !important;
 }
 
-/* Steam's perspective makes every cover a stacking context, so the glow painted over the covers before it. */
+.appgrid_LibraryImageBackgroundGlow {
+  display: none !important;
+}
+
+/* Steam's perspective and will-change make every cover its own stacking context and layer. */
 .cssgrid_CSSGrid .appportrait_Draggable {
   position: relative;
   perspective: none;
@@ -175,11 +171,6 @@
 .cssgrid_CSSGrid .appportrait_LibraryItemBox.gpfocus,
 .cssgrid_CSSGrid .appportrait_HoversEnabled .appportrait_LibraryItemBox:hover {
   transform: scale(1.06) !important;
-}
-
-.appportrait_HoversEnabled.gpfocuswithin > .appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow,
-.appportrait_HoversEnabled:hover > .appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow {
-  opacity: 1 !important;
 }
 
 /* Steam sizes and clips these boxes for an 18px title. */
@@ -280,43 +271,10 @@
   box-shadow: 0 14px 30px rgba(var(--halo-shadow-rgb), 0.55) !important;
 }
 
-.BasicUI .appportrait_LibraryItemBox.gpfocus::after {
-  /* The layer stays put with the cover radius, so the moving sweep inside it is always clipped to the cover. */
-  content: "" !important;
-  display: block !important;
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  background-image: linear-gradient(110deg, transparent 0%, transparent 40%, rgba(var(--halo-shine-rgb), 0.09) 46%, rgba(var(--halo-shine-rgb), 0.225) 50%, rgba(var(--halo-shine-rgb), 0.09) 54%, transparent 60%, transparent 100%) !important;
-  background-color: transparent !important;
-  background-size: 300% 100% !important;
-  background-repeat: no-repeat !important;
-  /* No !important: it would override the sweep animation. */
-  background-position: 100% 0;
-  mix-blend-mode: normal;
-  transform: none !important;
-  opacity: 0;
-  transition: none !important;
-  animation: halo-sheen 600ms ease-in-out 60ms 1 both !important;
-  pointer-events: none;
-}
-
-@keyframes halo-sheen {
-  0% { background-position: 100% 0; opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { background-position: 0% 0; opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cssgrid_CSSGrid .appportrait_LibraryItemBox,
   .appportrait_AppPortraitBannerContainer {
     transition: none !important;
-  }
-
-  .BasicUI .appportrait_LibraryItemBox.gpfocus::after {
-    display: none !important;
   }
 }
 

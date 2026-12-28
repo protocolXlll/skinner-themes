@@ -1,7 +1,6 @@
 /* Halo: the main window (Big Picture). Screen-specific rules are in their own files. */
 
 #GamepadUI_Full_Root,
-.gamepadlibrary_GamepadLibrary,
 .gamepadpage_DialogBackground {
   background: var(--halo-base) !important;
 }

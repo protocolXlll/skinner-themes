@@ -12,7 +12,7 @@
   /* Palette dark and light as RGB triples, for translucent variants: rgba(var(--halo-base-rgb), 0.25). */
   --halo-base-rgb: 38, 37, 37;
   --halo-shadow-rgb: 0, 0, 0;
-  --halo-shine-rgb: 255, 255, 255; /* glass highlights and the focus sweep */
+  --halo-shine-rgb: 255, 255, 255; /* glass highlights */
   --halo-fg-rgb: 226, 226, 226;
   --halo-fg: #e2e2e2;
   --halo-fg-soft: rgba(var(--halo-fg-rgb), 0.85);
